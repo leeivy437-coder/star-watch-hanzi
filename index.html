@@ -212,152 +212,69 @@
     .intro-scene.parted .skip-hint { display: none; }
 
     /* ============================================================
-       SCENE 2: REAL ILLUSTRATED OCEAN OVERWORLD WITH WINDING 20-ISLAND PATH!
+       SCENE 2: LITERACY OCEAN — CLEAN GRID 20-ISLAND CARDS!
        ============================================================ */
     .ocean-view {
       display: none; position: relative; z-index: 10;
       min-height: 100vh; width: 100%;
       background:
-        radial-gradient(circle at 18% 12%, rgba(125,211,252,0.52), transparent 36%),
-        radial-gradient(circle at 82% 32%, rgba(56,189,248,0.45), transparent 40%),
-        radial-gradient(circle at 24% 68%, rgba(34,211,238,0.35), transparent 42%),
-        radial-gradient(circle at 76% 88%, rgba(129,140,248,0.38), transparent 45%),
-        linear-gradient(180deg, #22c1ee 0%, #0ea5e9 34%, #0284c7 68%, #1e3a8a 100%);
-      padding: 12px 14px 48px;
-      overflow-x: hidden;
+        radial-gradient(circle at 20% 20%, rgba(125,211,252,0.45), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(56,189,248,0.4), transparent 45%),
+        linear-gradient(180deg, #0ea5e9 0%, #0284c7 48%, #0369a1 100%);
+      padding: 12px 16px 32px;
     }
     .ocean-view.show { display: block; }
     .ocean-waves {
-      position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.2;
-      background-image:
-        radial-gradient(circle at 50% 0, transparent 26px, #ffffff 27px, #ffffff 30px, transparent 31px),
-        radial-gradient(circle at 50% 0, transparent 26px, #bae6fd 27px, #bae6fd 30px, transparent 31px);
-      background-size: 96px 56px;
-      background-position: 0 0, 48px 28px;
-      animation: waveDrift 14s linear infinite;
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.16;
+      background-image: radial-gradient(circle at 50% 0, transparent 28px, #ffffff 29px, #ffffff 33px, transparent 34px);
+      background-size: 72px 44px;
     }
-    @keyframes waveDrift { from { background-position: 0 0, 48px 28px; } to { background-position: 96px 0, 144px 28px; } }
-    body.focus-mode .ocean-waves { animation-play-state: paused; }
-
-    .ocean-inner { position: relative; z-index: 2; max-width: 1120px; margin: 0 auto; }
+    .ocean-inner { position: relative; z-index: 2; max-width: 1380px; margin: 0 auto; }
     .ocean-hud {
-      position: sticky; top: 10px; z-index: 30;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px; margin-bottom: 14px;
-      background: rgba(255,255,255,0.95); backdrop-filter: blur(8px);
-      border: 5px solid var(--ink); border-radius: 26px;
+      gap: 10px; margin-bottom: 16px;
+      background: rgba(255,255,255,0.95); border: 5px solid var(--ink); border-radius: 26px;
       padding: 10px 18px; box-shadow: 0 7px 0 var(--ink);
     }
-    .ocean-title { font-size: 26px; font-weight: 900; color: #0369a1; display: flex; align-items: center; gap: 8px; }
-
-    /* Real Adventure Sea Map Canvas (Winding S-Curve Route + 20 Real Illustrated Islands!) */
-    .sea-map-canvas {
+    .ocean-title { font-size: 28px; font-weight: 900; color: #0369a1; display: flex; align-items: center; gap: 10px; }
+    .sea-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 16px;
+    }
+    .map-island {
       position: relative;
-      width: 100%;
-      margin: 0 auto;
+      border: 5px solid var(--ink); border-radius: 30px;
+      padding: 14px 12px 12px; text-align: center; cursor: pointer;
+      box-shadow: 0 9px 0 var(--ink), inset 0 5px 0 rgba(255,255,255,0.6);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      overflow: hidden;
     }
-    .route-svg {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      pointer-events: none; z-index: 1; overflow: visible;
-    }
-    .route-line-bg {
-      fill: none; stroke: rgba(37, 27, 77, 0.35); stroke-width: 14; stroke-linecap: round;
-    }
-    .route-line-dash {
-      fill: none; stroke: #fef08a; stroke-width: 8; stroke-linecap: round;
-      stroke-dasharray: 16 18;
-      animation: routeFlow 2.2s linear infinite;
-    }
-    @keyframes routeFlow { from { stroke-dashoffset: 34; } to { stroke-dashoffset: 0; } }
+    .map-island:hover { transform: translateY(-4px); }
+    .map-island:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--ink); }
+    .map-island.sea-forest { background: linear-gradient(180deg, #dcfce7 0%, #86efac 100%); }
+    .map-island.sea-beach  { background: linear-gradient(180deg, #e0f2fe 0%, #fef08a 100%); }
+    .map-island.sea-meadow { background: linear-gradient(180deg, #fef9c3 0%, #bbf7d0 100%); }
+    .map-island.sea-star   { background: linear-gradient(180deg, #ede9fe 0%, #c4b5fd 100%); }
+    .map-island.cleared    { border-color: #ff4458; box-shadow: 0 0 0 4px #fde047, 0 9px 0 var(--ink); }
 
-    .zone-banner {
-      position: absolute; left: 50%; transform: translateX(-50%);
-      z-index: 4; pointer-events: none;
-      background: rgba(255,255,255,0.92); border: 4px solid var(--ink); border-radius: 999px;
-      padding: 4px 20px; font-size: 18px; font-weight: 900; color: #251b4d;
-      box-shadow: 0 4px 0 var(--ink); white-space: nowrap;
+    .mi-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+    .mi-badge { background: #ffffff; border: 3px solid var(--ink); border-radius: 999px; padding: 2px 10px; font-size: 14px; font-weight: 900; }
+    .mi-crown { font-size: 18px; font-weight: 900; color: #e11d48; }
+    .mi-hero { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 6px 0; }
+    .mi-hero img { width: 108px; height: 108px; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(37,27,77,0.22)); }
+    .mi-core {
+      width: 82px; height: 82px; border-radius: 22px; border: 4px solid var(--ink);
+      background: #ffffff; display: flex; align-items: center; justify-content: center;
+      font-size: 56px; font-weight: 900; color: var(--ink); box-shadow: 0 5px 0 var(--ink);
     }
-
-    /* Real Organic Island Node (NO rectangular card!) */
-    .real-island {
-      position: absolute;
-      transform: translate(-50%, -50%);
-      width: 224px;
-      cursor: pointer;
-      z-index: 6;
-      display: flex; flex-direction: column; align-items: center;
-      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    .mi-name { font-size: 21px; font-weight: 900; color: var(--ink); margin-top: 4px; }
+    .mi-prog {
+      margin-top: 6px; height: 14px; border-radius: 999px;
+      border: 3px solid var(--ink); background: #ffffff; overflow: hidden;
     }
-    .real-island:hover { transform: translate(-50%, -56%) scale(1.06); z-index: 15; }
-    .real-island:active { transform: translate(-50%, -48%) scale(0.96); }
-
-    .island-visual {
-      position: relative;
-      width: 210px; height: 148px;
-      display: flex; align-items: flex-end; justify-content: center;
-    }
-    .island-svg-base {
-      position: absolute; bottom: 0; left: 0; width: 210px; height: 118px;
-      filter: drop-shadow(0 8px 10px rgba(12, 42, 82, 0.35));
-    }
-    .island-foam {
-      position: absolute; bottom: -2px; left: 50%; transform: translateX(-50%);
-      width: 216px; height: 48px; border-radius: 50%;
-      border: 4px dashed rgba(255,255,255,0.55);
-      pointer-events: none;
-      animation: foamRipple 3.2s ease-in-out infinite;
-    }
-    @keyframes foamRipple { 0%,100%{transform:translateX(-50%) scale(0.96);opacity:0.45;} 50%{transform:translateX(-50%) scale(1.05);opacity:0.85;} }
-
-    .island-mon {
-      position: relative; z-index: 4;
-      width: 110px; height: 110px; object-fit: contain;
-      margin-bottom: 24px; margin-right: 46px;
-      filter: drop-shadow(0 6px 8px rgba(37,27,77,0.32));
-      animation: monsterFloat 2.8s ease-in-out infinite;
-    }
-    .island-sign {
-      position: absolute; right: 14px; bottom: 34px; z-index: 5;
-      width: 72px; height: 72px; border-radius: 22px;
-      border: 4px solid var(--ink);
-      background: linear-gradient(180deg, #fffdf0, #fde68a);
-      box-shadow: 0 5px 0 var(--ink);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-    }
-    .real-island.cleared .island-sign {
-      background: linear-gradient(180deg, #ff6b81, #ff2e4c);
-      color: #ffffff;
-    }
-    .island-sign .sc { font-size: 42px; font-weight: 900; line-height: 1; }
-    .island-sign .sn { font-size: 11px; font-weight: 900; opacity: 0.9; }
-
-    .island-flag {
-      position: absolute; top: 2px; right: 12px; z-index: 8;
-      background: #ff4458; color: #fff; border: 3px solid var(--ink); border-radius: 999px;
-      padding: 2px 10px; font-size: 13px; font-weight: 900; box-shadow: 0 3px 0 var(--ink);
-    }
-    .island-flag.next-boat {
-      background: #ffd83d; color: #251b4d;
-      animation: monsterFloat 1.5s ease-in-out infinite;
-    }
-    .island-label-pill {
-      margin-top: 2px;
-      background: rgba(255,255,255,0.95); border: 3px solid var(--ink); border-radius: 999px;
-      padding: 3px 14px; font-size: 15px; font-weight: 900; color: var(--ink);
-      box-shadow: 0 4px 0 var(--ink); white-space: nowrap;
-    }
-    .island-stars-mini { font-size: 13px; font-weight: 900; color: #d97706; margin-left: 4px; }
-
-    @media (max-width: 680px) {
-      .real-island { width: 174px; }
-      .island-visual { width: 168px; height: 124px; }
-      .island-svg-base { width: 168px; height: 96px; }
-      .island-foam { width: 174px; height: 38px; }
-      .island-mon { width: 86px; height: 86px; margin-bottom: 18px; margin-right: 36px; }
-      .island-sign { width: 58px; height: 58px; right: 8px; bottom: 26px; }
-      .island-sign .sc { font-size: 34px; }
-      .island-label-pill { font-size: 13px; padding: 2px 10px; }
-    }
+    .mi-prog-fill { height: 100%; background: linear-gradient(90deg, #ff4458, #facc15); transition: width 0.35s ease; }
+    .mi-sub { font-size: 15px; font-weight: 800; color: #334155; margin-top: 5px; }
 
     /* ============================================================
        SCENE 3: ISLAND PLAYGROUND — ZERO WHITESPACE, HUGE 2X SCALE!
@@ -730,10 +647,7 @@
           <button class="toy-btn icon-only" onclick="openSettings()">⚙️</button>
         </div>
       </div>
-      <div class="sea-map-canvas" id="sea-map-canvas">
-        <svg class="route-svg" id="route-svg" preserveAspectRatio="none"></svg>
-        <div id="sea-nodes-layer"></div>
-      </div>
+      <div class="sea-grid" id="sea-grid"></div>
     </div>
   </div>
 
@@ -1127,46 +1041,6 @@
       renderOceanMap();
     }
 
-    function makeIslandSVG(biome) {
-      if (biome === 'bg_qing') {
-        return `<svg class="island-svg-base" viewBox="0 0 210 118">
-          <ellipse cx="105" cy="92" rx="96" ry="22" fill="#fde68a" stroke="#251b4d" stroke-width="5"/>
-          <path d="M20 88 C28 38 78 24 108 32 C145 22 184 44 190 88 Z" fill="#4ade80" stroke="#251b4d" stroke-width="5"/>
-          <path d="M46 84 C56 54 96 48 118 58 C136 52 162 64 166 84 Z" fill="#22c55e" opacity="0.65"/>
-          <circle cx="42" cy="48" r="18" fill="#16a34a" stroke="#251b4d" stroke-width="4"/>
-          <circle cx="168" cy="52" r="15" fill="#15803d" stroke="#251b4d" stroke-width="4"/>
-          <path d="M116 40 Q124 68 112 94" stroke="#38bdf8" stroke-width="11" stroke-linecap="round" fill="none"/>
-        </svg>`;
-      }
-      if (biome === 'bg_bao') {
-        return `<svg class="island-svg-base" viewBox="0 0 210 118">
-          <ellipse cx="105" cy="92" rx="98" ry="23" fill="#fef08a" stroke="#251b4d" stroke-width="5"/>
-          <path d="M26 88 C45 50 155 46 184 88 Z" fill="#facc15" stroke="#251b4d" stroke-width="5"/>
-          <path d="M44 76 Q32 40 24 28" stroke="#92400e" stroke-width="7" stroke-linecap="round" fill="none"/>
-          <ellipse cx="16" cy="28" rx="16" ry="7" transform="rotate(-20 16 28)" fill="#22c55e" stroke="#251b4d" stroke-width="3"/>
-          <ellipse cx="34" cy="24" rx="16" ry="7" transform="rotate(24 34 24)" fill="#22c55e" stroke="#251b4d" stroke-width="3"/>
-          <circle cx="168" cy="44" r="11" fill="#bae6fd" stroke="#0284c7" stroke-width="3" opacity="0.85"/>
-          <circle cx="182" cy="60" r="7" fill="#fbcfe8" stroke="#ec4899" stroke-width="3" opacity="0.85"/>
-        </svg>`;
-      }
-      if (biome === 'bg_ye') {
-        return `<svg class="island-svg-base" viewBox="0 0 210 118">
-          <ellipse cx="105" cy="92" rx="96" ry="22" fill="#fed7aa" stroke="#251b4d" stroke-width="5"/>
-          <path d="M22 88 C36 42 164 38 188 88 Z" fill="#86efac" stroke="#251b4d" stroke-width="5"/>
-          <ellipse cx="136" cy="82" rx="28" ry="10" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/>
-          <circle cx="48" cy="70" r="5" fill="#fb7185"/><circle cx="64" cy="62" r="5" fill="#facc15"/>
-          <circle cx="172" cy="74" r="5" fill="#f472b6"/>
-        </svg>`;
-      }
-      return `<svg class="island-svg-base" viewBox="0 0 210 118">
-        <ellipse cx="105" cy="92" rx="96" ry="22" fill="#c4b5fd" stroke="#251b4d" stroke-width="5"/>
-        <path d="M24 88 C38 42 168 40 186 88 Z" fill="#a78bfa" stroke="#251b4d" stroke-width="5"/>
-        <polygon points="36,78 44,34 56,78" fill="#67e8f9" stroke="#251b4d" stroke-width="4"/>
-        <polygon points="154,78 166,38 176,78" fill="#f472b6" stroke="#251b4d" stroke-width="4"/>
-        <circle cx="105" cy="54" r="6" fill="#fde047"/>
-      </svg>`;
-    }
-
     function renderOceanMap() {
       const lv = getLevelInfo(state.xp);
       document.getElementById('map-lv').textContent = `Lv.${lv.lv}`;
@@ -1175,98 +1049,35 @@
       document.getElementById('map-xp-fill').style.width = `${lv.pct}%`;
       document.getElementById('map-mon-count').textContent = state.unlockedMonsters.length;
 
-      const canvas = document.getElementById('sea-map-canvas');
-      const nodesLayer = document.getElementById('sea-nodes-layer');
-      const routeSvg = document.getElementById('route-svg');
-      nodesLayer.innerHTML = '';
-
-      // Winding S-curve progressive adventure coordinates (percentage X, pixel Y)
-      const isNarrow = window.innerWidth < 680;
-      const rowStep = isNarrow ? 195 : 215;
-      const topPad = 115;
-      const xPattern = isNarrow
-        ? [28, 72, 72, 28]
-        : [18, 46, 76, 82, 52, 22];
-
-      const totalH = topPad + (CATALOG.islands.length - 1) * (isNarrow ? 175 : 155) + 170;
-      canvas.style.height = `${totalH}px`;
-      routeSvg.setAttribute('viewBox', `0 0 1000 ${totalH}`);
-
-      // Add 4 Sea Zone Milestone Banners along the progressive route!
-      const zones = [
-        { y: 18,  text: '🌿 第一海域：啟航森林與陽光群島（第 1～5 島）' },
-        { y: topPad + 4.5 * (isNarrow ? 175 : 155), text: '🏖️ 第二海域：浪花泡泡與牧場群島（第 6～10 島）' },
-        { y: topPad + 9.5 * (isNarrow ? 175 : 155), text: '🌸 第三海域：櫻花學園與童話群島（第 11～15 島）' },
-        { y: topPad + 14.5 * (isNarrow ? 175 : 155), text: '🌌 終極海域：星海燈塔與銀河神殿（第 16～20 島）' }
-      ];
-      zones.forEach(z => {
-        const b = document.createElement('div');
-        b.className = 'zone-banner';
-        b.style.top = `${z.y}px`;
-        b.textContent = z.text;
-        nodesLayer.appendChild(b);
-      });
-
-      // Find first un-cleared island to place the bobbing "⛵ 下一站!" marker
-      let nextIdx = CATALOG.islands.findIndex(isl => !state.unlockedMonsters.includes(isl.id));
-      if (nextIdx === -1) nextIdx = CATALOG.islands.length - 1;
-
-      const pts = [];
+      const grid = document.getElementById('sea-grid');
+      grid.innerHTML = '';
       CATALOG.islands.forEach((isl, idx) => {
-        const xp = xPattern[idx % xPattern.length];
-        const y = topPad + idx * (isNarrow ? 175 : 155);
-        pts.push({ x: xp * 10, y });
-
         const mon = CATALOG.monsters[isl.monsterId];
         const doneCount = isl.items.filter(it => state.caught.includes(it.char)).length;
         const cleared = state.unlockedMonsters.includes(isl.id);
         const bossWon = state.bossCleared.includes(isl.id);
+        const pct = Math.round((doneCount / isl.items.length) * 100);
+        const seaCls = isl.bg === 'bg_qing' ? 'sea-forest' : isl.bg === 'bg_bao' ? 'sea-beach' : isl.bg === 'bg_ye' ? 'sea-meadow' : 'sea-star';
 
-        const node = document.createElement('div');
-        node.className = `real-island ${cleared ? 'cleared' : ''}`;
-        node.style.left = `${xp}%`;
-        node.style.top = `${y}px`;
-        node.onclick = () => enterIsland(idx);
-
-        let flagHtml = '';
-        if (bossWon) flagHtml = `<div class="island-flag">👑 BOSS通關</div>`;
-        else if (cleared) flagHtml = `<div class="island-flag" style="background:#10b981;">⭐ 已收服</div>`;
-        else if (idx === nextIdx) flagHtml = `<div class="island-flag next-boat">⛵ 出發登陸！</div>`;
-
-        node.innerHTML = `
-          <div class="island-visual">
-            ${flagHtml}
-            <div class="island-foam"></div>
-            ${makeIslandSVG(isl.bg)}
-            <img class="island-mon" src="${SPRITES[mon.sprite]}" alt="${mon.name}" />
-            <div class="island-sign">
-              <span class="kaiti sc">${isl.core}</span>
-              <span class="sn">第${idx+1}島</span>
-            </div>
+        const card = document.createElement('div');
+        card.className = `map-island ${seaCls} ${cleared ? 'cleared' : ''}`;
+        card.onclick = () => enterIsland(idx);
+        card.innerHTML = `
+          <div class="mi-top">
+            <span class="mi-badge">第 ${idx+1} 島</span>
+            <span class="mi-crown">${bossWon ? '👑 BOSS通關' : cleared ? '⭐ 已收服' : `${doneCount}/${isl.items.length}字`}</span>
           </div>
-          <div class="island-label-pill">
-            ${isl.short}・${mon.name}
-            <span class="island-stars-mini">${doneCount}/${isl.items.length}★</span>
+          <div class="mi-hero">
+            <img src="${SPRITES[mon.sprite]}" alt="${mon.name}" />
+            <div class="mi-core kaiti">${isl.core}</div>
           </div>
+          <div class="mi-name">${isl.title}</div>
+          <div class="mi-prog"><div class="mi-prog-fill" style="width:${pct}%"></div></div>
+          <div class="mi-sub">守護精靈：${mon.name}</div>
         `;
-        nodesLayer.appendChild(node);
+        grid.appendChild(card);
       });
-
-      // Draw smooth winding S-curve treasure-map route connecting all 20 islands!
-      let d = `M ${pts[0].x} ${pts[0].y}`;
-      for (let i = 1; i < pts.length; i++) {
-        const p0 = pts[i - 1], p1 = pts[i];
-        const midY = (p0.y + p1.y) / 2;
-        d += ` C ${p0.x} ${midY}, ${p1.x} ${midY}, ${p1.x} ${p1.y}`;
-      }
-      routeSvg.innerHTML = `
-        <path class="route-line-bg" d="${d}" />
-        <path class="route-line-dash" d="${d}" />
-      `;
     }
-    window.addEventListener('resize', () => {
-      if (document.getElementById('ocean-view').classList.contains('show')) renderOceanMap();
-    });
 
     function enterIsland(idx) {
       curIslandIdx = idx; selIdx = 0; isFused = false; playMode = 'explore'; bossStreak = 0;
