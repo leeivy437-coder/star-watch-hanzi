@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>星錶精靈・漢字大冒險</title>
+  <title>漢字精靈進化島</title>
   <style>
     :root {
       --ink: #251b4d;
@@ -15,227 +15,333 @@
       margin: 0; padding: 0; width: 100%; min-height: 100vh;
       font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif;
       color: var(--ink); overflow-x: hidden; user-select: none;
-      background: #14223d;
+      background: #0d3b66;
     }
     .kaiti { font-family: "DFKai-SB", "BiauKai", "標楷體", "Kaiti TC", "KaiTi", "STKaiti", "Noto Serif TC", serif; }
 
-    /* Hand-Painted Illustrated Island World Background */
+    /* Hand-Painted World Background */
     .world-bg {
       position: fixed; inset: 0; z-index: 0;
       background-size: cover; background-position: center; background-repeat: no-repeat;
+      image-rendering: -webkit-optimize-contrast;
       transition: background-image 0.55s ease, filter 0.4s ease;
     }
     .world-tint {
       position: fixed; inset: 0; z-index: 1; pointer-events: none;
-      background: radial-gradient(circle at center, rgba(255,255,255,0.16) 0%, rgba(15,23,42,0.22) 100%);
+      background: radial-gradient(circle at center, rgba(255,255,255,0.12) 0%, rgba(15,23,42,0.22) 100%);
     }
     .world-sparkles { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
-    .sparkle { position: absolute; font-size: 24px; opacity: 0.72; animation: floatSparkle 6s ease-in-out infinite; }
+    .sparkle { position: absolute; font-size: 26px; opacity: 0.72; animation: floatSparkle 6s ease-in-out infinite; }
     body.focus-mode .sparkle { animation-play-state: paused !important; opacity: 0.08 !important; }
     body.focus-mode .world-bg { filter: brightness(0.95) saturate(0.75) blur(1.5px); }
     @keyframes floatSparkle { 0%,100%{transform:translateY(0) scale(1);opacity:0.35;} 50%{transform:translateY(-16px) scale(1.25);opacity:0.95;} }
 
-    /* Tactile 3D Nintendo-Style Toy Buttons */
+    /* Tactile 3D Toy Buttons */
     .toy-btn {
       font-family: inherit; cursor: pointer;
       border: 4px solid var(--ink); border-radius: 20px;
       background: #ffffff; color: var(--ink);
       font-size: 20px; font-weight: 900; padding: 9px 16px;
       box-shadow: 0 6px 0 var(--ink), inset 0 4px 0 rgba(255,255,255,0.65);
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      transition: transform 0.11s ease, box-shadow 0.11s ease;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
     .toy-btn:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--ink); }
     .toy-btn.yellow { background: #ffd83d; }
-    .toy-btn.green { background: #3be38c; }
-    .toy-btn.red { background: #ff4458; color: #ffffff; }
+    .toy-btn.green  { background: #3be38c; }
+    .toy-btn.red    { background: #ff4458; color: #ffffff; }
     .toy-btn.purple { background: #a855f7; color: #ffffff; }
-    .toy-btn.sky { background: #38bdf8; color: #ffffff; }
-    .toy-btn.icon-only { width: 52px; height: 52px; padding: 0; border-radius: 50%; font-size: 23px; }
+    .toy-btn.sky    { background: #38bdf8; color: #ffffff; }
+    .toy-btn.orange { background: #fb923c; color: #ffffff; }
+    .toy-btn.icon-only { width: 54px; height: 54px; padding: 0; border-radius: 50%; font-size: 24px; }
 
-    /* Animated Game Start / Splash Menu Screen */
-    .title-screen {
-      position: fixed; inset: 0; z-index: 200;
-      display: flex; align-items: center; justify-content: center; padding: 16px;
-      background: radial-gradient(circle at center, rgba(37,27,77,0.35) 0%, rgba(12,18,40,0.78) 100%);
-      backdrop-filter: blur(4px);
-      overflow-y: auto;
+    /* ============================================================
+       SCENE 1: CINEMATIC CLOUD-PARTING INTRO + TITLE SCREEN
+       ============================================================ */
+    .intro-scene {
+      position: fixed; inset: 0; z-index: 300;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 58%, #fef9c3 100%);
     }
-    .title-screen.hide { display: none; }
+    .intro-scene.hide { display: none; }
+
+    /* Two Giant Fluffy Cartoon Clouds that Cover then Part Smoothly! */
+    .cloud-curtain {
+      position: absolute; top: 0; bottom: 0; width: 62%;
+      z-index: 15; pointer-events: none;
+      transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.1s ease;
+    }
+    .cloud-curtain.left {
+      left: -6%;
+      background:
+        radial-gradient(circle at 82% 28%, #ffffff 0%, #ffffff 34%, transparent 35%),
+        radial-gradient(circle at 92% 55%, #ffffff 0%, #ffffff 32%, transparent 33%),
+        radial-gradient(circle at 78% 80%, #ffffff 0%, #ffffff 36%, transparent 37%),
+        linear-gradient(90deg, #e0f2fe 0%, #ffffff 78%, transparent 100%);
+    }
+    .cloud-curtain.right {
+      right: -6%;
+      background:
+        radial-gradient(circle at 18% 26%, #ffffff 0%, #ffffff 35%, transparent 36%),
+        radial-gradient(circle at 10% 54%, #ffffff 0%, #ffffff 32%, transparent 33%),
+        radial-gradient(circle at 22% 80%, #ffffff 0%, #ffffff 36%, transparent 37%),
+        linear-gradient(270deg, #e0f2fe 0%, #ffffff 78%, transparent 100%);
+    }
+    .intro-scene.parted .cloud-curtain.left  { transform: translateX(-105%); opacity: 0; }
+    .intro-scene.parted .cloud-curtain.right { transform: translateX(105%);  opacity: 0; }
+
+    /* Playful Jumping Monsters & Floating Characters BEFORE Clouds Part! */
+    .intro-actors {
+      position: absolute; inset: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap;
+      padding: 20px; pointer-events: none;
+      transition: opacity 0.65s ease, transform 0.75s ease;
+    }
+    .intro-scene.parted .intro-actors { opacity: 0; transform: scale(1.25); }
+    .actor-sprite {
+      width: 138px; height: 138px; object-fit: contain;
+      filter: drop-shadow(0 12px 16px rgba(37,27,77,0.22));
+      animation: playfulHop 0.9s ease-in-out infinite alternate;
+    }
+    .actor-char {
+      width: 112px; height: 112px; border-radius: 26px;
+      border: 5px solid var(--ink); background: #fffbeb;
+      box-shadow: 0 8px 0 var(--ink);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 68px; font-weight: 900; color: #e11d48;
+      animation: playfulHop 0.85s ease-in-out infinite alternate;
+    }
+    @keyframes playfulHop {
+      0%   { transform: translateY(14px) rotate(-6deg) scale(0.95); }
+      100% { transform: translateY(-28px) rotate(6deg) scale(1.08); }
+    }
+
+    /* Main Title Card Revealed AFTER Clouds Part! */
+    .title-reveal {
+      position: relative; z-index: 10;
+      opacity: 0; transform: scale(0.75);
+      transition: opacity 0.8s ease 0.35s, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+      max-width: 780px; width: 94%;
+    }
+    .intro-scene.parted .title-reveal { opacity: 1; transform: scale(1); }
+
     .title-card {
       position: relative;
       background: linear-gradient(180deg, #fffdf0 0%, #ffffff 100%);
-      border: 6px solid var(--ink); border-radius: 36px;
-      max-width: 720px; width: 100%; padding: 24px 22px; text-align: center;
-      box-shadow: 0 14px 0 var(--ink), 0 26px 55px rgba(0,0,0,0.45);
-      animation: introDrop 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      border: 6px solid var(--ink); border-radius: 38px;
+      padding: 28px 26px; text-align: center;
+      box-shadow: 0 14px 0 var(--ink), 0 28px 60px rgba(0,0,0,0.32);
       overflow: hidden;
     }
-    @keyframes introDrop {
-      0% { transform: translateY(-40px) scale(0.85); opacity: 0; }
-      70% { transform: translateY(6px) scale(1.03); opacity: 1; }
-      100% { transform: translateY(0) scale(1); opacity: 1; }
-    }
     .sunburst-spin {
-      position: absolute; top: -110px; left: 50%; width: 420px; height: 420px;
-      margin-left: -210px; border-radius: 50%; opacity: 0.22; pointer-events: none;
+      position: absolute; top: -120px; left: 50%; width: 460px; height: 460px;
+      margin-left: -230px; border-radius: 50%; opacity: 0.22; pointer-events: none;
       background: repeating-conic-gradient(from 0deg, #fde047 0deg 15deg, transparent 15deg 30deg);
       animation: spinSlow 24s linear infinite;
     }
-    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-
-    .logo-badge {
+    @keyframes spinSlow { from{transform:rotate(0);} to{transform:rotate(360deg);} }
+    .logo-pill {
       position: relative; z-index: 2; display: inline-block;
-      background: linear-gradient(135deg, #ff4458 0%, #ff9933 100%);
-      color: #ffffff; border: 4px solid var(--ink); border-radius: 999px;
-      padding: 4px 18px; font-size: 16px; font-weight: 900; box-shadow: 0 4px 0 var(--ink);
-      margin-bottom: 8px;
+      background: linear-gradient(135deg, #ff4458, #ff9933); color: #fff;
+      border: 4px solid var(--ink); border-radius: 999px;
+      padding: 5px 20px; font-size: 18px; font-weight: 900; box-shadow: 0 4px 0 var(--ink);
+      margin-bottom: 10px;
     }
     .title-card h1 {
       position: relative; z-index: 2; margin: 0;
-      font-size: clamp(32px, 5vw, 44px); font-weight: 900; color: #e11d48;
-      text-shadow: 0 4px 0 #fde047, 0 6px 0 rgba(37,27,77,0.16);
-      animation: titleBounce 2.6s ease-in-out infinite;
+      font-size: clamp(46px, 7.5vw, 72px); font-weight: 900; letter-spacing: 3px;
+      background: linear-gradient(180deg, #ffea00 0%, #ff8c00 52%, #ff1e56 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 5px 0 #251b4d) drop-shadow(0 10px 18px rgba(255,30,86,0.35));
+      animation: titleSlam 2.4s ease-in-out infinite;
     }
-    @keyframes titleBounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-5px);} }
-
+    @keyframes titleSlam {
+      0%,100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-7px) scale(1.03); }
+    }
     .parade-row {
       position: relative; z-index: 2;
-      display: flex; align-items: center; justify-content: center; gap: 6px;
-      margin: 12px 0 14px; flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      margin: 18px 0 24px; flex-wrap: wrap;
     }
-    .parade-row img {
-      width: 78px; height: 78px; object-fit: contain;
-      filter: drop-shadow(0 6px 8px rgba(37,27,77,0.22));
-      animation: monsterFloat 2.4s ease-in-out infinite;
+    .parade-row img { width: 96px; height: 96px; object-fit: contain; animation: monsterFloat 2.4s ease-in-out infinite; }
+    .parade-row img.hero-w { width: 118px; height: 118px; }
+    .skip-hint {
+      position: absolute; bottom: 18px; right: 20px; z-index: 25;
+      background: rgba(255,255,255,0.85); border: 3px solid var(--ink); border-radius: 999px;
+      padding: 6px 16px; font-size: 15px; font-weight: 900; cursor: pointer;
     }
-    .parade-row img.hero-w { width: 92px; height: 92px; }
+    .intro-scene.parted .skip-hint { display: none; }
 
-    /* Trainer ID + Secret Password Login Panel */
-    .login-box {
-      position: relative; z-index: 2;
-      background: #f0f9ff; border: 4px solid var(--ink); border-radius: 24px;
-      padding: 14px 16px; margin: 0 auto 16px; max-width: 540px;
+    /* ============================================================
+       SCENE 2: LITERACY OCEAN — 20-ISLAND GLOBAL ADVENTURE MAP!
+       ============================================================ */
+    .ocean-view {
+      display: none; position: relative; z-index: 10;
+      min-height: 100vh; width: 100%;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(125,211,252,0.45), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(56,189,248,0.4), transparent 45%),
+        linear-gradient(180deg, #0ea5e9 0%, #0284c7 48%, #0369a1 100%);
+      padding: 12px 16px 32px;
     }
-    .login-title { font-size: 18px; font-weight: 900; color: #0369a1; margin-bottom: 10px; }
-    .login-inputs { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-    .login-inputs input {
-      font-family: inherit; font-size: 19px; font-weight: 800;
-      border: 3px solid var(--ink); border-radius: 14px; padding: 9px 14px;
-      width: 220px; background: #ffffff; color: var(--ink); outline: none;
+    .ocean-view.show { display: block; }
+    .ocean-waves {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.16;
+      background-image: radial-gradient(circle at 50% 0, transparent 28px, #ffffff 29px, #ffffff 33px, transparent 34px);
+      background-size: 72px 44px;
     }
-    .login-inputs input:focus { border-color: #ff4458; box-shadow: 0 0 0 4px rgba(255,68,88,0.2); }
-    .login-status { font-size: 15px; font-weight: 800; color: #059669; margin-top: 8px; min-height: 22px; }
+    .ocean-inner { position: relative; z-index: 2; max-width: 1380px; margin: 0 auto; }
+    .ocean-hud {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px;
+      background: rgba(255,255,255,0.94); border: 5px solid var(--ink); border-radius: 26px;
+      padding: 10px 18px; box-shadow: 0 7px 0 var(--ink);
+    }
+    .ocean-title { font-size: 28px; font-weight: 900; color: #0369a1; display: flex; align-items: center; gap: 10px; }
+    .sea-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .map-island {
+      position: relative;
+      border: 5px solid var(--ink); border-radius: 30px;
+      padding: 14px 12px 12px; text-align: center; cursor: pointer;
+      box-shadow: 0 9px 0 var(--ink), inset 0 5px 0 rgba(255,255,255,0.6);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      overflow: hidden;
+    }
+    .map-island:hover { transform: translateY(-4px); }
+    .map-island:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--ink); }
+    .map-island.sea-forest { background: linear-gradient(180deg, #dcfce7 0%, #86efac 100%); }
+    .map-island.sea-beach  { background: linear-gradient(180deg, #e0f2fe 0%, #fef08a 100%); }
+    .map-island.sea-meadow { background: linear-gradient(180deg, #fef9c3 0%, #bbf7d0 100%); }
+    .map-island.sea-star   { background: linear-gradient(180deg, #ede9fe 0%, #c4b5fd 100%); }
+    .map-island.cleared    { border-color: #ff4458; box-shadow: 0 0 0 4px #fde047, 0 9px 0 var(--ink); }
 
-    .menu-actions {
-      position: relative; z-index: 2;
-      display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+    .mi-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+    .mi-badge { background: #ffffff; border: 3px solid var(--ink); border-radius: 999px; padding: 2px 10px; font-size: 14px; font-weight: 900; }
+    .mi-crown { font-size: 20px; font-weight: 900; color: #e11d48; }
+    .mi-hero { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 4px 0; }
+    .mi-hero img { width: 104px; height: 104px; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(37,27,77,0.22)); }
+    .mi-core {
+      width: 78px; height: 78px; border-radius: 22px; border: 4px solid var(--ink);
+      background: #ffffff; display: flex; align-items: center; justify-content: center;
+      font-size: 54px; font-weight: 900; color: var(--ink); box-shadow: 0 5px 0 var(--ink);
     }
+    .mi-name { font-size: 20px; font-weight: 900; color: var(--ink); margin-top: 4px; }
+    .mi-prog {
+      margin-top: 6px; height: 14px; border-radius: 999px;
+      border: 3px solid var(--ink); background: #ffffff; overflow: hidden;
+    }
+    .mi-prog-fill { height: 100%; background: linear-gradient(90deg, #ff4458, #facc15); transition: width 0.35s ease; }
+    .mi-sub { font-size: 14px; font-weight: 800; color: #334155; margin-top: 4px; }
 
-    /* Main Game Shell */
+    /* ============================================================
+       SCENE 3: ISLAND PLAYGROUND — ZERO WHITESPACE, HUGE 2X SCALE!
+       ============================================================ */
     .game-shell {
-      position: relative; z-index: 2;
-      max-width: 1260px; margin: 0 auto;
-      padding: 10px 14px 22px; min-height: 100vh;
-      display: flex; flex-direction: column; gap: 10px;
+      display: none; position: relative; z-index: 2;
+      width: 100%; max-width: 100%;
+      padding: 8px 12px 14px; min-height: 100vh;
+      flex-direction: column; gap: 8px;
     }
+    .game-shell.show { display: flex; }
 
-    /* Top HUD with Trainer Level & XP Bar */
     .hud { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
     .hud-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .trainer-pill {
-      background: rgba(255,255,255,0.95); border: 4px solid var(--ink); border-radius: 999px;
+      background: rgba(255,255,255,0.96); border: 4px solid var(--ink); border-radius: 999px;
       padding: 5px 14px; box-shadow: 0 4px 0 var(--ink);
-      display: flex; align-items: center; gap: 10px;
+      display: flex; align-items: center; gap: 10px; cursor: pointer;
     }
-    .lv-badge {
-      background: #ff4458; color: #fff; border-radius: 999px;
-      padding: 2px 10px; font-size: 16px; font-weight: 900;
-    }
-    .xp-wrap { display: flex; flex-direction: column; gap: 2px; min-width: 120px; }
-    .xp-label { font-size: 14px; font-weight: 900; line-height: 1; }
-    .xp-bar { width: 124px; height: 12px; border-radius: 999px; border: 2px solid var(--ink); background: #e2e8f0; overflow: hidden; }
+    .lv-badge { background: #ff4458; color: #fff; border-radius: 999px; padding: 2px 11px; font-size: 18px; font-weight: 900; }
+    .xp-wrap { display: flex; flex-direction: column; gap: 2px; min-width: 136px; }
+    .xp-label { font-size: 15px; font-weight: 900; line-height: 1; }
+    .xp-bar { width: 138px; height: 13px; border-radius: 999px; border: 2px solid var(--ink); background: #e2e8f0; overflow: hidden; }
     .xp-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #facc15, #f97316); transition: width 0.45s ease; }
 
     .watch-rank-pill {
       background: #d8ffe9; border: 4px solid var(--ink); border-radius: 999px;
-      padding: 7px 14px; font-size: 17px; font-weight: 900; box-shadow: 0 4px 0 var(--ink);
+      padding: 7px 14px; font-size: 18px; font-weight: 900; box-shadow: 0 4px 0 var(--ink);
       cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
     }
-    .watch-rank-pill.red-rank { background: linear-gradient(135deg, #ff4458, #ff9933); color: #ffffff; }
+    .watch-rank-pill.red-rank  { background: linear-gradient(135deg, #ff4458, #ff9933); color: #ffffff; }
     .watch-rank-pill.gold-rank { background: linear-gradient(135deg, #ff3b5c, #ffd43b); color: #251b4d; }
 
-    /* Scrollable 10-Island Ribbon with ALL 10 Monster Avatars */
-    .island-ribbon {
-      display: flex; align-items: center; gap: 8px;
-      overflow-x: auto; padding: 4px 2px 8px;
-      scrollbar-width: thin;
+    /* 3-Stage Mode Switcher Bar inside Island */
+    .stage-tabs {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      background: rgba(255,255,255,0.92); border: 4px solid var(--ink); border-radius: 22px;
+      padding: 6px 12px; box-shadow: 0 5px 0 var(--ink);
     }
-    .island-btn {
-      flex: 0 0 auto;
-      border: 4px solid var(--ink); border-radius: 20px;
-      background: rgba(255,255,255,0.94); padding: 4px 11px 4px 6px;
-      display: flex; align-items: center; gap: 6px; cursor: pointer;
-      box-shadow: 0 5px 0 var(--ink); transition: transform 0.14s ease;
+    .stage-tab-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .mode-pill {
+      border: 3px solid var(--ink); border-radius: 16px; padding: 6px 14px;
+      font-size: 18px; font-weight: 900; background: #f1f5f9; color: var(--ink);
+      cursor: pointer; transition: transform 0.1s ease;
     }
-    .island-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
-    .island-btn.active { background: #ffe052; transform: translateY(-2px); }
-    .island-btn.cleared { border-color: #10b981; }
-    .island-btn img { width: 44px; height: 44px; object-fit: contain; }
-    .island-char { font-size: 28px; font-weight: 900; line-height: 1; color: var(--ink); }
-    .island-sub { font-size: 12px; font-weight: 900; color: #5b4b8a; display: block; }
+    .mode-pill.active-explore { background: #3be38c; box-shadow: 0 4px 0 var(--ink); }
+    .mode-pill.active-listen  { background: #ffd83d; box-shadow: 0 4px 0 var(--ink); }
+    .mode-pill.active-boss    { background: #ff4458; color: #fff; box-shadow: 0 4px 0 var(--ink); }
 
-    /* Quiz Banner */
+    /* Challenge / Boss Banner */
     .quiz-banner {
-      display: none; background: rgba(255,243,176,0.97);
+      display: none; background: rgba(255,243,176,0.98);
       border: 4px solid var(--ink); border-radius: 22px; padding: 10px 18px;
       box-shadow: 0 6px 0 var(--ink); align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
     .quiz-banner.show { display: flex; }
-    .quiz-msg { font-size: 24px; font-weight: 900; }
+    .quiz-banner.boss-theme { background: linear-gradient(90deg, #ffe4e6, #fef3c7); border-color: #e11d48; }
+    .quiz-msg { font-size: 26px; font-weight: 900; line-height: 1.35; }
 
-    /* Main Arena Grid (iPad Landscape & Portrait Friendly) */
-    .arena { flex: 1; display: grid; grid-template-columns: 386px 1fr; gap: 16px; align-items: stretch; }
-    @media (max-width: 960px) {
+    /* Main Arena: Full-Bleed Large Scaling (Zero Wasted Space!) */
+    .arena {
+      flex: 1; display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 14px; align-items: stretch;
+    }
+    @media (max-width: 980px) {
       .arena { grid-template-columns: 1fr; }
       .stage-card { order: 1; }
       .watch-card { order: 2; }
     }
 
     .watch-card, .stage-card {
-      background: rgba(255,255,255,0.86);
+      background: rgba(255,255,255,0.88);
       backdrop-filter: blur(8px);
-      border: 5px solid var(--ink); border-radius: 34px;
+      border: 5px solid var(--ink); border-radius: 32px;
       box-shadow: 0 10px 0 rgba(37,27,77,0.28), inset 0 5px 0 rgba(255,255,255,0.75);
-      padding: 16px; position: relative;
+      padding: 14px; position: relative;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
     }
-    .watch-card.red-glow { background: rgba(255,235,238,0.92); }
+    .watch-card.red-glow { background: rgba(255,234,237,0.93); }
 
-    /* Watch Assembly */
+    /* Enlarged 368px Watch Assembly */
     .strap {
-      width: 112px; height: 22px; border: 4px solid var(--ink);
+      width: 124px; height: 22px; border: 4px solid var(--ink);
       background: linear-gradient(90deg, #1b2838, #334155 30%, var(--watch-accent) 50%, #334155 70%, #1b2838);
     }
     .strap.top { border-radius: 16px 16px 0 0; margin-bottom: -6px; }
     .strap.bot { border-radius: 0 0 16px 16px; margin-top: -6px; }
     .watch-bezel {
-      position: relative; width: 338px; height: 338px; border-radius: 50%;
+      position: relative; width: 368px; height: 368px; border-radius: 50%;
       border: 7px solid var(--ink);
       background: radial-gradient(circle at 50% 45%, #162638 0%, #0b1220 75%);
-      box-shadow: 0 0 0 8px var(--watch-accent), 0 12px 30px var(--watch-glow), inset 0 0 26px rgba(0,0,0,0.8);
+      box-shadow: 0 0 0 9px var(--watch-accent), 0 14px 32px var(--watch-glow), inset 0 0 28px rgba(0,0,0,0.8);
       display: flex; align-items: center; justify-content: center;
       transition: box-shadow 0.35s ease;
     }
     .watch-bezel.red-burst {
       --watch-accent: #ff2e4c;
-      --watch-glow: rgba(255,46,76,0.82);
-      box-shadow: 0 0 0 10px #ff2e4c, 0 0 46px rgba(255,46,76,0.92), inset 0 0 32px rgba(255,110,64,0.55);
+      --watch-glow: rgba(255,46,76,0.85);
+      box-shadow: 0 0 0 11px #ff2e4c, 0 0 52px rgba(255,46,76,0.95), inset 0 0 34px rgba(255,110,64,0.55);
       animation: watchPop 0.5s ease;
     }
     @keyframes watchPop { 0%{transform:scale(1);} 35%{transform:scale(1.06);} 100%{transform:scale(1);} }
 
-    .dial-svg { position: absolute; inset: 8px; width: 308px; height: 308px; transition: transform 0.45s cubic-bezier(0.34,1.56,0.64,1); }
+    .dial-svg { position: absolute; inset: 8px; width: 338px; height: 338px; transition: transform 0.45s cubic-bezier(0.34,1.56,0.64,1); }
     .rad-gem {
       position: absolute; border-radius: 50%; border: 4px solid var(--ink);
       background: #ffffff; color: var(--ink); font-weight: 900;
@@ -244,135 +350,180 @@
       transition: transform 0.16s cubic-bezier(0.34,1.56,0.64,1), background 0.2s ease;
       z-index: 6; padding: 0;
     }
-    .rad-gem.selected { transform: scale(1.22); z-index: 12; box-shadow: 0 0 22px rgba(255,255,255,0.95), 0 6px 0 var(--ink); }
+    .rad-gem.selected { transform: scale(1.22); z-index: 12; box-shadow: 0 0 24px rgba(255,255,255,0.95), 0 6px 0 var(--ink); }
     .core-trigger {
-      position: relative; z-index: 10; width: 110px; height: 110px; border-radius: 50%;
+      position: relative; z-index: 10; width: 122px; height: 122px; border-radius: 50%;
       border: 5px solid var(--ink);
       background: radial-gradient(circle at 35% 28%, #9dffcb, #18d47b 58%, #0a7a47 100%);
       color: #062e1a; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      cursor: pointer; box-shadow: 0 0 26px rgba(24,212,123,0.75), inset 0 6px 0 rgba(255,255,255,0.55);
+      cursor: pointer; box-shadow: 0 0 28px rgba(24,212,123,0.75), inset 0 6px 0 rgba(255,255,255,0.55);
       transition: transform 0.12s ease, background 0.3s ease;
     }
     .core-trigger:active { transform: scale(0.88); }
     .watch-bezel.red-burst .core-trigger {
       background: radial-gradient(circle at 35% 28%, #ffcf66, #ff334b 56%, #9e0b22 100%);
-      color: #ffffff; box-shadow: 0 0 38px rgba(255,46,76,0.95);
+      color: #ffffff; box-shadow: 0 0 40px rgba(255,46,76,0.95);
     }
-    .core-label { font-size: 22px; font-weight: 900; line-height: 1.1; margin-top: 2px; }
-    .watch-tip { margin-top: 10px; font-size: 18px; font-weight: 900; background: #fff9db; border: 3px solid var(--ink); border-radius: 16px; padding: 6px 14px; }
+    .core-label { font-size: 25px; font-weight: 900; line-height: 1.1; margin-top: 2px; }
 
-    /* Stage Card: Real Proportional Interlocking Lego Blocks in Tian-Zi-Ge */
+    /* HUGE Full-Proportion Fusion Stage (No Empty Whitespace!) */
     .stage-card { justify-content: space-between; gap: 10px; overflow: hidden; }
     .structure-header { width: 100%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-    .struct-badge { background: #fef08a; border: 3px solid var(--ink); border-radius: 999px; padding: 6px 16px; font-size: 20px; font-weight: 900; box-shadow: 0 4px 0 var(--ink); }
-    .island-title-pill { background: rgba(255,255,255,0.92); border: 3px solid var(--ink); border-radius: 999px; padding: 6px 14px; font-size: 18px; font-weight: 900; color: #4c1d95; }
-    .stage-main { width: 100%; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; min-height: 315px; }
+    .struct-badge { background: #fef08a; border: 4px solid var(--ink); border-radius: 999px; padding: 6px 18px; font-size: 22px; font-weight: 900; box-shadow: 0 4px 0 var(--ink); }
+    .island-title-pill { background: #ffffff; border: 4px solid var(--ink); border-radius: 999px; padding: 6px 16px; font-size: 20px; font-weight: 900; color: #4c1d95; }
 
-    .pre-fusion-wrap { width: 100%; display: flex; align-items: center; justify-content: space-evenly; gap: 16px; flex-wrap: wrap; }
+    .stage-main { width: 100%; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; min-height: 360px; }
+
+    .pre-fusion-wrap { width: 100%; display: flex; align-items: center; justify-content: space-around; gap: 16px; flex-wrap: wrap; }
     .tianzige-board {
-      position: relative; width: 280px; height: 256px; border-radius: 28px;
-      border: 5px solid var(--ink); background: #fffef5;
-      box-shadow: inset 0 0 0 8px #f8e5b5, 0 10px 0 rgba(37,27,77,0.22);
-      padding: 16px; display: flex; align-items: center; justify-content: center;
+      position: relative; width: 356px; height: 326px; border-radius: 32px;
+      border: 6px solid var(--ink); background: #fffef5;
+      box-shadow: inset 0 0 0 10px #f8e5b5, 0 10px 0 rgba(37,27,77,0.22);
+      padding: 18px; display: flex; align-items: center; justify-content: center;
     }
-    .tianzige-board::before { content:""; position:absolute; left:50%; top:14px; bottom:14px; border-left:3px dashed rgba(239,68,68,0.32); pointer-events:none; }
-    .tianzige-board::after  { content:""; position:absolute; top:50%; left:14px; right:14px; border-top:3px dashed rgba(239,68,68,0.32); pointer-events:none; }
-    .lego-assembly { position:relative; z-index:2; width:100%; height:100%; display:flex; gap:14px; align-items:stretch; justify-content:center; }
+    .tianzige-board::before { content:""; position:absolute; left:50%; top:16px; bottom:16px; border-left:3px dashed rgba(239,68,68,0.34); pointer-events:none; }
+    .tianzige-board::after  { content:""; position:absolute; top:50%; left:16px; right:16px; border-top:3px dashed rgba(239,68,68,0.34); pointer-events:none; }
+    .lego-assembly { position:relative; z-index:2; width:100%; height:100%; display:flex; gap:16px; align-items:stretch; justify-content:center; }
     .lego-assembly.layout-lr { flex-direction: row; }
     .lego-assembly.layout-tb { flex-direction: column; }
     .lego-block {
-      position: relative; border: 4px solid var(--ink); border-radius: 20px;
+      position: relative; border: 5px solid var(--ink); border-radius: 24px;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      box-shadow: 0 7px 0 var(--ink), inset 0 5px 0 rgba(255,255,255,0.55);
-      transition: transform 0.42s cubic-bezier(0.34,1.35,0.64,1); padding: 6px;
+      box-shadow: 0 8px 0 var(--ink), inset 0 6px 0 rgba(255,255,255,0.55);
+      transition: transform 0.42s cubic-bezier(0.34,1.35,0.64,1); padding: 8px;
     }
     .lego-block::before {
-      content:""; position:absolute; top:-10px; left:50%; transform:translateX(-50%);
-      width:44px; height:8px; border-radius:6px 6px 0 0; border:3px solid var(--ink); border-bottom:none; background:inherit;
+      content:""; position:absolute; top:-12px; left:50%; transform:translateX(-50%);
+      width:52px; height:10px; border-radius:7px 7px 0 0; border:4px solid var(--ink); border-bottom:none; background:inherit;
     }
-    .lego-char { font-size: 74px; line-height: 1; font-weight: 900; }
-    .lego-tag { font-size: 16px; font-weight: 900; margin-top: 4px; white-space: nowrap; }
-    .lego-assembly.layout-tb .lego-block { flex-direction: row; gap: 12px; }
-    .lego-assembly.layout-tb .lego-char { font-size: 60px; }
+    .lego-char { font-size: 98px; line-height: 1; font-weight: 900; }
+    .lego-tag { font-size: 22px; font-weight: 900; margin-top: 6px; white-space: nowrap; }
+    .lego-assembly.layout-tb .lego-block { flex-direction: row; gap: 14px; }
+    .lego-assembly.layout-tb .lego-char { font-size: 78px; }
 
+    /* HUGE 270px Unified Hand-Painted Monster Companion */
     .monster-stage { display: flex; flex-direction: column; align-items: center; cursor: pointer; }
-    .monster-img { width: 184px; height: 184px; object-fit: contain; filter: drop-shadow(0 12px 16px rgba(37,27,77,0.25)); animation: monsterFloat 2.8s ease-in-out infinite; }
+    .monster-img { width: 270px; height: 270px; object-fit: contain; filter: drop-shadow(0 14px 18px rgba(37,27,77,0.26)); animation: monsterFloat 2.8s ease-in-out infinite; }
     .monster-img.cheer { animation: monsterCheer 0.65s ease 2; }
-    @keyframes monsterFloat { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
-    @keyframes monsterCheer { 0%,100%{transform:translateY(0) scale(1);} 40%{transform:translateY(-24px) scale(1.14) rotate(-5deg);} 75%{transform:translateY(-14px) scale(1.1) rotate(5deg);} }
-    .pedestal { width: 146px; height: 22px; border-radius: 50%; background: radial-gradient(circle, rgba(168,85,247,0.55), rgba(168,85,247,0.12)); border: 3px solid rgba(147,51,234,0.4); margin-top: -10px; }
-    .monster-pill { margin-top: 8px; background: #f3e8ff; border: 3px solid var(--ink); border-radius: 999px; padding: 4px 16px; font-size: 19px; font-weight: 900; }
+    @keyframes monsterFloat { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-12px);} }
+    @keyframes monsterCheer { 0%,100%{transform:translateY(0) scale(1);} 40%{transform:translateY(-26px) scale(1.14) rotate(-5deg);} 75%{transform:translateY(-14px) scale(1.1) rotate(5deg);} }
+    .pedestal { width: 210px; height: 28px; border-radius: 50%; background: radial-gradient(circle, rgba(168,85,247,0.55), rgba(168,85,247,0.12)); border: 3px solid rgba(147,51,234,0.4); margin-top: -14px; }
+    /* Monster Evolution Aura + Wearable Accessory Props */
+    .monster-wrap { position: relative; display: flex; align-items: center; justify-content: center; }
+    .evo-aura {
+      position: absolute; width: 256px; height: 256px; border-radius: 50%; pointer-events: none;
+      display: none; animation: spinSlow 10s linear infinite;
+    }
+    .evo-aura.lv2 {
+      display: block;
+      background: radial-gradient(circle, rgba(250,204,21,0.35) 35%, rgba(56,189,248,0.18) 65%, transparent 72%);
+      border: 4px dashed rgba(250,204,21,0.75);
+    }
+    .evo-aura.lv3 {
+      display: block;
+      background: radial-gradient(circle, rgba(255,68,88,0.38) 32%, rgba(250,204,21,0.28) 62%, transparent 72%);
+      border: 5px dashed #ff4458;
+      box-shadow: 0 0 36px rgba(255,68,88,0.45);
+    }
+    .acc-prop {
+      position: absolute; z-index: 12; pointer-events: none;
+      font-size: 56px; filter: drop-shadow(0 4px 4px rgba(0,0,0,0.3));
+      animation: monsterFloat 2.8s ease-in-out infinite;
+    }
+    .acc-prop.pos-head { top: -16px; left: 50%; margin-left: -28px; }
+    .acc-prop.pos-eyes { top: 74px; left: 50%; margin-left: -28px; font-size: 48px; }
+    .acc-prop.pos-side { top: 10px; right: 6px; font-size: 50px; }
+    .evo-stage-tag {
+      display: inline-block; margin-top: 4px; padding: 2px 12px; border-radius: 999px;
+      font-size: 14px; font-weight: 900; border: 2px solid var(--ink); background: #fef08a;
+    }
+    .wardrobe-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 14px 0 18px; }
+    .acc-card {
+      border: 4px solid var(--ink); border-radius: 20px; padding: 12px; background: #fff;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px;
+      box-shadow: 0 5px 0 var(--ink);
+    }
+    .acc-card.equipped { background: #fef08a; border-color: #ff4458; }
+    .acc-card.locked { opacity: 0.55; background: #f1f5f9; }
 
-    /* Post-Fusion Result */
-    .post-fusion-wrap { display: none; width: 100%; flex-direction: column; align-items: center; gap: 12px; }
+    /* Post-Fusion Result: MASSIVE 186px Character + Giant 30px Bubble */
+    .monster-pill { margin-top: 8px; background: #f3e8ff; border: 4px solid var(--ink); border-radius: 999px; padding: 5px 20px; font-size: 22px; font-weight: 900; }
+    .audio-ctrl-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .post-fusion-wrap { display: none; width: 100%; flex-direction: column; align-items: center; gap: 14px; }
     .post-fusion-wrap.show { display: flex; }
-    .result-hero { display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap; }
     .giant-result-char {
-      position: relative; width: 184px; height: 184px; border-radius: 32px;
-      border: 6px solid #ff2e4c; background: #fffef7;
-      box-shadow: 0 10px 0 var(--ink), 0 0 30px rgba(255,46,76,0.35);
+      position: relative; width: 234px; height: 234px; border-radius: 36px;
+      border: 7px solid #ff2e4c; background: #fffef7;
+      box-shadow: 0 11px 0 var(--ink), 0 0 34px rgba(255,46,76,0.38);
       display: flex; align-items: center; justify-content: center;
-      font-size: 140px; line-height: 1; font-weight: 900; color: var(--ink);
+      font-size: 186px; line-height: 1; font-weight: 900; color: var(--ink);
       animation: charBounceIn 0.45s cubic-bezier(0.22,1,0.36,1);
     }
-    .giant-result-char::before { content:""; position:absolute; left:50%; top:10px; bottom:10px; border-left:2px dashed rgba(239,68,68,0.28); }
-    .giant-result-char::after  { content:""; position:absolute; top:50%; left:10px; right:10px; border-top:2px dashed rgba(239,68,68,0.28); }
+    .giant-result-char::before { content:""; position:absolute; left:50%; top:12px; bottom:12px; border-left:2px dashed rgba(239,68,68,0.28); }
+    .giant-result-char::after  { content:""; position:absolute; top:50%; left:12px; right:12px; border-top:2px dashed rgba(239,68,68,0.28); }
     @keyframes charBounceIn { 0%{transform:scale(0.4) rotate(-8deg);opacity:0;} 65%{transform:scale(1.12) rotate(3deg);opacity:1;} 100%{transform:scale(1) rotate(0);opacity:1;} }
-    .result-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-    .result-words { font-size: 36px; font-weight: 900; color: #d91c3c; line-height: 1.15; }
-    .formula-chips { display: flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 900; flex-wrap: wrap; }
-    .f-chip { padding: 4px 12px; border-radius: 14px; border: 3px solid var(--ink); }
-    .speech-row { width: 100%; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    .mini-cheer-img { width: 104px; height: 104px; object-fit: contain; animation: monsterCheer 0.75s ease 2; cursor: pointer; }
+    .result-hero { display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; }
+    .result-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .result-words { font-size: 42px; font-weight: 900; color: #d91c3c; line-height: 1.15; }
+    .formula-chips { display: flex; align-items: center; gap: 10px; font-size: 26px; font-weight: 900; flex-wrap: wrap; }
+    .f-chip { padding: 5px 14px; border-radius: 16px; border: 4px solid var(--ink); }
+    .speech-row { width: 100%; display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .mini-cheer-img { width: 144px; height: 144px; object-fit: contain; animation: monsterCheer 0.75s ease 2; cursor: pointer; }
     .speech-bubble {
-      flex: 1; min-width: 260px; max-width: 580px;
-      background: #ffffff; border: 4px solid var(--ink); border-radius: 26px;
-      padding: 12px 18px; font-size: 25px; font-weight: 900; line-height: 1.48;
-      box-shadow: 0 6px 0 var(--ink); text-align: left;
+      flex: 1; min-width: 280px; max-width: 680px;
+      background: #ffffff; border: 5px solid var(--ink); border-radius: 28px;
+      padding: 14px 22px; font-size: 29px; font-weight: 900; line-height: 1.45;
+      box-shadow: 0 7px 0 var(--ink); text-align: left;
     }
 
     /* FX Layer */
     .fx-layer { position: absolute; inset: 0; pointer-events: none; display: flex; align-items: center; justify-content: center; overflow: hidden; z-index: 20; }
-    .shockwave { position: absolute; width: 140px; height: 140px; border-radius: 50%; border: 10px solid #ff2e4c; animation: waveBoom 0.65s ease-out forwards; }
-    @keyframes waveBoom { 0%{transform:scale(0.45);opacity:1;} 100%{transform:scale(3.2);opacity:0;} }
-    .confetti-star { position: absolute; font-size: 32px; animation: starFly 0.9s ease-out forwards; }
-    @keyframes starFly { 0%{transform:translate(0,0) scale(0.5);opacity:1;} 100%{transform:translate(var(--tx),var(--ty)) scale(1.25) rotate(240deg);opacity:0;} }
+    .shockwave { position: absolute; width: 160px; height: 160px; border-radius: 50%; border: 12px solid #ff2e4c; animation: waveBoom 0.65s ease-out forwards; }
+    @keyframes waveBoom { 0%{transform:scale(0.45);opacity:1;} 100%{transform:scale(3.4);opacity:0;} }
+    .confetti-star { position: absolute; font-size: 36px; animation: starFly 0.9s ease-out forwards; }
+    @keyframes starFly { 0%{transform:translate(0,0) scale(0.5);opacity:1;} 100%{transform:translate(var(--tx),var(--ty)) scale(1.3) rotate(240deg);opacity:0;} }
 
-    /* Bottom Progress Pokéballs */
+    /* Bottom Progress Strip */
     .catch-strip {
-      width: 100%; background: rgba(255,249,219,0.95);
-      border: 4px solid var(--ink); border-radius: 24px; padding: 9px 14px;
+      width: 100%; background: rgba(255,249,219,0.96);
+      border: 4px solid var(--ink); border-radius: 24px; padding: 9px 16px;
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
     }
     .ball-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .catch-ball {
-      width: 48px; height: 48px; border-radius: 50%; border: 4px solid var(--ink);
+      width: 54px; height: 54px; border-radius: 50%; border: 4px solid var(--ink);
       background: linear-gradient(180deg, #e2e8f0 50%, #ffffff 50%);
-      color: #64748b; font-size: 24px; font-weight: 900;
+      color: #64748b; font-size: 28px; font-weight: 900;
       display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
     }
     .catch-ball.caught {
       background: linear-gradient(180deg, #ff4458 48%, #251b4d 48%, #251b4d 54%, #ffffff 54%);
       color: #ffffff; text-shadow: 0 2px 4px #251b4d, 0 0 6px #251b4d; box-shadow: 0 4px 0 var(--ink);
     }
-    .goal-hint { font-size: 18px; font-weight: 900; color: #7c3aed; }
+    .goal-hint { font-size: 21px; font-weight: 900; color: #7c3aed; }
 
     /* Modals */
-    .modal-mask { position: fixed; inset: 0; z-index: 250; background: rgba(25,16,56,0.74); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-mask { position: fixed; inset: 0; z-index: 400; background: rgba(25,16,56,0.75); display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-mask.show { display: flex; }
     .modal-card {
       background: linear-gradient(180deg, #fffbe6 0%, #ffffff 100%);
       border: 6px solid var(--ink); border-radius: 34px;
-      max-width: 620px; width: 100%; padding: 24px; text-align: center;
+      max-width: 640px; width: 100%; padding: 24px; text-align: center;
       box-shadow: 0 14px 0 var(--ink); max-height: 92vh; overflow-y: auto;
     }
-    .modal-card h2 { margin: 0 0 8px; font-size: 30px; font-weight: 900; color: #e11d48; }
-    .modal-card p { font-size: 20px; font-weight: 800; margin: 8px 0 16px; line-height: 1.45; }
-    .modal-hero-img { width: 200px; height: 200px; object-fit: contain; margin: 6px auto; display: block; animation: monsterFloat 2.4s ease-in-out infinite; }
-    .dex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 12px 0 16px; }
-    .dex-item { border: 4px solid var(--ink); border-radius: 20px; padding: 10px; background: #ffffff; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .modal-card h2 { margin: 0 0 8px; font-size: 32px; font-weight: 900; color: #e11d48; }
+    .modal-card p { font-size: 21px; font-weight: 800; margin: 8px 0 16px; line-height: 1.45; }
+    .modal-hero-img { width: 220px; height: 220px; object-fit: contain; margin: 6px auto; display: block; animation: monsterFloat 2.4s ease-in-out infinite; }
+    .login-inputs { display: flex; flex-direction: column; gap: 12px; align-items: center; margin: 14px 0; }
+    .login-inputs input {
+      font-family: inherit; font-size: 22px; font-weight: 800;
+      border: 4px solid var(--ink); border-radius: 16px; padding: 11px 16px;
+      width: 100%; max-width: 360px; background: #ffffff; color: var(--ink);
+    }
+    .dex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin: 12px 0 16px; }
+    .dex-item { border: 4px solid var(--ink); border-radius: 20px; padding: 8px; background: #ffffff; display: flex; flex-direction: column; align-items: center; gap: 4px; }
     .dex-item.locked img { filter: brightness(0) opacity(0.24); }
-    .dex-item img { width: 88px; height: 88px; object-fit: contain; }
+    .dex-item img { width: 90px; height: 90px; object-fit: contain; }
     .dex-item span { font-size: 15px; font-weight: 900; }
 
     .guide-step {
@@ -382,7 +533,7 @@
     }
     .guide-num {
       width: 38px; height: 38px; border-radius: 50%; background: #ffd83d; border: 3px solid var(--ink);
-      display: flex; align-items: center; justify-content: center; font-weight: 900; shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-weight: 900; flex: 0 0 38px;
     }
 
     /* Printable Paper Cards */
@@ -394,7 +545,7 @@
     .p-tile { border-radius: 12px; border: 3px solid #251b4d; padding: 6px 10px; font-weight: 900; display: flex; flex-direction: column; align-items: center; }
 
     @media print {
-      .world-bg, .world-tint, .world-sparkles, .title-screen, .game-shell, .modal-mask, .no-print { display: none !important; }
+      .world-bg, .world-tint, .world-sparkles, .intro-scene, .ocean-view, .game-shell, .modal-mask, .no-print { display: none !important; }
       #print-sheet { display: block !important; padding: 0 !important; }
       .print-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 10px !important; }
       .p-card { break-inside: avoid; page-break-inside: avoid; }
@@ -411,90 +562,115 @@
     <span class="sparkle" style="bottom:24%;right:12%;animation-delay:4.4s;">✨</span>
   </div>
 
-  <!-- Real Animated Game Start Menu Screen (with Trainer ID + Secret Code Login!) -->
-  <div class="title-screen" id="title-screen">
-    <div class="title-card">
-      <div class="sunburst-spin"></div>
-      <div class="logo-badge">✨ 10 大精靈島 × 53 個作文漢字 × 變身手錶升級 ✨</div>
-      <h1>星錶精靈・漢字大冒險</h1>
-      <div class="parade-row" id="parade-row"></div>
+  <!-- SCENE 1: CINEMATIC CLOUD-PARTING INTRO -> TITLE MENU -->
+  <div class="intro-scene" id="intro-scene">
+    <div class="cloud-curtain left"></div>
+    <div class="cloud-curtain right"></div>
+    <div class="intro-actors" id="intro-actors"></div>
+    <button class="skip-hint" onclick="partCloudsNow()">點這裡散開雲朵 ✨</button>
 
-      <div class="login-box">
-        <div class="login-title">🪪 訓練家存檔登入（自動記住你的精靈與升級進度！）</div>
-        <div class="login-inputs">
-          <input id="inp-id" type="text" placeholder="輸入訓練家代號（例如：小星）" maxlength="16" />
-          <input id="inp-pin" type="password" placeholder="4位秘密密碼（例如：1234）" maxlength="12" />
+    <div class="title-reveal">
+      <div class="title-card">
+        <div class="sunburst-spin"></div>
+        <div class="logo-pill">✨ 20 座精靈島 × 100 個作文漢字 × 變身手錶進化 ✨</div>
+        <h1>漢字精靈進化島</h1>
+        <div class="parade-row" id="parade-row"></div>
+        <div style="position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;">
+          <button class="toy-btn red" style="font-size:28px;padding:16px 44px;border-radius:28px;" onclick="openLoginModal()">
+            🚀 開始遊戲！
+          </button>
+          <button class="toy-btn yellow" style="font-size:22px;padding:14px 24px;" onclick="openGuide()">📖 遊戲說明</button>
+          <button class="toy-btn sky" style="font-size:22px;padding:14px 24px;" onclick="openSettings()">⚙️ 遊戲設定</button>
         </div>
-        <div class="login-status" id="login-status">💡 首次遊玩直接填名字和密碼，系統就會為你建立專屬冒險存檔！</div>
-      </div>
-
-      <div class="menu-actions">
-        <button class="toy-btn red" style="font-size:26px; padding:14px 36px; border-radius:26px;" onclick="loginAndStart()">
-          🚀 <span id="start-btn-text">開始冒險！</span>
-        </button>
-        <button class="toy-btn yellow" onclick="openGuide()">📖 遊戲說明</button>
-        <button class="toy-btn sky" onclick="openSettings()">⚙️ 遊戲設定</button>
       </div>
     </div>
   </div>
 
-  <!-- Main Game Shell -->
+  <!-- SCENE 2: LITERACY OCEAN 20-ISLAND GLOBAL ADVENTURE MAP -->
+  <div class="ocean-view" id="ocean-view">
+    <div class="ocean-waves"></div>
+    <div class="ocean-inner">
+      <div class="ocean-hud">
+        <div class="ocean-title">🌊 識字大海・20 座精靈島總地圖</div>
+        <div class="hud-group">
+          <div class="trainer-pill" onclick="openDex()">
+            <span class="lv-badge" id="map-lv">Lv.1</span>
+            <div class="xp-wrap">
+              <span class="xp-label"><span id="map-name">小星</span>・⭐<span id="map-stars">0</span>/100</span>
+              <div class="xp-bar"><div class="xp-fill" id="map-xp-fill"></div></div>
+            </div>
+          </div>
+          <button class="toy-btn purple" onclick="openDex()">🏆 圖鑑 (<span id="map-mon-count">0</span>/20)</button>
+          <button class="toy-btn orange" onclick="openWardrobe()">🎀 精靈裝扮</button>
+          <button class="toy-btn yellow" onclick="openGuide()">📖 說明</button>
+          <button id="map-bgm" class="toy-btn icon-only" onclick="toggleBGM()">🎵</button>
+          <button class="toy-btn icon-only" onclick="openSettings()">⚙️</button>
+        </div>
+      </div>
+      <div class="sea-grid" id="sea-grid"></div>
+    </div>
+  </div>
+
+  <!-- SCENE 3: ISLAND PLAYGROUND -->
   <div class="game-shell" id="game-shell">
     <div class="hud">
       <div class="hud-group">
-        <div class="trainer-pill" title="點擊查看訓練家存檔與圖鑑" style="cursor:pointer;" onclick="openDex()">
+        <button class="toy-btn sky" onclick="goToOceanMap()">🗺️ 識字大海地圖</button>
+        <div class="trainer-pill" onclick="openDex()">
           <span class="lv-badge" id="lv-badge">Lv.1</span>
           <div class="xp-wrap">
-            <span class="xp-label"><span id="hud-name">小星</span>・⭐<span id="star-count">0</span>/53</span>
+            <span class="xp-label"><span id="hud-name">小星</span>・⭐<span id="star-count">0</span>/100</span>
             <div class="xp-bar"><div class="xp-fill" id="xp-fill"></div></div>
           </div>
         </div>
         <button id="watch-rank-btn" class="watch-rank-pill" onclick="toggleWatchSkin()">⌚ <span id="watch-rank-text">Lv.1 翡翠錶</span></button>
       </div>
-
       <div class="hud-group">
-        <button id="btn-mode" class="toy-btn yellow" onclick="toggleQuizMode()">🎯 升級挑戰</button>
         <button class="toy-btn purple" onclick="openDex()">🏆 圖鑑</button>
-        <button class="toy-btn sky" onclick="openGuide()">📖</button>
-        <button id="btn-bgm" class="toy-btn icon-only" onclick="toggleBGM()" title="開關背景音樂">🎵</button>
-        <button id="btn-sound" class="toy-btn icon-only" onclick="toggleSound()" title="開關音效與朗讀">🔊</button>
-        <button class="toy-btn icon-only" onclick="openSettings()" title="遊戲設定與老師控制台">⚙️</button>
+        <button class="toy-btn orange" onclick="openWardrobe()">🎀 裝扮</button>
+        <button id="btn-bgm" class="toy-btn icon-only" onclick="toggleBGM()" title="開關輕音樂">🎵</button>
+        <button id="btn-sound" class="toy-btn icon-only" onclick="toggleSound()" title="開關音效">🔊</button>
+        <button class="toy-btn icon-only" onclick="openSettings()" title="遊戲設定">⚙️</button>
       </div>
     </div>
 
-    <!-- 10 Monster Islands Ribbon -->
-    <div class="island-ribbon" id="island-bar"></div>
+    <!-- 3-Stage Diverse Challenge Switcher -->
+    <div class="stage-tabs">
+      <div class="stage-tab-group">
+        <button id="tab-explore" class="mode-pill active-explore" onclick="setPlayMode('explore')">① ⌚ 積木合體學新字 (+10 XP)</button>
+        <button id="tab-listen"  class="mode-pill" onclick="setPlayMode('listen')">② 🎯 聽音辨義挑戰 (+25 XP)</button>
+        <button id="tab-boss"    class="mode-pill" onclick="setPlayMode('boss')">③ ⚡ 作文填空 BOSS 戰 (+50 XP)</button>
+      </div>
+      <div id="boss-streak-pill" style="font-size:18px;font-weight:900;color:#e11d48;"></div>
+    </div>
 
-    <!-- Challenge Prompt -->
+    <!-- Challenge / Boss Prompt Banner -->
     <div id="quiz-banner" class="quiz-banner">
-      <div class="quiz-msg" id="quiz-msg">🎯 找出正確寶石按變身，答對獲得雙倍經驗值 +25 XP！</div>
+      <div class="quiz-msg" id="quiz-msg">🎯 找出正確寶石按變身！</div>
       <div style="display:flex; gap:10px;">
         <button class="toy-btn sky" onclick="speakQuiz()">🔊 再聽一次</button>
-        <button class="toy-btn green" onclick="nextQuiz()">換一題 ➡️</button>
+        <button class="toy-btn green" onclick="nextChallenge()">換一題 ➡️</button>
       </div>
     </div>
 
-    <!-- Main Arena -->
+    <!-- Full-Bleed Large Arena -->
     <div class="arena">
-      <!-- Watch Panel -->
       <div class="watch-card" id="watch-card">
         <div class="strap top"></div>
         <div class="watch-bezel" id="watch-bezel">
-          <svg id="dial-svg" class="dial-svg" viewBox="0 0 308 308">
-            <circle id="dial-circle" cx="154" cy="154" r="134" fill="none" stroke="#18d47b" stroke-opacity="0.55" stroke-width="8" stroke-dasharray="18 10" />
-            <polygon points="154,4 142,24 166,24" fill="#ffe052" />
+          <svg id="dial-svg" class="dial-svg" viewBox="0 0 338 338">
+            <circle id="dial-circle" cx="169" cy="169" r="148" fill="none" stroke="#18d47b" stroke-opacity="0.55" stroke-width="9" stroke-dasharray="18 10" />
+            <polygon points="169,4 156,26 182,26" fill="#ffe052" />
           </svg>
           <div id="dial-nodes"></div>
           <button class="core-trigger" onclick="handleTransform()">
-            <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M4 2h16l-6.5 10L20 22H4l6.5-10L4 2z"/></svg>
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M4 2h16l-6.5 10L20 22H4l6.5-10L4 2z"/></svg>
             <span class="core-label" id="core-label">變身！</span>
           </button>
         </div>
         <div class="strap bot"></div>
-        <div class="watch-tip">① 選外圈寶石　② 按中間變身！</div>
       </div>
 
-      <!-- Fusion Stage Panel -->
       <div class="stage-card">
         <div class="structure-header">
           <div class="struct-badge" id="struct-badge">🧱 左右結構・左窄右寬</div>
@@ -504,6 +680,7 @@
         <div class="stage-main">
           <div class="fx-layer" id="fx-layer"></div>
 
+          <!-- Pre-Fusion: Massive Tian-Zi-Ge Lego Blocks + Huge 270px Unified Monster -->
           <div class="pre-fusion-wrap" id="pre-fusion">
             <div class="tianzige-board">
               <div class="lego-assembly layout-lr" id="lego-assembly">
@@ -519,31 +696,39 @@
             </div>
 
             <div class="monster-stage" onclick="pokeMonster()">
-              <img id="stage-monster-img" class="monster-img" src="" alt="小精靈" />
+              <div class="monster-wrap">
+                <div class="evo-aura" id="evo-aura"></div>
+                <span class="acc-prop" id="stage-acc-prop"></span>
+                <img id="stage-monster-img" class="monster-img" src="" alt="小精靈" />
+              </div>
               <div class="pedestal"></div>
               <div class="monster-pill" id="stage-monster-name">果凍變變獸</div>
+              <div class="evo-stage-tag" id="evo-stage-tag">🌱 初階精靈</div>
             </div>
           </div>
 
+          <!-- Post-Fusion: Giant 186px Char + 30px Comic Bubble -->
           <div class="post-fusion-wrap" id="post-fusion">
             <div class="result-hero">
-              <div id="giant-char" class="kaiti giant-result-char">清</div>
+              <div id="giant-char" class="kaiti giant-result-char" onclick="speakCharOnly()" style="cursor:pointer;" title="點大字只聽單字讀音">清</div>
               <div class="result-meta">
-                <div id="result-words" class="result-words">清楚・清澈</div>
+                <div id="result-words" class="result-words" onclick="speakWordsAndSent()" style="cursor:pointer;" title="點詞語朗讀詞語和造句">清楚・清澈</div>
                 <div class="formula-chips">
                   <span id="chip-1" class="f-chip kaiti">氵</span>
                   <span>＋</span>
                   <span id="chip-2" class="f-chip kaiti">青</span>
                 </div>
-                <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                  <button class="toy-btn red" onclick="speakCurrent()">🔊 朗讀造句</button>
+                <div class="audio-ctrl-row">
+                  <button class="toy-btn green" onclick="speakCharOnly()">🔊 只聽單字</button>
+                  <button class="toy-btn sky" onclick="speakWordsAndSent()">📖 詞語＋造句</button>
+                  <button class="toy-btn red" onclick="stopSpeaking()">⏹️ 停止朗讀</button>
                   <button class="toy-btn yellow" onclick="resetStage()">🔄 拆開積木</button>
                 </div>
               </div>
             </div>
             <div class="speech-row">
-              <img id="cheer-monster-img" class="mini-cheer-img" src="" alt="歡呼精靈" onclick="speakCurrent()" />
-              <div class="speech-bubble" id="result-sentence"></div>
+              <img id="cheer-monster-img" class="mini-cheer-img" src="" alt="歡呼精靈" onclick="speakWordsAndSent()" />
+              <div class="speech-bubble" id="result-sentence" onclick="speakWordsAndSent()" style="cursor:pointer;"></div>
             </div>
           </div>
         </div>
@@ -552,6 +737,23 @@
           <div class="ball-row" id="ball-row"></div>
           <div class="goal-hint" id="goal-hint">再收服 3 字解鎖🔥烈焰紅錶！</div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGIN MODAL (Appears ONLY AFTER clicking Start Game!) -->
+  <div class="modal-mask" id="login-modal">
+    <div class="modal-card">
+      <h2 style="color:#0284c7;">🪪 訓練家存檔登入</h2>
+      <p style="font-size:18px;color:#475569;margin-bottom:8px;">輸入你的名字和 4 位秘密密碼，系統會永久保存你收服的 20 隻精靈與升級進度！</p>
+      <div class="login-inputs">
+        <input id="inp-id" type="text" placeholder="訓練家名字（例如：小星）" maxlength="16" />
+        <input id="inp-pin" type="password" placeholder="4位秘密密碼（例如：1234）" maxlength="12" />
+      </div>
+      <div id="login-status" style="font-size:16px;font-weight:800;color:#059669;min-height:24px;margin-bottom:14px;"></div>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <button class="toy-btn red" style="font-size:24px;padding:12px 34px;" onclick="confirmLogin()">🌊 出發！進入識字大海</button>
+        <button class="toy-btn" onclick="closeModal('login-modal')">返回</button>
       </div>
     </div>
   </div>
@@ -569,37 +771,48 @@
   <!-- Game Guide Modal -->
   <div class="modal-mask" id="guide-modal">
     <div class="modal-card">
-      <h2 style="color:#0284c7;">📖 怎麼玩？冒險指南</h2>
-      <div class="guide-step"><div class="guide-num">1</div><div>先點上方的<strong>可愛精靈頭像</strong>，飛到森林、海灘、花坡或星空島！</div></div>
-      <div class="guide-step"><div class="guide-num">2</div><div>點選左邊<strong>變身手錶外圈的能量寶石</strong>，每種寶石都有專屬魔法音效喔！</div></div>
-      <div class="guide-step"><div class="guide-num">3</div><div>按下中間<strong>「變身！」大按鈕</strong>，兩塊積木就會照真實比例卡進田字格，手錶還會爆發<strong>🔥烈焰紅光</strong>！</div></div>
-      <div class="guide-step"><div class="guide-num">4</div><div><strong>下一步能得到什麼？</strong><br/>⭐ 學會 3 字 → 解鎖 <strong>🔥 烈焰紅寶錶</strong><br/>🏝️ 集滿 1 座島 → 正式收服該島<strong>可愛小精靈</strong>進圖鑑<br/>🎯 玩「升級挑戰」→ 雙倍 XP 衝上 <strong>Lv.6 傳說星夢王</strong>＋解鎖 <strong>👑 星際終極錶</strong>！</div></div>
-      <button class="toy-btn green" style="font-size:22px; padding:10px 30px;" onclick="closeModal('guide-modal')">我知道了！開始玩 🚀</button>
+      <h2 style="color:#0284c7;">📖 冒險指南：怎麼玩＆升級獎勵</h2>
+      <div class="guide-step"><div class="guide-num">1</div><div>在<strong>🌊 識字大海總地圖</strong>挑一座想探索的精靈島（共有 20 座島、100 個作文漢字！）。</div></div>
+      <div class="guide-step"><div class="guide-num">2</div><div>每座島都有 <strong>3 種關卡</strong>：① 積木合體學新字 → ② 聽音辨義挑戰 → ③ <strong>⚡ 作文填空 BOSS 戰（連對 3 題贏皇冠！）</strong>。</div></div>
+      <div class="guide-step"><div class="guide-num">3</div><div>按下手錶中間「變身！」，積木按<strong>真實比例</strong>卡進田字格，手錶爆發<strong>🔥 烈焰紅光</strong>！</div></div>
+      <div class="guide-step"><div class="guide-num">4</div><div><strong>升級獎勵：</strong>學會 3 字 → <strong>🔥 烈焰紅寶錶</strong>｜集滿一島或打贏 BOSS → <strong>收服專屬精靈</strong>｜學會 25 字 → <strong>👑 星際終極錶</strong>！</div></div>
+      <button class="toy-btn green" style="font-size:22px;padding:10px 30px;" onclick="closeModal('guide-modal')">我知道了！🚀</button>
     </div>
   </div>
 
-  <!-- Pokédex Modal (10 Monsters + Watch Evolution) -->
+  <!-- 20-Monster Pokédex Modal -->
   <div class="modal-mask" id="dex-modal">
-    <div class="modal-card" style="max-width:740px;">
-      <h2 style="color:#7c3aed;">🏆 我的精靈與手錶圖鑑（<span id="dex-summary">0/10</span> 隻精靈）</h2>
+    <div class="modal-card" style="max-width:820px;">
+      <h2 style="color:#7c3aed;">🏆 精靈與手錶圖鑑（已收服 <span id="dex-summary">0/20</span> 隻精靈）</h2>
       <div class="dex-grid" id="dex-grid"></div>
-      <button class="toy-btn yellow" style="font-size:22px; padding:10px 28px;" onclick="closeModal('dex-modal')">回到遊戲</button>
+      <button class="toy-btn yellow" style="font-size:22px;padding:10px 28px;" onclick="closeModal('dex-modal')">回到遊戲</button>
     </div>
   </div>
 
-  <!-- Settings & Teacher Console Modal -->
+  <!-- Monster Wardrobe / Accessory Reward Modal -->
+  <div class="modal-mask" id="wardrobe-modal">
+    <div class="modal-card">
+      <h2 style="color:#ea580c;">🎀 精靈百寶裝扮屋</h2>
+      <p style="font-size:18px;color:#475569;margin-bottom:6px;">學會越多字，就能免費解鎖超可愛精靈配飾戴在精靈身上喔！</p>
+      <div class="wardrobe-grid" id="wardrobe-grid"></div>
+      <button class="toy-btn yellow" style="font-size:22px;padding:10px 28px;" onclick="closeModal('wardrobe-modal')">穿上回到遊戲 ✨</button>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
   <div class="modal-mask" id="settings-modal">
     <div class="modal-card" style="text-align:left;">
-      <h2 style="color:#0f172a; font-size:26px;">⚙️ 遊戲設定與老師控制台</h2>
-      <p style="font-size:15px; color:#475569; font-weight:700; margin-bottom:14px;">
-        目前登入訓練家：<strong id="set-trainer">未登入</strong>（進度已自動儲存在本機瀏覽器）
+      <h2 style="color:#0f172a;font-size:26px;">⚙️ 遊戲設定與老師控制台</h2>
+      <p style="font-size:16px;color:#475569;font-weight:700;margin-bottom:14px;">
+        目前訓練家：<strong id="set-trainer">未登入</strong>（20 島共 100 個香港小一至小三規範作文高頻字）
       </p>
-      <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:16px;">
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
         <button id="t-lang" class="toy-btn sky" onclick="toggleLang()">🗣️ 朗讀語音：粵語（點擊切換普通話）</button>
+        <button id="t-speech-mode" class="toy-btn orange" onclick="toggleAutoSpeechMode()">🔊 合體自動播報：只讀單字（點切詞語造句）</button>
         <button id="t-bgm" class="toy-btn purple" onclick="toggleBGM()">🎵 卡通輕音樂：開啟</button>
         <button id="t-focus" class="toy-btn yellow" onclick="toggleFocus()">✨ 背景微動效：開啟（點擊切換專注靜態）</button>
-        <button class="toy-btn green" onclick="openPrintSheet()">🖨️ 打開回家紙本配對卡（全 53 字 A4 列印版）</button>
-        <button class="toy-btn" onclick="backToTitle()">🪪 返回主畫面／切換訓練家帳號</button>
+        <button class="toy-btn green" onclick="openPrintSheet()">🖨️ 打開回家紙本配對卡（全 100 字 A4 列印版）</button>
+        <button class="toy-btn" onclick="switchAccount()">🪪 切換訓練家帳號／重看開場動畫</button>
         <button class="toy-btn red" onclick="resetCurrentSave()">🗑️ 重置目前帳號進度</button>
       </div>
       <div style="text-align:center;"><button class="toy-btn" onclick="closeModal('settings-modal')">關閉設定</button></div>
@@ -608,9 +821,9 @@
 
   <!-- Printable Paper Cards -->
   <div id="print-sheet">
-    <div class="no-print" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-      <h2 style="margin:0; font-size:24px;">🖨️ 回家紙本配對卡（10 島共 53 個香港小一至小三作文高頻字）</h2>
-      <div style="display:flex; gap:10px;">
+    <div class="no-print" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <h2 style="margin:0;font-size:24px;">🖨️ 回家紙本配對卡（20 島共 100 個香港小一至小三作文高頻字）</h2>
+      <div style="display:flex;gap:10px;">
         <button class="toy-btn green" onclick="window.print()">🖨️ 列印 A4 紙本卡</button>
         <button class="toy-btn yellow" onclick="closePrintSheet()">⬅️ 返回遊戲</button>
       </div>
@@ -619,149 +832,204 @@
   </div>
 
   <script>
-    const CATALOG = {"schemaVersion": "2.0", "title": "星錶精靈・漢字大冒險", "standard": "香港教育局《香港小學學習字詞表》第一學習階段（小一至小三）", "structures": {"lr_narrow_left": {"label": "左右結構・左窄右寬", "layout": "lr", "ratios": [35, 65], "sfx": "snap_lr"}, "lr_equal": {"label": "左右結構・左右均等", "layout": "lr", "ratios": [50, 50], "sfx": "snap_lr"}, "lr_wide_left": {"label": "左右結構・左寬右窄", "layout": "lr", "ratios": [60, 40], "sfx": "snap_lr"}, "tb_top_heavy": {"label": "上下結構・上大下扁", "layout": "tb", "ratios": [62, 38], "sfx": "snap_tb"}, "tb_bottom_heavy": {"label": "上下結構・上扁下大", "layout": "tb", "ratios": [36, 64], "sfx": "snap_tb"}, "tb_equal": {"label": "上下結構・上下均等", "layout": "tb", "ratios": [50, 50], "sfx": "snap_tb"}}, "radicals": {"氵": {"tag": "水寶石", "sfx": "water", "bg": "#bae6fd"}, "日": {"tag": "太陽石", "sfx": "sun", "bg": "#fef08a"}, "言": {"tag": "說話石", "sfx": "speech", "bg": "#bbf7d0"}, "忄": {"tag": "心情石", "sfx": "heart", "bg": "#fbcfe8"}, "目": {"tag": "雷達眼", "sfx": "radar", "bg": "#c7d2fe"}, "米": {"tag": "能量米", "sfx": "crunch", "bg": "#fde68a"}, "爭": {"tag": "安靜石", "sfx": "chime", "bg": "#a7f3d0"}, "虫": {"tag": "昆蟲翼", "sfx": "flutter", "bg": "#d9f99d"}, "⻊": {"tag": "飛毛腿", "sfx": "boing", "bg": "#bae6fd"}, "扌": {"tag": "抱抱手", "sfx": "marimba", "bg": "#fde68a"}, "飠": {"tag": "美食石", "sfx": "crunch", "bg": "#fed7aa"}, "火": {"tag": "火花石", "sfx": "fire", "bg": "#fecaca"}, "衤": {"tag": "彩衣石", "sfx": "flutter", "bg": "#e9d5ff"}, "亻": {"tag": "小夥伴", "sfx": "flute", "bg": "#fed7aa"}, "女": {"tag": "小女孩", "sfx": "chime", "bg": "#fbcfe8"}, "土": {"tag": "大地石", "sfx": "drum", "bg": "#fde68a"}, "攵": {"tag": "行動杖", "sfx": "boing", "bg": "#bbf7d0"}, "阝": {"tag": "城牆盾", "sfx": "drum", "bg": "#c7d2fe"}, "糹": {"tag": "絲線石", "sfx": "flutter", "bg": "#fbcfe8"}, "口": {"tag": "對話泡", "sfx": "speech", "bg": "#fef08a"}, "石": {"tag": "岩石塊", "sfx": "drum", "bg": "#e2e8f0"}, "革": {"tag": "星盾牌", "sfx": "crunch", "bg": "#fed7aa"}, "父": {"tag": "爸爸帽", "sfx": "marimba", "bg": "#bae6fd"}, "艹": {"tag": "青草冠", "sfx": "flutter", "bg": "#bbf7d0"}, "王": {"tag": "水晶玉", "sfx": "chime", "bg": "#a5f3fc"}, "木": {"tag": "森林木", "sfx": "marimba", "bg": "#bbf7d0"}, "君": {"tag": "領隊徽", "sfx": "sun", "bg": "#fde68a"}, "犭": {"tag": "野獸爪", "sfx": "boing", "bg": "#e9d5ff"}, "相": {"tag": "畫面石", "sfx": "sun", "bg": "#fde68a"}, "音": {"tag": "音樂石", "sfx": "marimba", "bg": "#fbcfe8"}, "今": {"tag": "現在石", "sfx": "chime", "bg": "#bae6fd"}, "亡": {"tag": "記憶石", "sfx": "radar", "bg": "#e9d5ff"}, "田": {"tag": "腦袋石", "sfx": "drum", "bg": "#bbf7d0"}, "刍": {"tag": "衝刺石", "sfx": "boing", "bg": "#fecaca"}, "自": {"tag": "呼吸石", "sfx": "water", "bg": "#a7f3d0"}, "勿": {"tag": "閃電石", "sfx": "fire", "bg": "#fed7aa"}}, "monsters": {"jelly": {"name": "果凍變變獸", "element": "翡翠森林系", "sprite": "jelly"}, "blue": {"name": "彈跳藍龍寶", "element": "蔚藍海洋系", "sprite": "blue"}, "fox": {"name": "閃電星尾狐", "element": "暖陽草原系", "sprite": "fox"}, "lion": {"name": "方塊小雲獅", "element": "日光冒險系", "sprite": "lion"}, "pony": {"name": "彩鬃飛馬駒", "element": "彩虹森林系", "sprite": "pony"}, "bear": {"name": "泡泡小蜜熊", "element": "森林甜點系", "sprite": "bear"}, "dolphin": {"name": "海浪波波豚", "element": "碧海踏浪系", "sprite": "dolphin"}, "sheep": {"name": "棉雲咩咩羊", "element": "花坡雲朵系", "sprite": "sheep"}, "wolf": {"name": "月光小萌狼", "element": "星夜守護系", "sprite": "wolf"}, "mew": {"name": "星夢超能貓", "element": "星空神獸系", "sprite": "mew"}}, "islands": [{"id": "qing", "title": "翡翠瀑布青島", "short": "青島", "core": "青", "monsterId": "jelly", "bg": "bg_qing", "items": [{"rad": "氵", "pos": "first", "structure": "lr_narrow_left", "char": "清", "words": "清楚・清澈", "sentence": "因為河水很清澈，所以我把魚兒看得清清楚楚。"}, {"rad": "日", "pos": "first", "structure": "lr_narrow_left", "char": "晴", "words": "晴朗・晴天", "sentence": "因為今天天氣晴朗，所以媽媽帶我去公園玩。"}, {"rad": "言", "pos": "first", "structure": "lr_narrow_left", "char": "請", "words": "請問・邀請", "sentence": "我一邊微笑，一邊禮貌地說：「請問可以幫我嗎？」"}, {"rad": "忄", "pos": "first", "structure": "lr_narrow_left", "char": "情", "words": "心情・事情", "sentence": "雖然功課有點多，但是完成後我的心情很輕鬆。"}, {"rad": "目", "pos": "first", "structure": "lr_narrow_left", "char": "睛", "words": "眼睛", "sentence": "她睜大眼睛，一邊看書，一邊露出開心的笑容。"}, {"rad": "米", "pos": "first", "structure": "lr_narrow_left", "char": "精", "words": "精彩・精神", "sentence": "這場表演不但十分精彩，而且讓人看了很有精神。"}, {"rad": "爭", "pos": "second", "structure": "lr_equal", "char": "靜", "words": "安靜・平靜", "sentence": "大家一走進圖書館，就立刻變得非常安靜。"}, {"rad": "虫", "pos": "first", "structure": "lr_narrow_left", "char": "蜻", "words": "蜻蜓", "sentence": "美麗的蜻蜓在荷花池上空飛來飛去，像一架小飛機。"}]}, {"id": "bao", "title": "蔚藍泡泡包島", "short": "包島", "core": "包", "monsterId": "blue", "bg": "bg_bao", "items": [{"rad": "⻊", "pos": "first", "structure": "lr_narrow_left", "char": "跑", "words": "跑步・奔跑", "sentence": "小狗在草地上不但跑得很快，而且還會接球。"}, {"rad": "扌", "pos": "first", "structure": "lr_narrow_left", "char": "抱", "words": "擁抱・抱著", "sentence": "媽媽一邊溫柔地抱著我，一邊輕聲安慰我。"}, {"rad": "飠", "pos": "first", "structure": "lr_narrow_left", "char": "飽", "words": "吃飽・飽滿", "sentence": "因為晚飯非常美味，所以我吃得飽飽的。"}, {"rad": "氵", "pos": "first", "structure": "lr_narrow_left", "char": "泡", "words": "泡泡・泡茶", "sentence": "七彩的泡泡像一顆顆透明寶石，輕輕飄上天空。"}, {"rad": "火", "pos": "first", "structure": "lr_narrow_left", "char": "炮", "words": "鞭炮・花炮", "sentence": "過年的時候，大家聽見熱鬧的鞭炮聲都很興奮。"}, {"rad": "衤", "pos": "first", "structure": "lr_narrow_left", "char": "袍", "words": "長袍・旗袍", "sentence": "節日那天，奶奶穿上漂亮的紅色旗袍，顯得很有精神。"}]}, {"id": "ye", "title": "暖陽花坡也島", "short": "也島", "core": "也", "monsterId": "fox", "bg": "bg_ye", "items": [{"rad": "亻", "pos": "first", "structure": "lr_narrow_left", "char": "他", "words": "他們・其他", "sentence": "他不但勤奮好學，而且經常樂意幫助同學。"}, {"rad": "女", "pos": "first", "structure": "lr_narrow_left", "char": "她", "words": "她們", "sentence": "她一邊聽着音樂，一邊開心地畫圖畫。"}, {"rad": "土", "pos": "first", "structure": "lr_narrow_left", "char": "地", "words": "草地・開心地", "sentence": "操場上有的同學跑步，有的在草地上開心地玩。"}, {"rad": "氵", "pos": "first", "structure": "lr_narrow_left", "char": "池", "words": "水池・泳池", "sentence": "這座公園不但有翠綠的草地，還有清澈的水池。"}]}, {"id": "fang", "title": "風車陽光方島", "short": "方島", "core": "方", "monsterId": "lion", "bg": "bg_ye", "items": [{"rad": "攵", "pos": "second", "structure": "lr_equal", "char": "放", "words": "放學・放心", "sentence": "一聽到放學鐘聲，大家就開心地收拾書包回家。"}, {"rad": "言", "pos": "first", "structure": "lr_narrow_left", "char": "訪", "words": "訪問・拜訪", "sentence": "星期日，我們一家人帶着水果去拜訪外婆。"}, {"rad": "阝", "pos": "first", "structure": "lr_narrow_left", "char": "防", "words": "防止・預防", "sentence": "因為天氣轉涼了，所以要多穿外套預防感冒。"}, {"rad": "亻", "pos": "first", "structure": "lr_narrow_left", "char": "仿", "words": "模仿・彷彿", "sentence": "白雲軟綿綿的，彷彿一塊香甜的棉花糖。"}, {"rad": "糹", "pos": "first", "structure": "lr_narrow_left", "char": "紡", "words": "紡織・紡紗", "sentence": "博物館裡展示了古時候人們用來紡織布料的工具。"}]}, {"id": "ma", "title": "彩虹森徑馬島", "short": "馬島", "core": "馬", "monsterId": "pony", "bg": "bg_qing", "items": [{"rad": "女", "pos": "first", "structure": "lr_narrow_left", "char": "媽", "words": "媽媽", "sentence": "媽媽不但每天細心照顧我，而且還陪我講故事。"}, {"rad": "口", "pos": "first", "structure": "lr_narrow_left", "char": "嗎", "words": "好嗎・是嗎", "sentence": "我問好朋友：「明天我們一起去圖書館看書，好嗎？」"}, {"rad": "石", "pos": "first", "structure": "lr_narrow_left", "char": "碼", "words": "碼頭・號碼", "sentence": "我們來到海邊的碼頭，一邊吹海風，一邊等渡輪。"}, {"rad": "虫", "pos": "first", "structure": "lr_narrow_left", "char": "螞", "words": "螞蟻", "sentence": "雖然小螞蟻的身體很小，但是牠們非常團結勤勞。"}]}, {"id": "ba", "title": "蜜糖樹屋巴島", "short": "巴島", "core": "巴", "monsterId": "bear", "bg": "bg_qing", "items": [{"rad": "扌", "pos": "first", "structure": "lr_narrow_left", "char": "把", "words": "把手・一把", "sentence": "我把房間收拾得整整齊齊，媽媽稱讚我長大了。"}, {"rad": "口", "pos": "first", "structure": "lr_narrow_left", "char": "吧", "words": "好吧・走吧", "sentence": "「雨停了，我們一起出去看彩虹吧！」妹妹興奮地說。"}, {"rad": "革", "pos": "first", "structure": "lr_equal", "char": "靶", "words": "箭靶・標靶", "sentence": "只要專心瞄準箭靶，就有機會射中紅心。"}, {"rad": "父", "pos": "first", "structure": "tb_equal", "char": "爸", "words": "爸爸", "sentence": "星期天，爸爸一邊教我踏單車，一邊替我加油打氣。"}, {"rad": "艹", "pos": "first", "structure": "tb_bottom_heavy", "char": "芭", "words": "芭蕾・芭蕉", "sentence": "姐姐穿上粉紅舞鞋，在舞台上優雅地跳着芭蕾舞。"}]}, {"id": "pi", "title": "浪花珊瑚皮島", "short": "皮島", "core": "皮", "monsterId": "dolphin", "bg": "bg_bao", "items": [{"rad": "土", "pos": "first", "structure": "lr_narrow_left", "char": "坡", "words": "山坡・斜坡", "sentence": "春天來了，綠油油的山坡上開滿了五顏六色的花朵。"}, {"rad": "石", "pos": "first", "structure": "lr_narrow_left", "char": "破", "words": "打破・破舊", "sentence": "弟弟不小心打破了杯子，便立刻誠實地向媽媽道歉。"}, {"rad": "氵", "pos": "first", "structure": "lr_narrow_left", "char": "波", "words": "波浪・水波", "sentence": "微風輕輕吹過，湖面上蕩起一圈圈閃亮的波浪。"}, {"rad": "衤", "pos": "first", "structure": "lr_narrow_left", "char": "被", "words": "被子・棉花被", "sentence": "冬天晚上很寒冷，蓋上暖暖的被子真是舒服極了。"}, {"rad": "王", "pos": "first", "structure": "lr_narrow_left", "char": "玻", "words": "玻璃", "sentence": "陽光透過乾淨的玻璃窗照進教室，顯得特別明亮。"}]}, {"id": "yang", "title": "雲朵牧場羊島", "short": "羊島", "core": "羊", "monsterId": "sheep", "bg": "bg_ye", "items": [{"rad": "氵", "pos": "first", "structure": "lr_narrow_left", "char": "洋", "words": "海洋・洋溢", "sentence": "我們參觀海洋公園，看見許多可愛的海豚和水母。"}, {"rad": "木", "pos": "first", "structure": "lr_narrow_left", "char": "樣", "words": "樣子・榜樣", "sentence": "小貓伸懶腰的樣子非常可愛，逗得大家都笑了。"}, {"rad": "言", "pos": "first", "structure": "lr_narrow_left", "char": "詳", "words": "詳細・安詳", "sentence": "老師詳細地講解題目，讓我一下子就明白了。"}, {"rad": "君", "pos": "first", "structure": "lr_equal", "char": "群", "words": "一群・合群", "sentence": "天空中飛過一群潔白的小鳥，畫面美極了。"}]}, {"id": "liang", "title": "月光星谷良島", "short": "良島", "core": "良", "monsterId": "wolf", "bg": "bg_xin", "items": [{"rad": "女", "pos": "first", "structure": "lr_narrow_left", "char": "娘", "words": "姑娘・新娘", "sentence": "童話裡善良的小姑娘幫助了迷路的小松鼠。"}, {"rad": "氵", "pos": "first", "structure": "lr_narrow_left", "char": "浪", "words": "海浪・浪花", "sentence": "海邊雪白的浪花輕輕拍打着沙灘，發出嘩啦啦的聲音。"}, {"rad": "米", "pos": "first", "structure": "lr_narrow_left", "char": "糧", "words": "糧食・食糧", "sentence": "農夫辛勤耕種，所以我們要珍惜每一粒寶貴的糧食。"}, {"rad": "犭", "pos": "first", "structure": "lr_narrow_left", "char": "狼", "words": "野狼・灰狼", "sentence": "在故事書裡，聰明的小豬齊心協力趕走了大灰狼。"}]}, {"id": "xin", "title": "星空水晶心島", "short": "心島", "core": "心", "monsterId": "mew", "bg": "bg_xin", "items": [{"rad": "相", "pos": "first", "structure": "tb_top_heavy", "char": "想", "words": "想起・夢想", "sentence": "只要看見聖誕樹，我就會想起那快樂的一天。"}, {"rad": "音", "pos": "first", "structure": "tb_top_heavy", "char": "意", "words": "意思・注意", "sentence": "這本繪本不但圖畫可愛，而且故事很有意思。"}, {"rad": "今", "pos": "first", "structure": "tb_top_heavy", "char": "念", "words": "想念・懷念", "sentence": "雖然朋友搬家了，但是我依然很想念她。"}, {"rad": "亡", "pos": "first", "structure": "tb_equal", "char": "忘", "words": "難忘・忘記", "sentence": "這是一次非常難忘的旅行，我永遠不會忘記。"}, {"rad": "田", "pos": "first", "structure": "tb_top_heavy", "char": "思", "words": "思考・心思", "sentence": "只要我們靜下心仔細思考，就能找到解決方法。"}, {"rad": "刍", "pos": "first", "structure": "tb_top_heavy", "char": "急", "words": "着急・急忙", "sentence": "因為快要下雨了，所以我們急忙跑回家去。"}, {"rad": "自", "pos": "first", "structure": "tb_top_heavy", "char": "息", "words": "休息・消息", "sentence": "運動完後，我們坐在樹蔭下休息，感覺涼快極了。"}, {"rad": "勿", "pos": "first", "structure": "tb_top_heavy", "char": "忽", "words": "忽然", "sentence": "天空原本很晴朗，忽然飄來一朵烏雲下起小雨。"}]}]};
-    const SPRITES = {"jelly": "assets/jelly.webp", "blue": "assets/blue.webp", "fox": "assets/fox.webp", "mew": "assets/mew.webp", "redwatch": "assets/redwatch.webp", "lion": "assets/lion.webp", "pony": "assets/pony.webp", "dolphin": "assets/dolphin.webp", "sheep": "assets/sheep.webp", "bear": "assets/bear.svg", "wolf": "assets/wolf.svg"};
+    const CATALOG = {"schemaVersion": "3.0", "title": "星錶精靈・漢字大冒險", "standard": "香港教育局《香港小學學習字詞表》第一學習階段（小一至小三）", "structures": {"lr_narrow_left": {"label": "左右結構・左窄右寬", "layout": "lr", "ratios": [35, 65], "sfx": "snap_lr"}, "lr_equal": {"label": "左右結構・左右均等", "layout": "lr", "ratios": [50, 50], "sfx": "snap_lr"}, "lr_wide_left": {"label": "左右結構・左寬右窄", "layout": "lr", "ratios": [60, 40], "sfx": "snap_lr"}, "tb_top_heavy": {"label": "上下結構・上大下扁", "layout": "tb", "ratios": [62, 38], "sfx": "snap_tb"}, "tb_bottom_heavy": {"label": "上下結構・上扁下大", "layout": "tb", "ratios": [36, 64], "sfx": "snap_tb"}, "tb_equal": {"label": "上下結構・上下均等", "layout": "tb", "ratios": [50, 50], "sfx": "snap_tb"}}, "radicals": {"氵": {"tag": "水寶石", "sfx": "water", "bg": "#bae6fd"}, "日": {"tag": "太陽石", "sfx": "sun", "bg": "#fef08a"}, "言": {"tag": "說話石", "sfx": "speech", "bg": "#bbf7d0"}, "忄": {"tag": "心情石", "sfx": "heart", "bg": "#fbcfe8"}, "目": {"tag": "雷達眼", "sfx": "radar", "bg": "#c7d2fe"}, "米": {"tag": "能量米", "sfx": "crunch", "bg": "#fde68a"}, "爭": {"tag": "安靜石", "sfx": "chime", "bg": "#a7f3d0"}, "虫": {"tag": "昆蟲翼", "sfx": "flutter", "bg": "#d9f99d"}, "⻊": {"tag": "飛毛腿", "sfx": "boing", "bg": "#bae6fd"}, "扌": {"tag": "抱抱手", "sfx": "marimba", "bg": "#fde68a"}, "飠": {"tag": "美食石", "sfx": "crunch", "bg": "#fed7aa"}, "火": {"tag": "火花石", "sfx": "fire", "bg": "#fecaca"}, "衤": {"tag": "彩衣石", "sfx": "flutter", "bg": "#e9d5ff"}, "亻": {"tag": "小夥伴", "sfx": "flute", "bg": "#fed7aa"}, "女": {"tag": "小女孩", "sfx": "chime", "bg": "#fbcfe8"}, "土": {"tag": "大地石", "sfx": "drum", "bg": "#fde68a"}, "攵": {"tag": "行動杖", "sfx": "boing", "bg": "#bbf7d0"}, "阝": {"tag": "城牆盾", "sfx": "drum", "bg": "#c7d2fe"}, "糹": {"tag": "絲線石", "sfx": "flutter", "bg": "#fbcfe8"}, "口": {"tag": "對話泡", "sfx": "speech", "bg": "#fef08a"}, "石": {"tag": "岩石塊", "sfx": "drum", "bg": "#e2e8f0"}, "革": {"tag": "星盾牌", "sfx": "crunch", "bg": "#fed7aa"}, "父": {"tag": "爸爸帽", "sfx": "marimba", "bg": "#bae6fd"}, "艹": {"tag": "青草冠", "sfx": "flutter", "bg": "#bbf7d0"}, "王": {"tag": "水晶玉", "sfx": "chime", "bg": "#a5f3fc"}, "木": {"tag": "森林木", "sfx": "marimba", "bg": "#bbf7d0"}, "君": {"tag": "領隊徽", "sfx": "sun", "bg": "#fde68a"}, "犭": {"tag": "野獸爪", "sfx": "boing", "bg": "#e9d5ff"}, "相": {"tag": "畫面石", "sfx": "sun", "bg": "#fde68a"}, "音": {"tag": "音樂石", "sfx": "marimba", "bg": "#fbcfe8"}, "今": {"tag": "現在石", "sfx": "chime", "bg": "#bae6fd"}, "亡": {"tag": "記憶石", "sfx": "radar", "bg": "#e9d5ff"}, "田": {"tag": "腦袋石", "sfx": "drum", "bg": "#bbf7d0"}, "刍": {"tag": "衝刺石", "sfx": "boing", "bg": "#fecaca"}, "自": {"tag": "呼吸石", "sfx": "water", "bg": "#a7f3d0"}, "勿": {"tag": "閃電石", "sfx": "fire", "bg": "#fed7aa"}, "皿": {"tag": "魔法盆", "sfx": "drum", "bg": "#bae6fd"}, "車": {"tag": "戰車輪", "sfx": "boing", "bg": "#c7d2fe"}, "禾": {"tag": "稻穗石", "sfx": "flutter", "bg": "#fef08a"}, "力": {"tag": "力量石", "sfx": "fire", "bg": "#fecaca"}, "穴": {"tag": "天空洞", "sfx": "chime", "bg": "#bae6fd"}, "馬": {"tag": "奔騰馬", "sfx": "boing", "bg": "#fed7aa"}, "頁": {"tag": "頭頂冠", "sfx": "sun", "bg": "#fde68a"}, "月": {"tag": "月亮石", "sfx": "chime", "bg": "#e9d5ff"}}, "monsters": {"jelly": {"name": "果凍變變獸", "element": "翡翠變身系", "sprite": "jelly"}, "blue": {"name": "彈跳藍龍寶", "element": "蔚藍海洋系", "sprite": "blue"}, "fox": {"name": "閃電星尾狐", "element": "暖陽草原系", "sprite": "fox"}, "lion": {"name": "陽光小雲獅", "element": "日光冒險系", "sprite": "lion"}, "pony": {"name": "彩虹飛馬駒", "element": "彩虹森林系", "sprite": "pony"}, "dolphin": {"name": "海浪波波豚", "element": "碧海踏浪系", "sprite": "dolphin"}, "sheep": {"name": "棉雲咩咩羊", "element": "花坡雲朵系", "sprite": "sheep"}, "mew": {"name": "星夢超能貓", "element": "星空神獸系", "sprite": "mew"}, "mint_jelly": {"name": "薄荷泡泡獸", "element": "蜜糖森林系", "sprite": "mint_jelly"}, "moon_fox": {"name": "月光星尾狼", "element": "星夜守護系", "sprite": "moon_fox"}, "sakura_sheep": {"name": "櫻花粉綿羊", "element": "花香草坡系", "sprite": "sakura_sheep"}, "emerald_drg": {"name": "翡翠飛翼龍", "element": "森林校園系", "sprite": "emerald_drg"}, "ice_mew": {"name": "冰晶星光貓", "element": "極光幻夢系", "sprite": "ice_mew"}, "coral_lion": {"name": "蜜桃甜心獅", "element": "暖陽甜點系", "sprite": "coral_lion"}, "sky_pony": {"name": "晴空獨角駒", "element": "雲端天際系", "sprite": "sky_pony"}, "gold_dolph": {"name": "金星浪花豚", "element": "星海珍寶系", "sprite": "gold_dolph"}, "berry_jelly": {"name": "草莓星露獸", "element": "果園魔法系", "sprite": "berry_jelly"}, "flame_drg": {"name": "烈焰火龍寶", "element": "星火燈塔系", "sprite": "flame_drg"}, "aqua_fox": {"name": "碧水靈耳狐", "element": "清泉峽谷系", "sprite": "aqua_fox"}, "star_lion": {"name": "星辰銀河獅", "element": "宇宙神殿系", "sprite": "star_lion"}}, "islands": [{"id": "qing", "title": "翡翠瀑布青島", "short": "青島", "core": "青", "monsterId": "jelly", "bg": "bg_qing", "items": [{"rad": "氵", "pos": "first", "structure": "lr_narrow_left", "char": "清", "words": "清楚・清澈", "sentence": "因為河水很清澈，所以我把魚兒看得清清楚楚。"}, {"rad": "日", "pos": "first", "structure": "lr_narrow_left", "char": "晴", "words": "晴朗・晴天", "sentence": "因為今天天氣晴朗，所以媽媽帶我去公園玩。"}, {"rad": "言", "pos": "first", "structure": "lr_narrow_left", "char": "請", "words": "請問・邀請", "sentence": "我一邊微笑，一邊禮貌地說：「請問可以幫我嗎？」"}, {"rad": "忄", "pos": "first", "structure": "lr_narrow_left", "char": "情", "words": "心情・事情", "sentence": "雖然功課有點多，但是完成後我的心情很輕鬆。"}, {"rad": "目", "pos": "first", "structure": "lr_narrow_left", "char": "睛", "words": "眼睛", "sentence": "她睜大眼睛，一邊看書，一邊露出開心的笑容。"}, {"rad": "米", "pos": "first", "structure": "lr_narrow_left", "char": "精", "words": "精彩・精神", "sentence": "這場表演不但十分精彩，而且讓人看了很有精神。"}, {"rad": "爭", "pos": "second", "structure": "lr_equal", "char": "靜", "words": "安靜・平靜", "sentence": "大家一走進圖書館，就立刻變得非常安靜。"}, {"rad": "虫", "pos": "first", "structure": "lr_narrow_left", "char": "蜻", "words": "蜻蜓", "sentence": "美麗的蜻蜓在荷花池上空飛來飛去，像一架小飛機。"}]}, {"id": "bao", "title": "蔚藍泡泡包島", "short": "包島", "core": "包", "monsterId": "blue", "bg": "bg_bao", "items": [{"rad": "⻊", "pos": "first", "structure": "lr_narrow_left", "char": "跑", "words": "跑步・奔跑", "sentence": "小狗在草地上不但跑得很快，而且還會接球。"}, {"rad": "扌", "pos": "first", "structure": "lr_narrow_left", "char": "抱", "words": "擁抱・抱著", "sentence": "媽媽一邊溫柔地抱著我，一邊輕聲安慰我。"}, {"rad": "飠", "pos": "first", "structure": "lr_narrow_left", "char": "飽", "words": "吃飽・飽滿", "sentence": "因為晚飯非常美味，所以我吃得飽飽的。"}, {"rad": "氵", "pos": "first", "structure": "lr_narrow_left", "char": "泡", "words": "泡泡・泡茶", "sentence": "七彩的泡泡像一顆顆透明寶石，輕輕飄上天空。"}, {"rad": "火", "pos": "first", "structure": "lr_narrow_left", "char": "炮", "words": "鞭炮・花炮", "sentence": "過年的時候，大家聽見熱鬧的鞭炮聲都很興奮。"}, {"rad": "衤", "pos": "first", "structure": "lr_narrow_left", "char": "袍", "words": "長袍・旗袍", "sentence": "節日那天，奶奶穿上漂亮的紅色旗袍，顯得很有精神。"}]}, {"id": "ye", "title": "暖陽花坡也島", "short": "也島", "core": "也", "monsterId": "fox", "bg": "bg_ye", "items": [{"rad": "亻", "pos": "first", "structure": "lr_narrow_left", "char": "他", "words": "他們・其他", "sentence": "他不但勤奮好學，而且經常樂意幫助同學。"}, {"rad": "女", "pos": "first", "structure": "lr_narrow_left", "char": "她", "words": "她們", "sentence": "她一邊聽着音樂，一邊開心地畫圖畫。"}, {"rad": "土", "pos": "first", "structure": "lr_narrow_left", "char": "地", "words": "草地・開心地", "sentence": "操場上有的同學跑步，有的在草地上開心地玩。"}, {"rad": "氵", "pos": "first", "structure": "lr_narrow_left", "char": "池", "words": "水池・泳池", "sentence": "這座公園不但有翠綠的草地，還有清澈的水池。"}]}, {"id": "fang", "title": "風車陽光方島", "short": "方島", "core": "方", "monsterId": "lion", "bg": "bg_ye", "items": [{"rad": "攵", "pos": "second", "structure": "lr_equal", "char": "放", "words": "放學・放心", "sentence": "一聽到放學鐘聲，大家就開心地收拾書包回家。"}, {"rad": "言", "pos": "first", "structure": "lr_narrow_left", "char": "訪", "words": "訪問・拜訪", "sentence": "星期日，我們一家人帶着水果去拜訪外婆。"}, {"rad": "阝", "pos": "first", "structure": "lr_narrow_left", "char": "防", "words": "防止・預防", "sentence": "因為天氣轉涼了，所以要多穿外套預防感冒。"}, {"rad": "亻", "pos": "first", "structure": "lr_narrow_left", "char": "仿", "words": "模仿・彷彿", "sentence": "白雲軟綿綿的，彷彿一塊香甜的棉花糖。"}, {"rad": "糹", "pos": "first", "structure": "lr_narrow_left", "char": "紡", "words": "紡織・紡紗", "sentence": "博物館裡展示了古時候人們用來紡織布料的工具。"}]}, {"id": "ma", "title": "彩虹森徑馬島", "short": "馬島", "core": "馬", "monsterId": "pony", "bg": "bg_qing", "items": [{"rad": "女", "pos": "first", "structure": "lr_narrow_left", "char": "媽", "words": "媽媽", "sentence": "媽媽不但每天細心照顧我，而且還陪我講故事。"}, {"rad": "口", "pos": "first", "structure": "lr_narrow_left", "char": "嗎", "words": "好嗎・是嗎", "sentence": "我問好朋友：「明天我們一起去圖書館看書，好嗎？」"}, {"rad": "石", "pos": "first", "structure": "lr_narrow_left", "char": "碼", "words": "碼頭・號碼", "sentence": "我們來到海邊的碼頭，一邊吹海風，一邊等渡輪。"}, {"rad": "虫", "pos": "first", "structure": "lr_narrow_left", "char": "螞", "words": "螞蟻", "sentence": "雖然小螞蟻的身體很小，但是牠們非常團結勤勞。"}]}, {"id": "ba", "title": "蜜糖樹屋巴島", "short": "巴島", "core": "巴", "monsterId": "mint_jelly", "bg": "bg_qing", "items": [{"rad": "扌", "pos": "first", "structure": "lr_narrow_left", "char": "把", "words": "把手・一把", "sentence": "我把房間收拾得整整齊齊，媽媽稱讚我長大了。"}, {"rad": "口", "pos": "first", "structure": "lr_narrow_left", "char": "吧", "words": "好吧・走吧", "sentence": "「雨停了，我們一起出去看彩虹吧！」妹妹興奮地說。"}, {"rad": "革", "pos": "first", "structure": "lr_equal", "char": "靶", "words": "箭靶・標靶", "sentence": "只要專心瞄準箭靶，就有機會射中紅心。"}, {"rad": "父", "pos": "first", "structure": "tb_equal", "char": "爸", "words": "爸爸", "sentence": "星期天，爸爸一邊教我踏單車，一邊替我加油打氣。"}, {"rad": "艹", "pos": "first", "structure": "tb_bottom_heavy", "char": "芭", "words": "芭蕾・芭蕉", "sentence": "姐姐穿上粉紅舞鞋，在舞台上優雅地跳着芭蕾舞。"}]}, {"id": "pi", "title": "浪花珊瑚皮島", "short": "皮島", "core": "皮", "monsterId": "dolphin", "bg": "bg_bao", "items": [{"rad": "土", "pos": "first", "structure": "lr_narrow_left", "char": "坡", "words": "山坡・斜坡", "sentence": "春天來了，綠油油的山坡上開滿了五顏六色的花朵。"}, {"rad": "石", "pos": "first", "structure": "lr_narrow_left", "char": "破", "words": "打破・破舊", "sentence": "弟弟不小心打破了杯子，便立刻誠實地向媽媽道歉。"}, {"rad": "氵", "pos": "first", "structure": "lr_narrow_left", "char": "波", "words": "波浪・水波", "sentence": "微風輕輕吹過，湖面上蕩起一圈圈閃亮的波浪。"}, {"rad": "衤", "pos": "first", "structure": "lr_narrow_left", "char": "被", "words": "被子・棉花被", "sentence": "冬天晚上很寒冷，蓋上暖暖的被子真是舒服極了。"}, {"rad": "王", "pos": "first", "structure": "lr_narrow_left", "char": "玻", "words": "玻璃", "sentence": "陽光透過乾淨的玻璃窗照進教室，顯得特別明亮。"}]}, {"id": "yang", "title": "雲朵牧場羊島", "short": "羊島", "core": "羊", "monsterId": "sheep", "bg": "bg_ye", "items": [{"rad": "氵", "pos": "first", "structure": "lr_narrow_left", "char": "洋", "words": "海洋・洋溢", "sentence": "我們參觀海洋公園，看見許多可愛的海豚和水母。"}, {"rad": "木", "pos": "first", "structure": "lr_narrow_left", "char": "樣", "words": "樣子・榜樣", "sentence": "小貓伸懶腰的樣子非常可愛，逗得大家都笑了。"}, {"rad": "言", "pos": "first", "structure": "lr_narrow_left", "char": "詳", "words": "詳細・安詳", "sentence": "老師詳細地講解題目，讓我一下子就明白了。"}, {"rad": "君", "pos": "first", "structure": "lr_equal", "char": "群", "words": "一群・合群", "sentence": "天空中飛過一群潔白的小鳥，畫面美極了。"}]}, {"id": "liang", "title": "月光星谷良島", "short": "良島", "core": "良", "monsterId": "moon_fox", "bg": "bg_xin", "items": [{"rad": "女", "pos": "first", "structure": "lr_narrow_left", "char": "娘", "words": "姑娘・新娘", "sentence": "童話裡善良的小姑娘幫助了迷路的小松鼠。"}, {"rad": "氵", "pos": "first", "structure": "lr_narrow_left", "char": "浪", "words": "海浪・浪花", "sentence": "海邊雪白的浪花輕輕拍打着沙灘，發出嘩啦啦的聲音。"}, {"rad": "米", "pos": "first", "structure": "lr_narrow_left", "char": "糧", "words": "糧食・食糧", "sentence": "農夫辛勤耕種，所以我們要珍惜每一粒寶貴的糧食。"}, {"rad": "犭", "pos": "first", "structure": "lr_narrow_left", "char": "狼", "words": "野狼・灰狼", "sentence": "在故事書裡，聰明的小豬齊心協力趕走了大灰狼。"}]}, {"id": "xin", "title": "星空水晶心島", "short": "心島", "core": "心", "monsterId": "mew", "bg": "bg_xin", "items": [{"rad": "相", "pos": "first", "structure": "tb_top_heavy", "char": "想", "words": "想起・夢想", "sentence": "只要看見聖誕樹，我就會想起那快樂的一天。"}, {"rad": "音", "pos": "first", "structure": "tb_top_heavy", "char": "意", "words": "意思・注意", "sentence": "這本繪本不但圖畫可愛，而且故事很有意思。"}, {"rad": "今", "pos": "first", "structure": "tb_top_heavy", "char": "念", "words": "想念・懷念", "sentence": "雖然朋友搬家了，但是我依然很想念她。"}, {"rad": "亡", "pos": "first", "structure": "tb_equal", "char": "忘", "words": "難忘・忘記", "sentence": "這是一次非常難忘的旅行，我永遠不會忘記。"}, {"rad": "田", "pos": "first", "structure": "tb_top_heavy", "char": "思", "words": "思考・心思", "sentence": "只要我們靜下心仔細思考，就能找到解決方法。"}, {"rad": "刍", "pos": "first", "structure": "tb_top_heavy", "char": "急", "words": "着急・急忙", "sentence": "因為快要下雨了，所以我們急忙跑回家去。"}, {"rad": "自", "pos": "first", "structure": "tb_top_heavy", "char": "息", "words": "休息・消息", "sentence": "運動完後，我們坐在樹蔭下休息，感覺涼快極了。"}, {"rad": "勿", "pos": "first", "structure": "tb_top_heavy", "char": "忽", "words": "忽然", "sentence": "天空原本很晴朗，忽然飄來一朵烏雲下起小雨。"}]}, {"id": "fen", "title": "櫻花飛舞分島", "short": "分島", "core": "分", "monsterId": "sakura_sheep", "bg": "bg_ye", "items": [{"rad": "米", "pos": "first", "structure": "lr_narrow_left", "char": "粉", "words": "粉紅・麵粉", "sentence": "春天公園裡的櫻花開得粉紅一片，漂亮極了。"}, {"rad": "亻", "pos": "first", "structure": "lr_narrow_left", "char": "份", "words": "一份・禮物份", "sentence": "聖誕節早上，我收到一份充滿驚喜的禮物。"}, {"rad": "糹", "pos": "first", "structure": "lr_narrow_left", "char": "紛", "words": "紛紛・繽紛", "sentence": "活動開始了，同學們紛紛舉手搶着回答問題。"}, {"rad": "艹", "pos": "first", "structure": "tb_bottom_heavy", "char": "芬", "words": "芬芳", "sentence": "微風吹來，花園裡的百合花散發出陣陣芬芳。"}, {"rad": "皿", "pos": "second", "structure": "tb_equal", "char": "盆", "words": "花盆・水盆", "sentence": "我和媽媽一起在陽台的花盆裡種下向日葵種子。"}]}, {"id": "jiao", "title": "翠林學園交島", "short": "交島", "core": "交", "monsterId": "emerald_drg", "bg": "bg_qing", "items": [{"rad": "木", "pos": "first", "structure": "lr_narrow_left", "char": "校", "words": "學校・校園", "sentence": "我們的學校不但環境優美，而且老師都很親切。"}, {"rad": "車", "pos": "first", "structure": "lr_narrow_left", "char": "較", "words": "比較・較好", "sentence": "經過比較，我覺得這張圖畫的色彩更加鮮明。"}, {"rad": "阝", "pos": "second", "structure": "lr_equal", "char": "郊", "words": "郊外・郊遊", "sentence": "星期六天氣涼爽，全班同學一起去郊外旅行。"}, {"rad": "口", "pos": "first", "structure": "lr_narrow_left", "char": "咬", "words": "咬一口", "sentence": "我輕輕咬了一口紅蘋果，覺得又香又甜。"}]}, {"id": "xiao", "title": "極光冰雪肖島", "short": "肖島", "core": "肖", "monsterId": "ice_mew", "bg": "bg_xin", "items": [{"rad": "氵", "pos": "first", "structure": "lr_narrow_left", "char": "消", "words": "消息・消失", "sentence": "聽到假期旅行的好消息，全班都歡呼起來。"}, {"rad": "禾", "pos": "first", "structure": "lr_narrow_left", "char": "稍", "words": "稍微・稍等", "sentence": "請稍微等一會兒，我馬上就收拾好書包出來。"}, {"rad": "忄", "pos": "first", "structure": "lr_narrow_left", "char": "悄", "words": "悄悄・靜悄悄", "sentence": "為了不吵醒寶寶，我悄悄地踮着腳走進房間。"}, {"rad": "口", "pos": "first", "structure": "lr_narrow_left", "char": "哨", "words": "口哨・哨子", "sentence": "體育老師吹響哨子，大家立刻排好整齊的隊伍。"}, {"rad": "亻", "pos": "first", "structure": "lr_narrow_left", "char": "俏", "words": "俏皮・俏麗", "sentence": "小猴子做出各種俏皮的鬼臉，逗得大家哈哈大笑。"}]}, {"id": "bai", "title": "蜜桃暖陽白島", "short": "白島", "core": "白", "monsterId": "coral_lion", "bg": "bg_ye", "items": [{"rad": "忄", "pos": "first", "structure": "lr_narrow_left", "char": "怕", "words": "害怕・不怕", "sentence": "雖然打雷的聲音很大，但是有媽媽在身邊我就不害怕。"}, {"rad": "扌", "pos": "first", "structure": "lr_narrow_left", "char": "拍", "words": "拍手・拍照", "sentence": "表演結束後，觀眾們一邊歡呼，一邊熱烈拍手。"}, {"rad": "亻", "pos": "first", "structure": "lr_narrow_left", "char": "伯", "words": "伯伯・大伯", "sentence": "早上遇見鄰居陳伯伯，我主動向他問好。"}, {"rad": "木", "pos": "first", "structure": "lr_narrow_left", "char": "柏", "words": "柏樹・松柏", "sentence": "山坡上的松柏樹即使到了冬天依然翠綠挺拔。"}, {"rad": "氵", "pos": "first", "structure": "lr_narrow_left", "char": "泊", "words": "停泊・湖泊", "sentence": "夕陽西下時，幾艘小漁船靜靜地停泊在港灣裡。"}]}, {"id": "gu", "title": "童話森谷古島", "short": "古島", "core": "古", "monsterId": "berry_jelly", "bg": "bg_qing", "items": [{"rad": "攵", "pos": "second", "structure": "lr_equal", "char": "故", "words": "故事・故意", "sentence": "這本童話故事不但情節有趣，而且插圖很精美。"}, {"rad": "女", "pos": "first", "structure": "lr_narrow_left", "char": "姑", "words": "姑姑・姑娘", "sentence": "姑姑從遠方寄來一張漂亮的聖誕卡送給我。"}, {"rad": "亻", "pos": "first", "structure": "lr_narrow_left", "char": "估", "words": "估計・評估", "sentence": "我看見天上烏雲密布，估計很快就會下起大雨。"}, {"rad": "木", "pos": "first", "structure": "lr_narrow_left", "char": "枯", "words": "枯黃・乾枯", "sentence": "秋天來了，公園裡枯黃的樹葉像蝴蝶般飄落。"}, {"rad": "艹", "pos": "first", "structure": "tb_bottom_heavy", "char": "苦", "words": "辛苦・刻苦", "sentence": "雖然練習寫字有點辛苦，但是進步後我覺得很開心。"}]}, {"id": "gong", "title": "雲端彩虹工島", "short": "工島", "core": "工", "monsterId": "sky_pony", "bg": "bg_bao", "items": [{"rad": "糹", "pos": "first", "structure": "lr_narrow_left", "char": "紅", "words": "紅色・紅通通", "sentence": "聖誕老人的帽子紅通通的，像一顆大草莓。"}, {"rad": "氵", "pos": "first", "structure": "lr_narrow_left", "char": "江", "words": "江河・長江", "sentence": "寬闊的江面上，一艘艘小船正慢慢向前行駛。"}, {"rad": "力", "pos": "second", "structure": "lr_equal", "char": "功", "words": "功課・成功", "sentence": "只要每天認真完成功課，就一定能獲得成功。"}, {"rad": "穴", "pos": "first", "structure": "tb_equal", "char": "空", "words": "天空・空氣", "sentence": "雨過天晴，蔚藍的天空上出現了一道七色彩虹。"}, {"rad": "虫", "pos": "first", "structure": "lr_narrow_left", "char": "虹", "words": "彩虹", "sentence": "大家抬頭看見美麗的彩虹，都忍不住發出讚歎。"}]}, {"id": "zhu", "title": "星海珍寶主島", "short": "主島", "core": "主", "monsterId": "gold_dolph", "bg": "bg_bao", "items": [{"rad": "亻", "pos": "first", "structure": "lr_narrow_left", "char": "住", "words": "居住・記住", "sentence": "我們一家人住在風景優美的小海灣旁邊。"}, {"rad": "氵", "pos": "first", "structure": "lr_narrow_left", "char": "注", "words": "注意・專注", "sentence": "上課時，我一邊專注聽講，一邊記下重點。"}, {"rad": "木", "pos": "first", "structure": "lr_narrow_left", "char": "柱", "words": "柱子・水柱", "sentence": "廣場中央有幾根高大的石柱，看起來十分氣派。"}, {"rad": "馬", "pos": "first", "structure": "lr_equal", "char": "駐", "words": "駐足・駐守", "sentence": "花壇裡鮮豔的鬱金香吸引許多遊客駐足欣賞。"}, {"rad": "虫", "pos": "first", "structure": "lr_narrow_left", "char": "蛀", "words": "蛀牙", "sentence": "每天早晚認真刷牙，就不會長出討厭的蛀牙。"}]}, {"id": "ding", "title": "星火燈塔丁島", "short": "丁島", "core": "丁", "monsterId": "flame_drg", "bg": "bg_xin", "items": [{"rad": "扌", "pos": "first", "structure": "lr_narrow_left", "char": "打", "words": "打開・打球", "sentence": "我興奮地打開聖誕禮物盒，發現裡面是一本繪本。"}, {"rad": "火", "pos": "first", "structure": "lr_narrow_left", "char": "燈", "words": "燈光・路燈", "sentence": "夜晚來臨，街道兩旁閃亮的彩燈像星星一樣美麗。"}, {"rad": "言", "pos": "first", "structure": "lr_narrow_left", "char": "訂", "words": "訂正・預訂", "sentence": "老師溫柔地提醒我，要把做錯的題目仔細訂正。"}, {"rad": "頁", "pos": "second", "structure": "lr_narrow_left", "char": "頂", "words": "山頂・頭頂", "sentence": "我們互相鼓勵，終於一起爬上了高高的山頂。"}, {"rad": "口", "pos": "first", "structure": "lr_narrow_left", "char": "叮", "words": "叮囑・叮咚", "sentence": "出門前，媽媽細心叮囑我要小心過馬路。"}]}, {"id": "tai", "title": "清泉峽谷台島", "short": "台島", "core": "台", "monsterId": "aqua_fox", "bg": "bg_qing", "items": [{"rad": "扌", "pos": "first", "structure": "lr_narrow_left", "char": "抬", "words": "抬頭・抬起", "sentence": "我抬頭望向夜空，看見一輪彎彎的月亮在微笑。"}, {"rad": "氵", "pos": "first", "structure": "lr_narrow_left", "char": "治", "words": "治療・治理", "sentence": "在醫生的細心治療下，生病的小貓很快康復了。"}, {"rad": "女", "pos": "first", "structure": "lr_narrow_left", "char": "始", "words": "開始・始終", "sentence": "聖誕假期開始了，我決定每天認識五個新漢字。"}, {"rad": "月", "pos": "first", "structure": "lr_narrow_left", "char": "胎", "words": "輪胎", "sentence": "爸爸幫我的單車輪胎打滿了氣，騎起來輕鬆多了。"}]}, {"id": "mei", "title": "銀河星殿每島", "short": "每島", "core": "每", "monsterId": "star_lion", "bg": "bg_xin", "items": [{"rad": "氵", "pos": "first", "structure": "lr_narrow_left", "char": "海", "words": "大海・海邊", "sentence": "蔚藍的大海一望無際，海風吹在臉上涼快極了。"}, {"rad": "木", "pos": "first", "structure": "lr_narrow_left", "char": "梅", "words": "梅花・楊梅", "sentence": "寒冷的冬天裡，傲雪盛開的梅花散發着清香。"}, {"rad": "忄", "pos": "first", "structure": "lr_narrow_left", "char": "悔", "words": "後悔", "sentence": "因為忘記帶水壺，他感到十分後悔。"}, {"rad": "攵", "pos": "second", "structure": "lr_equal", "char": "敏", "words": "敏捷・靈敏", "sentence": "樹上的小松鼠身手十分敏捷，一下子就跳到樹梢。"}]}]};
+    const SPRITES = {"redwatch": "assets/redwatch.webp", "jelly": "assets/jelly.webp", "blue": "assets/blue.webp", "fox": "assets/fox.webp", "lion": "assets/lion.webp", "pony": "assets/pony.webp", "dolphin": "assets/dolphin.webp", "sheep": "assets/sheep.webp", "mew": "assets/mew.webp", "mint_jelly": "assets/mint_jelly.webp", "moon_fox": "assets/moon_fox.webp", "sakura_sheep": "assets/sakura_sheep.webp", "emerald_drg": "assets/emerald_drg.webp", "ice_mew": "assets/ice_mew.webp", "coral_lion": "assets/coral_lion.webp", "sky_pony": "assets/sky_pony.webp", "gold_dolph": "assets/gold_dolph.webp", "berry_jelly": "assets/berry_jelly.webp", "flame_drg": "assets/flame_drg.webp", "aqua_fox": "assets/aqua_fox.webp", "star_lion": "assets/star_lion.webp"};
     const BACKGROUNDS = {"bg_qing": "assets/bg_qing.webp", "bg_bao": "assets/bg_bao.webp", "bg_ye": "assets/bg_ye.webp", "bg_xin": "assets/bg_xin.webp"};
 
     const RANKS = [
-      { lv: 1, xp: 0,   title: '見習訓練家' },
-      { lv: 2, xp: 50,  title: '積木探險家' },
-      { lv: 3, xp: 140, title: '星光手錶師' },
-      { lv: 4, xp: 280, title: '精靈收藏家' },
-      { lv: 5, xp: 450, title: '漢字大冒險家' },
-      { lv: 6, xp: 680, title: '傳說星夢王' }
+      { lv: 1, xp: 0,    title: '見習訓練家' },
+      { lv: 2, xp: 60,   title: '積木探險家' },
+      { lv: 3, xp: 180,  title: '星光手錶師' },
+      { lv: 4, xp: 360,  title: '航海冒險王' },
+      { lv: 5, xp: 620,  title: '精靈收藏家' },
+      { lv: 6, xp: 950,  title: '漢字大宗師' },
+      { lv: 7, xp: 1350, title: '傳說星夢王' }
     ];
 
-    let curIslandIdx = 0, selIdx = 0, isFused = false, quizMode = false, quizIdx = 0;
-    let soundOn = true, bgmOn = true, focusMode = false, voiceLang = 'zh-HK';
-    let currentTrainerId = '小星';
-    let currentTrainerPin = '1234';
-    let state = { xp: 0, caught: [], unlockedMonsters: [], redWatch: false, goldWatch: false, equippedSkin: 'green', quizWins: 0 };
+    let curIslandIdx = 0, selIdx = 0, isFused = false;
+    let playMode = 'explore'; // explore | listen | boss
+    let targetIdx = 0, bossStreak = 0;
+    let soundOn = true, bgmOn = true, focusMode = false, voiceLang = 'zh-HK', autoReadFull = false;
+    let currentTrainerId = '小星', currentTrainerPin = '1234';
+    let state = { xp: 0, caught: [], unlockedMonsters: [], bossCleared: [], redWatch: false, goldWatch: false, equippedSkin: 'green', quizWins: 0, equippedAcc: 'none' };
 
-    // Populate title parade with 6 key icons including Red Watch
+    const ACCESSORIES = [
+      { id: 'none',   emoji: '✨', name: '原版精靈',     need: 0,  pos: '' },
+      { id: 'bow',    emoji: '🎀', name: '夢幻蝴蝶結',   need: 2,  pos: 'pos-head' },
+      { id: 'crown',  emoji: '👑', name: '黃金小皇冠',   need: 5,  pos: 'pos-head' },
+      { id: 'shades', emoji: '🕶️', name: '英雄酷墨鏡',   need: 10, pos: 'pos-eyes' },
+      { id: 'star',   emoji: '🌟', name: '星光守護星',   need: 18, pos: 'pos-side' }
+    ];
+
+    // --- SCENE 1: Populate Cloud Intro Jumping Sprites & Title Parade ---
+    document.getElementById('intro-actors').innerHTML = `
+      <img class="actor-sprite" style="animation-delay:0s;" src="${SPRITES.jelly}" />
+      <div class="actor-char kaiti" style="animation-delay:0.18s;background:#bbf7d0;">青</div>
+      <img class="actor-sprite" style="animation-delay:0.32s;" src="${SPRITES.blue}" />
+      <div class="actor-char kaiti" style="animation-delay:0.46s;background:#fde68a;">晴</div>
+      <img class="actor-sprite" style="animation-delay:0.22s;" src="${SPRITES.fox}" />
+      <div class="actor-char kaiti" style="animation-delay:0.38s;background:#f3e8ff;">心</div>
+      <img class="actor-sprite" style="animation-delay:0.12s;" src="${SPRITES.mew}" />
+    `;
     document.getElementById('parade-row').innerHTML =
       ['jelly','blue','lion','redwatch','fox','dolphin','mew'].map(k =>
         `<img class="${k==='redwatch'?'hero-w':''}" src="${SPRITES[k]}" alt="${k}" />`
       ).join('');
 
-    // Pre-fill last used trainer ID if saved
-    try {
-      const last = JSON.parse(localStorage.getItem('swm_last_user') || 'null');
-      if (last && last.id) {
-        document.getElementById('inp-id').value = last.id;
-        document.getElementById('inp-pin').value = last.pin || '';
-        const saved = JSON.parse(localStorage.getItem(`swm_save_${last.id}`) || 'null');
-        if (saved && saved.pin === last.pin) {
-          const lv = getLevelInfo(saved.xp || 0).lv;
-          document.getElementById('start-btn-text').textContent = `繼續冒險（Lv.${lv}）`;
-          document.getElementById('login-status').textContent = `🎉 歡迎回來，${last.id}！已讀取進度：學會 ${(saved.caught||[]).length} 字、收服 ${(saved.unlockedMonsters||[]).length} 隻精靈`;
+    function partCloudsNow() {
+      document.getElementById('intro-scene').classList.add('parted');
+    }
+    // Play jumping monsters & chars inside clouds for 2.6 seconds, then clouds gracefully part!
+    setTimeout(partCloudsNow, 2600);
+
+    function openLoginModal() {
+      ensureAudio();
+      playRadicalSFX('sun');
+      startBGM();
+      try {
+        const last = JSON.parse(localStorage.getItem('swm_last_user') || 'null');
+        if (last && last.id) {
+          document.getElementById('inp-id').value = last.id;
+          document.getElementById('inp-pin').value = last.pin || '';
+          const saved = JSON.parse(localStorage.getItem(`swm_v3_${last.id}`) || 'null');
+          if (saved && saved.pin === last.pin) {
+            document.getElementById('login-status').textContent = `🎉 歡迎回來 ${last.id}！已學會 ${(saved.caught||[]).length}/100 字・收服 ${(saved.unlockedMonsters||[]).length}/20 隻精靈`;
+          }
         }
-      }
-    } catch (e) {}
+      } catch (e) {}
+      document.getElementById('login-modal').classList.add('show');
+    }
+
+    function confirmLogin() {
+      const rawId = (document.getElementById('inp-id').value || '').trim() || '小星';
+      const rawPin = (document.getElementById('inp-pin').value || '').trim() || '1234';
+      const stEl = document.getElementById('login-status');
+      try {
+        const ex = JSON.parse(localStorage.getItem(`swm_v3_${rawId}`) || 'null');
+        if (ex) {
+          if (ex.pin && ex.pin !== rawPin) {
+            stEl.style.color = '#e11d48';
+            stEl.textContent = '❌ 這個訓練家名字的密碼不對喔！請再輸入一次，或換一個新名字。';
+            playStructureSFX('wrong');
+            return;
+          }
+          state = { xp: ex.xp||0, caught: ex.caught||[], unlockedMonsters: ex.unlockedMonsters||[], bossCleared: ex.bossCleared||[], redWatch: !!ex.redWatch, goldWatch: !!ex.goldWatch, equippedSkin: ex.equippedSkin||'green', quizWins: ex.quizWins||0, equippedAcc: ex.equippedAcc||'none' };
+        } else {
+          state = { xp: 0, caught: [], unlockedMonsters: [], bossCleared: [], redWatch: false, goldWatch: false, equippedSkin: 'green', quizWins: 0, equippedAcc: 'none' };
+        }
+      } catch (e) {}
+      currentTrainerId = rawId; currentTrainerPin = rawPin;
+      saveProgress();
+      closeModal('login-modal');
+      document.getElementById('intro-scene').classList.add('hide');
+      playStructureSFX('fanfare');
+      startBGM();
+      goToOceanMap();
+      setTimeout(() => speak(`歡迎來到識字大海，${currentTrainerId}！快挑選一座小島開始冒險吧`), 400);
+    }
 
     function getLevelInfo(xp) {
       let cur = RANKS[0], next = RANKS[1];
       for (let i = 0; i < RANKS.length; i++) {
         if (xp >= RANKS[i].xp) { cur = RANKS[i]; next = RANKS[i+1] || null; }
       }
-      const pct = next ? Math.min(100, Math.round(((xp - cur.xp) / (next.xp - cur.xp)) * 100)) : 100;
-      return { lv: cur.lv, title: cur.title, pct, nextXp: next ? next.xp : cur.xp };
+      const pct = next ? Math.min(100, Math.round(((xp - cur.xp)/(next.xp - cur.xp))*100)) : 100;
+      return { lv: cur.lv, title: cur.title, pct };
     }
 
     function saveProgress() {
       try {
         localStorage.setItem('swm_last_user', JSON.stringify({ id: currentTrainerId, pin: currentTrainerPin }));
-        localStorage.setItem(`swm_save_${currentTrainerId}`, JSON.stringify({ ...state, pin: currentTrainerPin }));
+        localStorage.setItem(`swm_v3_${currentTrainerId}`, JSON.stringify({ ...state, pin: currentTrainerPin }));
       } catch (e) {}
     }
 
-    function loginAndStart() {
-      const rawId = (document.getElementById('inp-id').value || '').trim() || '小星';
-      const rawPin = (document.getElementById('inp-pin').value || '').trim() || '1234';
-      const statusEl = document.getElementById('login-status');
-      try {
-        const existing = JSON.parse(localStorage.getItem(`swm_save_${rawId}`) || 'null');
-        if (existing) {
-          if (existing.pin && existing.pin !== rawPin) {
-            statusEl.style.color = '#e11d48';
-            statusEl.textContent = '❌ 這個訓練家代號的密碼不對喔！請輸入正確密碼，或換一個新代號。';
-            playStructureSFX('wrong');
-            return;
-          }
-          state = {
-            xp: existing.xp || 0,
-            caught: existing.caught || [],
-            unlockedMonsters: existing.unlockedMonsters || [],
-            redWatch: !!existing.redWatch,
-            goldWatch: !!existing.goldWatch,
-            equippedSkin: existing.equippedSkin || 'green',
-            quizWins: existing.quizWins || 0
-          };
-        } else {
-          state = { xp: 0, caught: [], unlockedMonsters: [], redWatch: false, goldWatch: false, equippedSkin: 'green', quizWins: 0 };
-        }
-      } catch (e) {}
-      currentTrainerId = rawId;
-      currentTrainerPin = rawPin;
-      saveProgress();
-
-      document.getElementById('hud-name').textContent = currentTrainerId;
-      document.getElementById('set-trainer').textContent = `${currentTrainerId}（Lv.${getLevelInfo(state.xp).lv}）`;
-      document.getElementById('title-screen').classList.add('hide');
-
-      ensureAudio();
-      playStructureSFX('fanfare');
-      startBGM();
-      applyWatchSkin(false);
-      renderAll();
-
-      const isl = CATALOG.islands[curIslandIdx];
-      const mon = CATALOG.monsters[isl.monsterId];
-      setTimeout(() => speak(`歡迎你，${currentTrainerId}！來到${isl.title}，我是${mon.name}，快轉動手錶拼出漢字吧`), 450);
-    }
-
-    function backToTitle() {
+    function switchAccount() {
       closeModal('settings-modal');
-      document.getElementById('title-screen').classList.remove('hide');
-      const lv = getLevelInfo(state.xp).lv;
-      document.getElementById('start-btn-text').textContent = `繼續冒險（Lv.${lv}）`;
+      document.getElementById('ocean-view').classList.remove('show');
+      document.getElementById('game-shell').classList.remove('show');
+      const intro = document.getElementById('intro-scene');
+      intro.classList.remove('hide', 'parted');
+      setTimeout(partCloudsNow, 2200);
     }
 
     function resetCurrentSave() {
-      if (!confirm(`確定要清除「${currentTrainerId}」的冒險進度並重新開始嗎？`)) return;
-      state = { xp: 0, caught: [], unlockedMonsters: [], redWatch: false, goldWatch: false, equippedSkin: 'green', quizWins: 0 };
-      saveProgress();
-      closeModal('settings-modal');
+      if (!confirm(`確定要清除「${currentTrainerId}」的存檔並重新開始嗎？`)) return;
+      state = { xp: 0, caught: [], unlockedMonsters: [], bossCleared: [], redWatch: false, goldWatch: false, equippedSkin: 'green', quizWins: 0 };
+      saveProgress(); closeModal('settings-modal');
+      applyWatchSkin(false); renderOceanMap(); renderAll();
+    }
+
+    // --- SCENE 2: Ocean Overworld 20-Island Map ---
+    function goToOceanMap() {
+      document.getElementById('game-shell').classList.remove('show');
+      document.getElementById('ocean-view').classList.add('show');
+      renderOceanMap();
+    }
+
+    function renderOceanMap() {
+      const lv = getLevelInfo(state.xp);
+      document.getElementById('map-lv').textContent = `Lv.${lv.lv}`;
+      document.getElementById('map-name').textContent = currentTrainerId;
+      document.getElementById('map-stars').textContent = state.caught.length;
+      document.getElementById('map-xp-fill').style.width = `${lv.pct}%`;
+      document.getElementById('map-mon-count').textContent = state.unlockedMonsters.length;
+
+      const grid = document.getElementById('sea-grid');
+      grid.innerHTML = '';
+      CATALOG.islands.forEach((isl, idx) => {
+        const mon = CATALOG.monsters[isl.monsterId];
+        const doneCount = isl.items.filter(it => state.caught.includes(it.char)).length;
+        const cleared = state.unlockedMonsters.includes(isl.id);
+        const bossWon = state.bossCleared.includes(isl.id);
+        const pct = Math.round((doneCount / isl.items.length) * 100);
+        const seaCls = isl.bg === 'bg_qing' ? 'sea-forest' : isl.bg === 'bg_bao' ? 'sea-beach' : isl.bg === 'bg_ye' ? 'sea-meadow' : 'sea-star';
+
+        const card = document.createElement('div');
+        card.className = `map-island ${seaCls} ${cleared ? 'cleared' : ''}`;
+        card.onclick = () => enterIsland(idx);
+        card.innerHTML = `
+          <div class="mi-top">
+            <span class="mi-badge">第 ${idx+1} 島</span>
+            <span class="mi-crown">${bossWon ? '👑 BOSS通關' : cleared ? '⭐ 已收服' : `${doneCount}/${isl.items.length}字`}</span>
+          </div>
+          <div class="mi-hero">
+            <img src="${SPRITES[mon.sprite]}" alt="${mon.name}" />
+            <div class="mi-core kaiti">${isl.core}</div>
+          </div>
+          <div class="mi-name">${isl.title}</div>
+          <div class="mi-prog"><div class="mi-prog-fill" style="width:${pct}%"></div></div>
+          <div class="mi-sub">守護精靈：${mon.name}</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function enterIsland(idx) {
+      curIslandIdx = idx; selIdx = 0; isFused = false; playMode = 'explore'; bossStreak = 0;
+      document.getElementById('ocean-view').classList.remove('show');
+      document.getElementById('game-shell').classList.add('show');
+      document.getElementById('hud-name').textContent = currentTrainerId;
+      playRadicalSFX('sun');
+      setPlayMode('explore');
       applyWatchSkin(false);
       renderAll();
     }
 
-    // --- Procedural Audio Engine: Original Upbeat Adventure BGM + Radical & Structure SFX ---
+    // --- Procedural Audio Engine (Upbeat BGM + Radical SFX + Structure SFX) ---
     let audioCtx = null, bgmTimer = null, bgmStep = 0, bgmDucked = false;
     function ensureAudio() {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === 'suspended') audioCtx.resume();
     }
-
-    const BGM_LEAD = [
-      523.25, 0, 659.25, 783.99, 880.00, 783.99, 659.25, 587.33,
-      523.25, 659.25, 783.99, 0, 1046.50, 0, 880.00, 783.99,
-      698.46, 0, 880.00, 783.99, 659.25, 523.25, 587.33, 659.25,
-      783.99, 659.25, 587.33, 0, 523.25, 0, 392.00, 0
-    ];
-    const BGM_BASS = [
-      261.63, 0, 196.00, 0, 220.00, 0, 196.00, 0,
-      261.63, 0, 196.00, 0, 261.63, 0, 220.00, 0,
-      174.61, 0, 220.00, 0, 261.63, 0, 196.00, 0,
-      196.00, 0, 196.00, 0, 261.63, 0, 196.00, 0
-    ];
+    const BGM_LEAD = [523.25,0,659.25,783.99,880,783.99,659.25,587.33,523.25,659.25,783.99,0,1046.5,0,880,783.99,698.46,0,880,783.99,659.25,523.25,587.33,659.25,783.99,659.25,587.33,0,523.25,0,392,0];
+    const BGM_BASS = [261.63,0,196,0,220,0,196,0,261.63,0,196,0,261.63,0,220,0,174.61,0,220,0,261.63,0,196,0,196,0,196,0,261.63,0,196,0];
     function startBGM() {
       if (bgmTimer) return;
       ensureAudio();
       bgmTimer = setInterval(() => {
         if (!bgmOn || !soundOn || !audioCtx || audioCtx.state !== 'running') return;
-        const now = audioCtx.currentTime;
-        const vol = bgmDucked ? 0.012 : 0.042;
+        const now = audioCtx.currentTime, vol = bgmDucked ? 0.012 : 0.04;
         const l = BGM_LEAD[bgmStep % BGM_LEAD.length], b = BGM_BASS[bgmStep % BGM_BASS.length];
         if (l > 0) {
           const o = audioCtx.createOscillator(), g = audioCtx.createGain();
@@ -790,19 +1058,18 @@
         g.gain.setValueAtTime(vol, now + delay); g.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
         o.connect(g); g.connect(audioCtx.destination); o.start(now + delay); o.stop(now + delay + dur + 0.02);
       };
-      if (sfxType === 'water') { note('sine', 420, 880, 0.14, 0, 0.2); note('sine', 560, 1120, 0.12, 0.09, 0.15); }
-      else if (sfxType === 'sun') { [523,659,784,1046].forEach((f,i)=>note('triangle', f, f, 0.15, i*0.045, 0.14)); }
-      else if (sfxType === 'speech') { note('sine', 620, 760, 0.08, 0); note('sine', 760, 920, 0.09, 0.09); }
-      else if (sfxType === 'heart') { note('sine', 330, 392, 0.12, 0, 0.18); note('sine', 392, 523, 0.2, 0.12, 0.16); }
-      else if (sfxType === 'radar') { note('square', 980, 980, 0.06, 0, 0.09); note('square', 1320, 1320, 0.08, 0.09, 0.09); }
-      else if (sfxType === 'boing') { note('triangle', 260, 720, 0.18, 0, 0.2); }
-      else if (sfxType === 'marimba') { note('sine', 587, 587, 0.1, 0); note('sine', 880, 880, 0.14, 0.08); }
-      else if (sfxType === 'crunch') { note('sawtooth', 480, 260, 0.06, 0, 0.12); note('triangle', 740, 980, 0.1, 0.07, 0.15); }
-      else if (sfxType === 'fire') { note('sawtooth', 320, 680, 0.12, 0, 0.11); note('triangle', 680, 1040, 0.14, 0.07, 0.14); }
-      else if (sfxType === 'drum') { note('sine', 180, 90, 0.16, 0, 0.24); }
-      else if (sfxType === 'flutter') { [660,784,880,988].forEach((f,i)=>note('sine', f, f, 0.07, i*0.04, 0.12)); }
-      else if (sfxType === 'flute') { note('sine', 784, 880, 0.16, 0, 0.14); }
-      else { note('triangle', 659, 988, 0.15, 0, 0.15); }
+      if (sfxType === 'water') { note('sine',420,880,0.14,0,0.2); note('sine',560,1120,0.12,0.09,0.15); }
+      else if (sfxType === 'sun') { [523,659,784,1046].forEach((f,i)=>note('triangle',f,f,0.15,i*0.045,0.14)); }
+      else if (sfxType === 'speech') { note('sine',620,760,0.08,0); note('sine',760,920,0.09,0.09); }
+      else if (sfxType === 'heart') { note('sine',330,392,0.12,0,0.18); note('sine',392,523,0.2,0.12,0.16); }
+      else if (sfxType === 'radar') { note('square',980,980,0.06,0,0.09); note('square',1320,1320,0.08,0.09,0.09); }
+      else if (sfxType === 'boing') { note('triangle',260,720,0.18,0,0.2); }
+      else if (sfxType === 'marimba') { note('sine',587,587,0.1,0); note('sine',880,880,0.14,0.08); }
+      else if (sfxType === 'crunch') { note('sawtooth',480,260,0.06,0,0.12); note('triangle',740,980,0.1,0.07,0.15); }
+      else if (sfxType === 'fire') { note('sawtooth',320,680,0.12,0,0.11); note('triangle',680,1040,0.14,0.07,0.14); }
+      else if (sfxType === 'drum') { note('sine',180,90,0.16,0,0.24); }
+      else if (sfxType === 'flutter') { [660,784,880,988].forEach((f,i)=>note('sine',f,f,0.07,i*0.04,0.12)); }
+      else { note('triangle',659,988,0.15,0,0.15); }
     }
 
     function playStructureSFX(sfxType) {
@@ -817,18 +1084,13 @@
         o.connect(g); g.connect(audioCtx.destination); o.start(now + delay); o.stop(now + delay + dur + 0.02);
       };
       if (sfxType === 'snap_lr') {
-        tone('triangle', 330, 520, 0.16, 0, 0.14);
-        tone('square', 920, 1240, 0.07, 0.22, 0.13);
-        [523, 659, 784, 1046].forEach((f, i) => tone('triangle', f, f, 0.24, 0.28 + i * 0.055, 0.16));
+        tone('triangle',330,520,0.16,0,0.14); tone('square',920,1240,0.07,0.22,0.13);
+        [523,659,784,1046].forEach((f,i)=>tone('triangle',f,f,0.24,0.28+i*0.055,0.16));
       } else if (sfxType === 'snap_tb') {
-        tone('sine', 640, 220, 0.18, 0, 0.18);
-        tone('triangle', 1046, 1318, 0.09, 0.22, 0.15);
-        [440, 554, 659, 880, 1108].forEach((f, i) => tone('sine', f, f, 0.28, 0.28 + i * 0.06, 0.15));
-      } else if (sfxType === 'wrong') {
-        tone('sawtooth', 260, 190, 0.18, 0, 0.14);
-      } else if (sfxType === 'fanfare') {
-        [523, 659, 784, 1046, 1318].forEach((f, i) => tone('triangle', f, f, 0.3, i * 0.08, 0.18));
-      }
+        tone('sine',640,220,0.18,0,0.18); tone('triangle',1046,1318,0.09,0.22,0.15);
+        [440,554,659,880,1108].forEach((f,i)=>tone('sine',f,f,0.28,0.28+i*0.06,0.15));
+      } else if (sfxType === 'wrong') { tone('sawtooth',260,190,0.18,0,0.14); }
+      else if (sfxType === 'fanfare') { [523,659,784,1046,1318].forEach((f,i)=>tone('triangle',f,f,0.3,i*0.08,0.18)); }
     }
 
     function speak(text) {
@@ -847,6 +1109,7 @@
     function toggleBGM() {
       bgmOn = !bgmOn;
       document.getElementById('btn-bgm').textContent = bgmOn ? '🎵' : '🔇';
+      document.getElementById('map-bgm').textContent = bgmOn ? '🎵' : '🔇';
       document.getElementById('t-bgm').textContent = bgmOn ? '🎵 卡通輕音樂：開啟' : '🔇 卡通輕音樂：關閉';
       if (bgmOn) startBGM();
     }
@@ -862,24 +1125,16 @@
     }
 
     function toggleWatchSkin() {
-      if (!state.redWatch) {
-        playRadicalSFX('chime');
-        speak('再收服三個字，就能解鎖烈焰紅寶變身錶喔');
-        return;
-      }
+      if (!state.redWatch) { playRadicalSFX('chime'); speak('再收服三個字，就能解鎖烈焰紅寶變身錶喔'); return; }
       state.equippedSkin = state.goldWatch
         ? (state.equippedSkin === 'green' ? 'red' : state.equippedSkin === 'red' ? 'gold' : 'green')
         : (state.equippedSkin === 'green' ? 'red' : 'green');
-      saveProgress();
-      playRadicalSFX('sun');
-      applyWatchSkin(false);
+      saveProgress(); playRadicalSFX('sun'); applyWatchSkin(false);
     }
 
     function applyWatchSkin(forceRed) {
-      const bezel = document.getElementById('watch-bezel');
-      const card = document.getElementById('watch-card');
-      const circle = document.getElementById('dial-circle');
-      const rankBtn = document.getElementById('watch-rank-btn');
+      const bezel = document.getElementById('watch-bezel'), card = document.getElementById('watch-card');
+      const circle = document.getElementById('dial-circle'), rankBtn = document.getElementById('watch-rank-btn');
       const rankText = document.getElementById('watch-rank-text');
       const showRed = forceRed || state.equippedSkin === 'red' || state.equippedSkin === 'gold';
       bezel.classList.toggle('red-burst', showRed);
@@ -893,36 +1148,83 @@
       } else { rankText.textContent = '⌚ Lv.1 翡翠錶'; }
     }
 
-    function toggleQuizMode() {
-      quizMode = !quizMode; isFused = false;
-      const btn = document.getElementById('btn-mode');
-      btn.className = quizMode ? 'toy-btn red' : 'toy-btn yellow';
-      btn.textContent = quizMode ? '⌚ 回探索' : '🎯 升級挑戰';
-      document.getElementById('quiz-banner').classList.toggle('show', quizMode);
-      document.getElementById('core-label').textContent = quizMode ? '收服！' : '變身！';
-      if (quizMode) nextQuiz();
+    // --- 3-Stage Play Mode Logic (Explore / Listen Challenge / Sentence Cloze BOSS Battle!) ---
+    function setPlayMode(m) {
+      playMode = m; isFused = false; bossStreak = 0;
+      document.getElementById('tab-explore').className = `mode-pill ${m==='explore'?'active-explore':''}`;
+      document.getElementById('tab-listen').className  = `mode-pill ${m==='listen'?'active-listen':''}`;
+      document.getElementById('tab-boss').className    = `mode-pill ${m==='boss'?'active-boss':''}`;
+      const banner = document.getElementById('quiz-banner');
+      banner.classList.toggle('show', m !== 'explore');
+      banner.classList.toggle('boss-theme', m === 'boss');
+      document.getElementById('core-label').textContent = m === 'boss' ? '出招！' : m === 'listen' ? '收服！' : '變身！';
+      document.getElementById('boss-streak-pill').textContent = m === 'boss' ? '⚔️ 連對 3 題打贏島主：0 / 3' : '';
+      if (m !== 'explore') nextChallenge();
       renderAll();
     }
 
-    function nextQuiz() {
+    function nextChallenge() {
       const items = CATALOG.islands[curIslandIdx].items;
-      quizIdx = Math.floor(Math.random() * items.length);
-      isFused = false;
-      const t = items[quizIdx];
-      const radInfo = CATALOG.radicals[t.rad];
-      document.getElementById('quiz-msg').textContent = `🎯 挑戰！找出「${t.words}」的字（需要 ${radInfo.tag}，答對 +25 XP！）`;
+      let next = Math.floor(Math.random() * items.length);
+      if (items.length > 1 && next === targetIdx) next = (next + 1) % items.length;
+      targetIdx = next; isFused = false;
+      const t = items[targetIdx], radInfo = CATALOG.radicals[t.rad];
+      if (playMode === 'listen') {
+        document.getElementById('quiz-msg').textContent = `🎯 聽音辨義：找出「${t.words}」的字（找找看 ${radInfo.tag}！）`;
+      } else if (playMode === 'boss') {
+        const blanked = t.sentence.split(t.char).join('【 ？ 】');
+        document.getElementById('quiz-msg').textContent = `⚡ BOSS 作文填空：${blanked}`;
+      }
       speakQuiz();
       renderStage();
     }
+
     function speakQuiz() {
-      const t = CATALOG.islands[curIslandIdx].items[quizIdx];
-      const radInfo = CATALOG.radicals[t.rad];
-      speak(`升級挑戰，請找出${t.words.replace('・','，')}的${t.char}，找找看${radInfo.tag}`);
+      const t = CATALOG.islands[curIslandIdx].items[targetIdx], radInfo = CATALOG.radicals[t.rad];
+      if (playMode === 'listen') speak(`聽音挑戰，請找出${t.words.replace('・','，')}的${t.char}，找找看${radInfo.tag}`);
+      else if (playMode === 'boss') speak(`作文填空大挑戰！${t.sentence.split(t.char).join('什麼')}？快選出正確寶石出招！`);
+    }
+
+    function stopSpeaking() {
+      if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+      bgmDucked = false;
+    }
+    function speakCharOnly() {
+      const item = CATALOG.islands[curIslandIdx].items[selIdx];
+      speak(item.char);
+    }
+    function speakWordsAndSent() {
+      const item = CATALOG.islands[curIslandIdx].items[selIdx];
+      speak(`${item.words.replace('・','，')}。${item.sentence}`);
     }
     function speakCurrent() {
-      const item = CATALOG.islands[curIslandIdx].items[selIdx];
-      speak(`${item.char}，${item.words.replace('・','，')}。${item.sentence}`);
+      if (autoReadFull) speakWordsAndSent();
+      else speakCharOnly();
     }
+    function toggleAutoSpeechMode() {
+      autoReadFull = !autoReadFull;
+      document.getElementById('t-speech-mode').textContent = autoReadFull
+        ? '🔊 合體自動播報：自動讀詞語＋造句（點切只讀單字）'
+        : '🔊 合體自動播報：只讀單字（點切詞語造句）';
+    }
+    function openWardrobe() {
+      const grid = document.getElementById('wardrobe-grid');
+      grid.innerHTML = '';
+      ACCESSORIES.forEach(acc => {
+        const unlocked = state.caught.length >= acc.need;
+        const eq = (state.equippedAcc || 'none') === acc.id;
+        const card = document.createElement('div');
+        card.className = `acc-card ${eq ? 'equipped' : ''} ${unlocked ? '' : 'locked'}`;
+        card.onclick = () => {
+          if (!unlocked) { playStructureSFX('wrong'); speak(`再學會${acc.need - state.caught.length}個字就能解鎖${acc.name}`); return; }
+          state.equippedAcc = acc.id; saveProgress(); playRadicalSFX('sun'); openWardrobe(); renderStage();
+        };
+        card.innerHTML = `<div style="font-size:46px;line-height:1;">${acc.emoji}</div><div style="font-size:18px;font-weight:900;">${acc.name}</div><div style="font-size:13px;font-weight:800;color:${unlocked?'#059669':'#64748b'};">${eq?'✅ 穿戴中':unlocked?'點我穿戴':'學會 '+acc.need+' 字解鎖'}</div>`;
+        grid.appendChild(card);
+      });
+      document.getElementById('wardrobe-modal').classList.add('show');
+    }
+
     function pokeMonster() {
       const img = document.getElementById('stage-monster-img');
       img.classList.remove('cheer'); void img.offsetWidth; img.classList.add('cheer');
@@ -931,17 +1233,9 @@
       speak(`你好呀${currentTrainerId}，我是${mon.name}，我們一起把積木拼起來吧`);
     }
 
-    function switchIsland(index) {
-      curIslandIdx = index; selIdx = 0; isFused = false;
-      playRadicalSFX('sun');
-      applyWatchSkin(false);
-      if (quizMode) nextQuiz();
-      renderAll();
-    }
     function selectRad(idx) {
       selIdx = idx; isFused = false;
-      const item = CATALOG.islands[curIslandIdx].items[idx];
-      playRadicalSFX(CATALOG.radicals[item.rad].sfx);
+      playRadicalSFX(CATALOG.radicals[CATALOG.islands[curIslandIdx].items[idx].rad].sfx);
       applyWatchSkin(false);
       renderAll();
     }
@@ -951,8 +1245,8 @@
       const fx = document.getElementById('fx-layer');
       fx.innerHTML = `<div class="shockwave"></div>`;
       const emojis = ['⭐','✨','❤️','🔥','🎉','🌟'];
-      for (let i = 0; i < 12; i++) {
-        const ang = (i / 12) * Math.PI * 2, dist = 120 + Math.random() * 80;
+      for (let i = 0; i < 14; i++) {
+        const ang = (i / 14) * Math.PI * 2, dist = 135 + Math.random() * 90;
         const el = document.createElement('span');
         el.className = 'confetti-star'; el.textContent = emojis[i % emojis.length];
         el.style.setProperty('--tx', `${Math.cos(ang)*dist}px`);
@@ -962,14 +1256,16 @@
     }
 
     function handleTransform() {
-      const isl = CATALOG.islands[curIslandIdx];
-      const item = isl.items[selIdx];
+      const isl = CATALOG.islands[curIslandIdx], item = isl.items[selIdx];
       const struct = CATALOG.structures[item.structure];
-      if (quizMode && selIdx !== quizIdx) {
+      if (playMode !== 'explore' && selIdx !== targetIdx) {
         playStructureSFX('wrong');
-        const t = isl.items[quizIdx];
-        const tRad = CATALOG.radicals[t.rad], cRad = CATALOG.radicals[item.rad];
-        document.getElementById('quiz-msg').textContent = `再試一次！你選了「${cRad.tag}」，找找看「${tRad.tag}」喔！`;
+        if (playMode === 'boss') {
+          bossStreak = 0;
+          document.getElementById('boss-streak-pill').textContent = '⚔️ 連對 3 題打贏島主：0 / 3（加油再試！）';
+        }
+        const t = isl.items[targetIdx], tRad = CATALOG.radicals[t.rad], cRad = CATALOG.radicals[item.rad];
+        document.getElementById('quiz-msg').textContent = `再試一次！你選了「${cRad.tag}」，這題需要「${tRad.tag}」喔！`;
         speak(`差一點點，再找找看${tRad.tag}`);
         return;
       }
@@ -977,11 +1273,9 @@
 
       playStructureSFX(struct.sfx);
       applyWatchSkin(true);
-
-      const firstEl = document.getElementById('slot-first');
-      const secondEl = document.getElementById('slot-second');
-      if (struct.layout === 'lr') { firstEl.style.transform = 'translateX(12px) scale(0.98)'; secondEl.style.transform = 'translateX(-12px) scale(0.98)'; }
-      else { firstEl.style.transform = 'translateY(12px) scale(0.98)'; secondEl.style.transform = 'translateY(-12px) scale(0.98)'; }
+      const fEl = document.getElementById('slot-first'), sEl = document.getElementById('slot-second');
+      if (struct.layout === 'lr') { fEl.style.transform = 'translateX(14px) scale(0.98)'; sEl.style.transform = 'translateX(-14px) scale(0.98)'; }
+      else { fEl.style.transform = 'translateY(14px) scale(0.98)'; sEl.style.transform = 'translateY(-14px) scale(0.98)'; }
       spawnVictoryFX();
 
       setTimeout(() => {
@@ -989,63 +1283,77 @@
         const oldLv = getLevelInfo(state.xp).lv;
         const isNewChar = !state.caught.includes(item.char);
         if (isNewChar) state.caught.push(item.char);
-        if (quizMode) {
+
+        let bossJustWon = false;
+        if (playMode === 'boss') {
+          bossStreak++;
           state.quizWins++;
-          state.xp += 25;
-          document.getElementById('quiz-msg').textContent = `🔥 答對啦！手錶紅光爆發，獲得 +25 XP！`;
+          state.xp += 35;
+          document.getElementById('boss-streak-pill').textContent = `⚔️ 連對 3 題打贏島主：${bossStreak} / 3`;
+          document.getElementById('quiz-msg').textContent = `🔥 漂亮命中！「${item.char}」填進句子啦！(+35 XP)`;
+          if (bossStreak >= 3) {
+            bossJustWon = true;
+            bossStreak = 0;
+            state.xp += 50;
+            if (!state.bossCleared.includes(isl.id)) state.bossCleared.push(isl.id);
+            if (!state.unlockedMonsters.includes(isl.id)) state.unlockedMonsters.push(isl.id);
+          }
+        } else if (playMode === 'listen') {
+          state.quizWins++; state.xp += 25;
+          document.getElementById('quiz-msg').textContent = `🔥 答對啦！手錶紅光爆發，成功收服「${item.char}」(+25 XP)！`;
         } else if (isNewChar) {
           state.xp += 10;
         }
         saveProgress();
-        renderStage();
-        renderProgress();
-        renderIslands();
-        speakCurrent();
-        checkMilestones(oldLv);
+        renderStage(); renderProgress(); speakCurrent();
+        checkMilestones(oldLv, bossJustWon);
       }, 380);
     }
 
-    function checkMilestones(oldLv) {
-      const newLvInfo = getLevelInfo(state.xp);
-      // 1) Unlock Crimson Red Watch at 3 chars or 1 quiz win
+    function checkMilestones(oldLv, bossJustWon) {
+      const isl = CATALOG.islands[curIslandIdx], mon = CATALOG.monsters[isl.monsterId];
+      if (bossJustWon) {
+        setTimeout(() => {
+          playStructureSFX('fanfare');
+          showReward(`👑 打贏「${isl.title}」BOSS 戰！`, SPRITES[mon.sprite],
+            `太強啦 ${currentTrainerId}！連對 3 題作文填空，獲得 +50 XP 皇冠勳章，正式收服「${mon.name}」！`);
+        }, 1250);
+        return;
+      }
       if (!state.redWatch && (state.caught.length >= 3 || state.quizWins >= 1)) {
         state.redWatch = true; state.equippedSkin = 'red'; saveProgress(); applyWatchSkin(true);
         setTimeout(() => {
           playStructureSFX('fanfare');
           showReward('🔥 手錶進階！烈焰紅寶錶解鎖！', SPRITES.redwatch,
-            `太棒了 ${currentTrainerId}！你獲得了進階「烈焰紅寶變身錶」，現在手錶升級成超酷紅金形態！`);
-        }, 1200);
+            `太棒了 ${currentTrainerId}！你獲得進階「烈焰紅寶變身錶」，現在手錶升級成超酷紅金形態！`);
+        }, 1250);
         return;
       }
-      // 2) Catch Island Monster when all island chars caught
-      const isl = CATALOG.islands[curIslandIdx];
-      const mon = CATALOG.monsters[isl.monsterId];
       if (isl.items.every(it => state.caught.includes(it.char)) && !state.unlockedMonsters.includes(isl.id)) {
         state.unlockedMonsters.push(isl.id); state.xp += 30; saveProgress(); renderProgress();
         setTimeout(() => {
           playStructureSFX('fanfare');
           showReward(`🎉 收服「${mon.name}」！`, SPRITES[mon.sprite],
             `你把「${isl.title}」的漢字全部學會啦！獲得 +30 XP，${mon.name}已加入你的圖鑑！`);
-        }, 1200);
+        }, 1250);
         return;
       }
-      // 3) Unlock Ultimate Star Watch at 15 chars or 5 quiz wins
-      if (!state.goldWatch && (state.caught.length >= 15 || state.quizWins >= 5)) {
+      if (!state.goldWatch && (state.caught.length >= 25 || state.quizWins >= 8)) {
         state.goldWatch = true; state.equippedSkin = 'gold'; saveProgress(); applyWatchSkin(true);
         setTimeout(() => {
           playStructureSFX('fanfare');
           showReward('👑 終極進化！星際終極錶！', SPRITES.redwatch,
-            `超級厲害！你榮獲最高等級「星際終極變身錶」，快去收集全部 10 隻精靈吧！`);
-        }, 1200);
+            `超級厲害！榮獲最高等級「星際終極變身錶」，朝著收服全部 20 隻精靈邁進吧！`);
+        }, 1250);
         return;
       }
-      // 4) Trainer Level Up celebration!
-      if (newLvInfo.lv > oldLv) {
+      const newLv = getLevelInfo(state.xp);
+      if (newLv.lv > oldLv) {
         setTimeout(() => {
           playStructureSFX('fanfare');
-          showReward(`⬆️ 訓練家升級！Lv.${newLvInfo.lv} ${newLvInfo.title}`, SPRITES[mon.sprite],
-            `恭喜 ${currentTrainerId} 經驗值滿滿升級啦！繼續挑戰解鎖更多小精靈！`);
-        }, 1200);
+          showReward(`⬆️ 訓練家升級！Lv.${newLv.lv} ${newLv.title}`, SPRITES[mon.sprite],
+            `恭喜 ${currentTrainerId} 經驗值滿滿升級啦！回大海地圖探索更多精靈島吧！`);
+        }, 1250);
       }
     }
 
@@ -1058,11 +1366,11 @@
 
     function openGuide() { document.getElementById('guide-modal').classList.add('show'); }
     function openSettings() {
-      document.getElementById('set-trainer').textContent = `${currentTrainerId}（Lv.${getLevelInfo(state.xp).lv}・已學 ${state.caught.length} 字）`;
+      document.getElementById('set-trainer').textContent = `${currentTrainerId}（Lv.${getLevelInfo(state.xp).lv}・已學 ${state.caught.length}/100 字）`;
       document.getElementById('settings-modal').classList.add('show');
     }
     function openDex() {
-      document.getElementById('dex-summary').textContent = `${state.unlockedMonsters.length}/10`;
+      document.getElementById('dex-summary').textContent = `${state.unlockedMonsters.length}/20`;
       const grid = document.getElementById('dex-grid');
       grid.innerHTML = '';
       const wDiv = document.createElement('div');
@@ -1070,8 +1378,7 @@
       wDiv.innerHTML = `<img src="${SPRITES.redwatch}" /><span>${state.goldWatch ? '👑 星際終極錶' : state.redWatch ? '🔥 烈焰紅寶錶' : '？？？(3字解鎖)'}</span>`;
       grid.appendChild(wDiv);
       CATALOG.islands.forEach(isl => {
-        const mon = CATALOG.monsters[isl.monsterId];
-        const has = state.unlockedMonsters.includes(isl.id);
+        const mon = CATALOG.monsters[isl.monsterId], has = state.unlockedMonsters.includes(isl.id);
         const d = document.createElement('div');
         d.className = `dex-item ${has ? '' : 'locked'}`;
         d.innerHTML = `<img src="${SPRITES[mon.sprite]}" /><span>${has ? '⭐ ' + mon.name : '？？？(' + isl.short + ')'}</span>`;
@@ -1096,7 +1403,7 @@
           card.innerHTML = `
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
               <span style="font-size:12px;font-weight:900;color:#64748b;">${struct.label}</span>
-              <img src="${SPRITES[mon.sprite]}" style="width:40px;height:40px;object-fit:contain;" />
+              <img src="${SPRITES[mon.sprite]}" style="width:42px;height:42px;object-fit:contain;" />
             </div>
             <div class="p-blocks" style="flex-direction:${struct.layout === 'lr' ? 'row' : 'column'};">
               <div class="p-tile" style="background:${first.bg};flex:${struct.ratios[0]};">
@@ -1116,43 +1423,23 @@
           grid.appendChild(card);
         });
       });
-      document.getElementById('game-shell').style.display = 'none';
+      document.getElementById('ocean-view').classList.remove('show');
+      document.getElementById('game-shell').classList.remove('show');
       document.getElementById('print-sheet').classList.add('show');
     }
     function closePrintSheet() {
       document.getElementById('print-sheet').classList.remove('show');
-      document.getElementById('game-shell').style.display = 'flex';
-    }
-
-    function renderIslands() {
-      const bar = document.getElementById('island-bar');
-      bar.innerHTML = '';
-      CATALOG.islands.forEach((isl, i) => {
-        const mon = CATALOG.monsters[isl.monsterId];
-        const cleared = state.unlockedMonsters.includes(isl.id);
-        const btn = document.createElement('button');
-        btn.className = `island-btn ${i === curIslandIdx ? 'active' : ''} ${cleared ? 'cleared' : ''}`;
-        btn.onclick = () => switchIsland(i);
-        btn.innerHTML = `
-          <img src="${SPRITES[mon.sprite]}" alt="${mon.name}" />
-          <div style="text-align:left;">
-            <span class="kaiti island-char">${isl.core}</span>
-            <span class="island-sub">${cleared ? '👑已收服' : isl.items.length + '字'}</span>
-          </div>
-        `;
-        bar.appendChild(btn);
-      });
+      document.getElementById('ocean-view').classList.add('show');
     }
 
     function renderWatch() {
-      const isl = CATALOG.islands[curIslandIdx];
-      const count = isl.items.length, step = 360 / count;
+      const isl = CATALOG.islands[curIslandIdx], count = isl.items.length, step = 360 / count;
       document.getElementById('dial-svg').style.transform = `rotate(${selIdx * step}deg)`;
       const nodes = document.getElementById('dial-nodes');
       nodes.innerHTML = '';
-      const size = count >= 7 ? 60 : count >= 6 ? 66 : 74;
-      const fSize = count >= 7 ? 32 : 38;
-      const r = 126, cx = 162, cy = 162;
+      const size = count >= 7 ? 64 : count >= 6 ? 70 : 78;
+      const fSize = count >= 7 ? 34 : 42;
+      const r = 138, cx = 177, cy = 177;
       isl.items.forEach((item, idx) => {
         const radInfo = CATALOG.radicals[item.rad];
         const rad = (idx * step - 90) * Math.PI / 180;
@@ -1178,10 +1465,10 @@
 
       const pre = document.getElementById('pre-fusion'), post = document.getElementById('post-fusion');
       const asm = document.getElementById('lego-assembly');
-      const firstEl = document.getElementById('slot-first'), secondEl = document.getElementById('slot-second');
+      const fEl = document.getElementById('slot-first'), sEl = document.getElementById('slot-second');
       asm.className = `lego-assembly ${struct.layout === 'lr' ? 'layout-lr' : 'layout-tb'}`;
-      firstEl.style.transform = 'none'; secondEl.style.transform = 'none';
-      firstEl.style.flex = `${struct.ratios[0]} 1 0%`; secondEl.style.flex = `${struct.ratios[1]} 1 0%`;
+      fEl.style.transform = 'none'; sEl.style.transform = 'none';
+      fEl.style.flex = `${struct.ratios[0]} 1 0%`; sEl.style.flex = `${struct.ratios[1]} 1 0%`;
 
       const firstData = item.pos === 'first'
         ? { ch: item.rad, tag: radInfo.tag, bg: radInfo.bg, color: '#1e293b' }
@@ -1190,17 +1477,35 @@
         ? { ch: isl.core, tag: '主積木', bg: '#f3e8ff', color: '#7e22ce' }
         : { ch: item.rad, tag: radInfo.tag, bg: radInfo.bg, color: '#1e293b' };
 
-      firstEl.style.background = firstData.bg;
+      fEl.style.background = firstData.bg;
       document.getElementById('first-char').textContent = firstData.ch;
       document.getElementById('first-char').style.color = firstData.color;
       document.getElementById('first-tag').textContent = firstData.tag;
-      secondEl.style.background = secondData.bg;
+      sEl.style.background = secondData.bg;
       document.getElementById('second-char').textContent = secondData.ch;
       document.getElementById('second-char').style.color = secondData.color;
       document.getElementById('second-tag').textContent = secondData.tag;
 
       document.getElementById('stage-monster-img').src = SPRITES[mon.sprite];
       document.getElementById('stage-monster-name').textContent = mon.name;
+
+      // Render Monster Evolution Aura (Lv1 Baby -> Lv2 Island Cleared -> Lv3 Boss Crown!) & Equipped Accessory!
+      const aura = document.getElementById('evo-aura');
+      const evoTag = document.getElementById('evo-stage-tag');
+      if (state.bossCleared.includes(isl.id)) {
+        aura.className = 'evo-aura lv3'; evoTag.textContent = '👑 Lv.3 傳說皇冠形態'; evoTag.style.background = '#fecaca';
+      } else if (state.unlockedMonsters.includes(isl.id)) {
+        aura.className = 'evo-aura lv2'; evoTag.textContent = '⚡ Lv.2 閃耀進化形態'; evoTag.style.background = '#fef08a';
+      } else {
+        aura.className = 'evo-aura'; evoTag.textContent = '🌱 Lv.1 初階夥伴'; evoTag.style.background = '#dcfce7';
+      }
+      const acc = ACCESSORIES.find(a => a.id === (state.equippedAcc || 'none'));
+      const propEl = document.getElementById('stage-acc-prop');
+      if (acc && acc.id !== 'none') {
+        propEl.textContent = acc.emoji; propEl.className = `acc-prop ${acc.pos}`;
+      } else {
+        propEl.textContent = ''; propEl.className = 'acc-prop';
+      }
 
       if (isFused) {
         pre.style.display = 'none'; post.classList.add('show');
@@ -1219,9 +1524,9 @@
     }
 
     function renderProgress() {
-      const lvInfo = getLevelInfo(state.xp);
-      document.getElementById('lv-badge').textContent = `Lv.${lvInfo.lv}`;
-      document.getElementById('xp-fill').style.width = `${lvInfo.pct}%`;
+      const lv = getLevelInfo(state.xp);
+      document.getElementById('lv-badge').textContent = `Lv.${lv.lv}`;
+      document.getElementById('xp-fill').style.width = `${lv.pct}%`;
       document.getElementById('star-count').textContent = state.caught.length;
 
       const isl = CATALOG.islands[curIslandIdx], mon = CATALOG.monsters[isl.monsterId];
@@ -1234,20 +1539,17 @@
         const b = document.createElement('button');
         b.className = `kaiti catch-ball ${ok ? 'caught' : ''}`;
         b.textContent = ok ? item.char : '?';
-        b.onclick = () => { selectRad(idx); if (ok && !quizMode) setTimeout(handleTransform, 100); };
+        b.onclick = () => { selectRad(idx); if (ok && playMode === 'explore') setTimeout(handleTransform, 100); };
         row.appendChild(b);
       });
       const hint = document.getElementById('goal-hint');
       if (!state.redWatch) hint.textContent = `再收服 ${Math.max(1, 3 - state.caught.length)} 字解鎖 🔥烈焰紅錶！`;
       else if (done < isl.items.length) hint.textContent = `再收服 ${isl.items.length - done} 字收服 ${mon.name}！`;
-      else hint.textContent = `🏆 已收服「${mon.name}」！去其他精靈島冒險吧！`;
+      else hint.textContent = `🏆 已收服「${mon.name}」！去打⚡BOSS戰或回大海地圖！`;
     }
 
-    function renderAll() { renderIslands(); renderWatch(); renderStage(); renderProgress(); }
-    // Show first island background behind start screen immediately!
+    function renderAll() { renderWatch(); renderStage(); renderProgress(); }
     document.getElementById('world-bg').style.backgroundImage = `url('${BACKGROUNDS[CATALOG.islands[0].bg]}')`;
-    applyWatchSkin(false);
-    renderAll();
   </script>
 </body>
 </html>
