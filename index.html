@@ -56,14 +56,52 @@
     .toy-btn.icon-only { width: 54px; height: 54px; padding: 0; border-radius: 50%; font-size: 24px; }
 
     /* ============================================================
-       SCENE 1: CINEMATIC CLOUD-PARTING INTRO + TITLE SCREEN
+       SCENE 1: HD STORYBOOK BG + CLOUD-PARTING INTRO + 20 MONSTERS ORBITING!
        ============================================================ */
     .intro-scene {
       position: fixed; inset: 0; z-index: 300;
       display: flex; align-items: center; justify-content: center; overflow: hidden;
-      background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 58%, #fef9c3 100%);
+      background-size: cover; background-position: center; background-repeat: no-repeat;
+    }
+    .intro-scene::before {
+      content: ""; position: absolute; inset: 0; z-index: 1;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.12) 0%, rgba(15,23,42,0.34) 100%);
+      pointer-events: none;
     }
     .intro-scene.hide { display: none; }
+
+    /* All 20 Unified Monsters Orbiting/Floating Dynamically Around the Title Screen! */
+    .orbit-ring {
+      position: absolute; inset: 0; z-index: 5; pointer-events: none; overflow: hidden;
+      opacity: 0; transition: opacity 0.9s ease 0.4s;
+    }
+    .intro-scene.parted .orbit-ring { opacity: 1; }
+    .orbit-mon {
+      position: absolute; width: 88px; height: 88px; object-fit: contain;
+      filter: drop-shadow(0 8px 10px rgba(37,27,77,0.35));
+      animation: orbitFloat 3.4s ease-in-out infinite alternate;
+    }
+    @keyframes orbitFloat {
+      0%   { transform: translate(-50%, -50%) translateY(10px) rotate(-6deg) scale(0.95); }
+      100% { transform: translate(-50%, -50%) translateY(-14px) rotate(6deg) scale(1.08); }
+    }
+    @media (max-width: 760px) { .orbit-mon { width: 64px; height: 64px; } }
+
+    .boss-hp-bar {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #ffe4e6; border: 3px solid #e11d48; border-radius: 999px;
+      padding: 4px 14px; font-size: 20px; font-weight: 900; color: #be123c;
+    }
+    .watch-vault-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0 18px; }
+    @media (max-width: 600px) { .watch-vault-grid { grid-template-columns: repeat(2, 1fr); } }
+    .watch-slot {
+      border: 4px solid var(--ink); border-radius: 22px; padding: 10px 8px; background: #fff;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px;
+      box-shadow: 0 5px 0 var(--ink);
+    }
+    .watch-slot.equipped { background: #fef08a; border-color: #ff4458; }
+    .watch-slot.locked img { filter: brightness(0) opacity(0.22); }
+    .watch-slot img { width: 96px; height: 96px; object-fit: contain; }
 
     /* Two Giant Fluffy Cartoon Clouds that Cover then Part Smoothly! */
     .cloud-curtain {
@@ -174,69 +212,152 @@
     .intro-scene.parted .skip-hint { display: none; }
 
     /* ============================================================
-       SCENE 2: LITERACY OCEAN — 20-ISLAND GLOBAL ADVENTURE MAP!
+       SCENE 2: REAL ILLUSTRATED OCEAN OVERWORLD WITH WINDING 20-ISLAND PATH!
        ============================================================ */
     .ocean-view {
       display: none; position: relative; z-index: 10;
       min-height: 100vh; width: 100%;
       background:
-        radial-gradient(circle at 20% 20%, rgba(125,211,252,0.45), transparent 45%),
-        radial-gradient(circle at 80% 75%, rgba(56,189,248,0.4), transparent 45%),
-        linear-gradient(180deg, #0ea5e9 0%, #0284c7 48%, #0369a1 100%);
-      padding: 12px 16px 32px;
+        radial-gradient(circle at 18% 12%, rgba(125,211,252,0.52), transparent 36%),
+        radial-gradient(circle at 82% 32%, rgba(56,189,248,0.45), transparent 40%),
+        radial-gradient(circle at 24% 68%, rgba(34,211,238,0.35), transparent 42%),
+        radial-gradient(circle at 76% 88%, rgba(129,140,248,0.38), transparent 45%),
+        linear-gradient(180deg, #22c1ee 0%, #0ea5e9 34%, #0284c7 68%, #1e3a8a 100%);
+      padding: 12px 14px 48px;
+      overflow-x: hidden;
     }
     .ocean-view.show { display: block; }
     .ocean-waves {
-      position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.16;
-      background-image: radial-gradient(circle at 50% 0, transparent 28px, #ffffff 29px, #ffffff 33px, transparent 34px);
-      background-size: 72px 44px;
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.2;
+      background-image:
+        radial-gradient(circle at 50% 0, transparent 26px, #ffffff 27px, #ffffff 30px, transparent 31px),
+        radial-gradient(circle at 50% 0, transparent 26px, #bae6fd 27px, #bae6fd 30px, transparent 31px);
+      background-size: 96px 56px;
+      background-position: 0 0, 48px 28px;
+      animation: waveDrift 14s linear infinite;
     }
-    .ocean-inner { position: relative; z-index: 2; max-width: 1380px; margin: 0 auto; }
+    @keyframes waveDrift { from { background-position: 0 0, 48px 28px; } to { background-position: 96px 0, 144px 28px; } }
+    body.focus-mode .ocean-waves { animation-play-state: paused; }
+
+    .ocean-inner { position: relative; z-index: 2; max-width: 1120px; margin: 0 auto; }
     .ocean-hud {
+      position: sticky; top: 10px; z-index: 30;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 10px; margin-bottom: 14px;
-      background: rgba(255,255,255,0.94); border: 5px solid var(--ink); border-radius: 26px;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(8px);
+      border: 5px solid var(--ink); border-radius: 26px;
       padding: 10px 18px; box-shadow: 0 7px 0 var(--ink);
     }
-    .ocean-title { font-size: 28px; font-weight: 900; color: #0369a1; display: flex; align-items: center; gap: 10px; }
-    .sea-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 16px;
-    }
-    .map-island {
-      position: relative;
-      border: 5px solid var(--ink); border-radius: 30px;
-      padding: 14px 12px 12px; text-align: center; cursor: pointer;
-      box-shadow: 0 9px 0 var(--ink), inset 0 5px 0 rgba(255,255,255,0.6);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-      overflow: hidden;
-    }
-    .map-island:hover { transform: translateY(-4px); }
-    .map-island:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--ink); }
-    .map-island.sea-forest { background: linear-gradient(180deg, #dcfce7 0%, #86efac 100%); }
-    .map-island.sea-beach  { background: linear-gradient(180deg, #e0f2fe 0%, #fef08a 100%); }
-    .map-island.sea-meadow { background: linear-gradient(180deg, #fef9c3 0%, #bbf7d0 100%); }
-    .map-island.sea-star   { background: linear-gradient(180deg, #ede9fe 0%, #c4b5fd 100%); }
-    .map-island.cleared    { border-color: #ff4458; box-shadow: 0 0 0 4px #fde047, 0 9px 0 var(--ink); }
+    .ocean-title { font-size: 26px; font-weight: 900; color: #0369a1; display: flex; align-items: center; gap: 8px; }
 
-    .mi-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
-    .mi-badge { background: #ffffff; border: 3px solid var(--ink); border-radius: 999px; padding: 2px 10px; font-size: 14px; font-weight: 900; }
-    .mi-crown { font-size: 20px; font-weight: 900; color: #e11d48; }
-    .mi-hero { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 4px 0; }
-    .mi-hero img { width: 104px; height: 104px; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(37,27,77,0.22)); }
-    .mi-core {
-      width: 78px; height: 78px; border-radius: 22px; border: 4px solid var(--ink);
-      background: #ffffff; display: flex; align-items: center; justify-content: center;
-      font-size: 54px; font-weight: 900; color: var(--ink); box-shadow: 0 5px 0 var(--ink);
+    /* Real Adventure Sea Map Canvas (Winding S-Curve Route + 20 Real Illustrated Islands!) */
+    .sea-map-canvas {
+      position: relative;
+      width: 100%;
+      margin: 0 auto;
     }
-    .mi-name { font-size: 20px; font-weight: 900; color: var(--ink); margin-top: 4px; }
-    .mi-prog {
-      margin-top: 6px; height: 14px; border-radius: 999px;
-      border: 3px solid var(--ink); background: #ffffff; overflow: hidden;
+    .route-svg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 1; overflow: visible;
     }
-    .mi-prog-fill { height: 100%; background: linear-gradient(90deg, #ff4458, #facc15); transition: width 0.35s ease; }
-    .mi-sub { font-size: 14px; font-weight: 800; color: #334155; margin-top: 4px; }
+    .route-line-bg {
+      fill: none; stroke: rgba(37, 27, 77, 0.35); stroke-width: 14; stroke-linecap: round;
+    }
+    .route-line-dash {
+      fill: none; stroke: #fef08a; stroke-width: 8; stroke-linecap: round;
+      stroke-dasharray: 16 18;
+      animation: routeFlow 2.2s linear infinite;
+    }
+    @keyframes routeFlow { from { stroke-dashoffset: 34; } to { stroke-dashoffset: 0; } }
+
+    .zone-banner {
+      position: absolute; left: 50%; transform: translateX(-50%);
+      z-index: 4; pointer-events: none;
+      background: rgba(255,255,255,0.92); border: 4px solid var(--ink); border-radius: 999px;
+      padding: 4px 20px; font-size: 18px; font-weight: 900; color: #251b4d;
+      box-shadow: 0 4px 0 var(--ink); white-space: nowrap;
+    }
+
+    /* Real Organic Island Node (NO rectangular card!) */
+    .real-island {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 224px;
+      cursor: pointer;
+      z-index: 6;
+      display: flex; flex-direction: column; align-items: center;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .real-island:hover { transform: translate(-50%, -56%) scale(1.06); z-index: 15; }
+    .real-island:active { transform: translate(-50%, -48%) scale(0.96); }
+
+    .island-visual {
+      position: relative;
+      width: 210px; height: 148px;
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    .island-svg-base {
+      position: absolute; bottom: 0; left: 0; width: 210px; height: 118px;
+      filter: drop-shadow(0 8px 10px rgba(12, 42, 82, 0.35));
+    }
+    .island-foam {
+      position: absolute; bottom: -2px; left: 50%; transform: translateX(-50%);
+      width: 216px; height: 48px; border-radius: 50%;
+      border: 4px dashed rgba(255,255,255,0.55);
+      pointer-events: none;
+      animation: foamRipple 3.2s ease-in-out infinite;
+    }
+    @keyframes foamRipple { 0%,100%{transform:translateX(-50%) scale(0.96);opacity:0.45;} 50%{transform:translateX(-50%) scale(1.05);opacity:0.85;} }
+
+    .island-mon {
+      position: relative; z-index: 4;
+      width: 110px; height: 110px; object-fit: contain;
+      margin-bottom: 24px; margin-right: 46px;
+      filter: drop-shadow(0 6px 8px rgba(37,27,77,0.32));
+      animation: monsterFloat 2.8s ease-in-out infinite;
+    }
+    .island-sign {
+      position: absolute; right: 14px; bottom: 34px; z-index: 5;
+      width: 72px; height: 72px; border-radius: 22px;
+      border: 4px solid var(--ink);
+      background: linear-gradient(180deg, #fffdf0, #fde68a);
+      box-shadow: 0 5px 0 var(--ink);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .real-island.cleared .island-sign {
+      background: linear-gradient(180deg, #ff6b81, #ff2e4c);
+      color: #ffffff;
+    }
+    .island-sign .sc { font-size: 42px; font-weight: 900; line-height: 1; }
+    .island-sign .sn { font-size: 11px; font-weight: 900; opacity: 0.9; }
+
+    .island-flag {
+      position: absolute; top: 2px; right: 12px; z-index: 8;
+      background: #ff4458; color: #fff; border: 3px solid var(--ink); border-radius: 999px;
+      padding: 2px 10px; font-size: 13px; font-weight: 900; box-shadow: 0 3px 0 var(--ink);
+    }
+    .island-flag.next-boat {
+      background: #ffd83d; color: #251b4d;
+      animation: monsterFloat 1.5s ease-in-out infinite;
+    }
+    .island-label-pill {
+      margin-top: 2px;
+      background: rgba(255,255,255,0.95); border: 3px solid var(--ink); border-radius: 999px;
+      padding: 3px 14px; font-size: 15px; font-weight: 900; color: var(--ink);
+      box-shadow: 0 4px 0 var(--ink); white-space: nowrap;
+    }
+    .island-stars-mini { font-size: 13px; font-weight: 900; color: #d97706; margin-left: 4px; }
+
+    @media (max-width: 680px) {
+      .real-island { width: 174px; }
+      .island-visual { width: 168px; height: 124px; }
+      .island-svg-base { width: 168px; height: 96px; }
+      .island-foam { width: 174px; height: 38px; }
+      .island-mon { width: 86px; height: 86px; margin-bottom: 18px; margin-right: 36px; }
+      .island-sign { width: 58px; height: 58px; right: 8px; bottom: 26px; }
+      .island-sign .sc { font-size: 34px; }
+      .island-label-pill { font-size: 13px; padding: 2px 10px; }
+    }
 
     /* ============================================================
        SCENE 3: ISLAND PLAYGROUND — ZERO WHITESPACE, HUGE 2X SCALE!
@@ -562,8 +683,9 @@
     <span class="sparkle" style="bottom:24%;right:12%;animation-delay:4.4s;">✨</span>
   </div>
 
-  <!-- SCENE 1: CINEMATIC CLOUD-PARTING INTRO -> TITLE MENU -->
+  <!-- SCENE 1: HD STORYBOOK BG + CLOUD-PARTING INTRO + ALL 20 MONSTERS ORBITING! -->
   <div class="intro-scene" id="intro-scene">
+    <div class="orbit-ring" id="orbit-ring"></div>
     <div class="cloud-curtain left"></div>
     <div class="cloud-curtain right"></div>
     <div class="intro-actors" id="intro-actors"></div>
@@ -601,13 +723,17 @@
             </div>
           </div>
           <button class="toy-btn purple" onclick="openDex()">🏆 圖鑑 (<span id="map-mon-count">0</span>/20)</button>
+          <button class="toy-btn red" onclick="openWatchVault()">🧰 手錶箱</button>
           <button class="toy-btn orange" onclick="openWardrobe()">🎀 精靈裝扮</button>
           <button class="toy-btn yellow" onclick="openGuide()">📖 說明</button>
           <button id="map-bgm" class="toy-btn icon-only" onclick="toggleBGM()">🎵</button>
           <button class="toy-btn icon-only" onclick="openSettings()">⚙️</button>
         </div>
       </div>
-      <div class="sea-grid" id="sea-grid"></div>
+      <div class="sea-map-canvas" id="sea-map-canvas">
+        <svg class="route-svg" id="route-svg" preserveAspectRatio="none"></svg>
+        <div id="sea-nodes-layer"></div>
+      </div>
     </div>
   </div>
 
@@ -623,7 +749,7 @@
             <div class="xp-bar"><div class="xp-fill" id="xp-fill"></div></div>
           </div>
         </div>
-        <button id="watch-rank-btn" class="watch-rank-pill" onclick="toggleWatchSkin()">⌚ <span id="watch-rank-text">Lv.1 翡翠錶</span></button>
+        <button id="watch-rank-btn" class="watch-rank-pill" onclick="openWatchVault()">🧰 <span id="watch-rank-text">Lv.1 翡翠初階錶</span></button>
       </div>
       <div class="hud-group">
         <button class="toy-btn purple" onclick="openDex()">🏆 圖鑑</button>
@@ -641,7 +767,7 @@
         <button id="tab-listen"  class="mode-pill" onclick="setPlayMode('listen')">② 🎯 聽音辨義挑戰 (+25 XP)</button>
         <button id="tab-boss"    class="mode-pill" onclick="setPlayMode('boss')">③ ⚡ 作文填空 BOSS 戰 (+50 XP)</button>
       </div>
-      <div id="boss-streak-pill" style="font-size:18px;font-weight:900;color:#e11d48;"></div>
+      <div id="boss-streak-pill" class="boss-hp-bar" style="display:none;">🔥 守島 BOSS 血量：❤️❤️❤️</div>
     </div>
 
     <!-- Challenge / Boss Prompt Banner -->
@@ -789,6 +915,16 @@
     </div>
   </div>
 
+  <!-- Watch Storage Case / Vault Modal (6 Evolving Hero Watches!) -->
+  <div class="modal-mask" id="vault-modal">
+    <div class="modal-card" style="max-width:740px;">
+      <h2 style="color:#e11d48;">🧰 我的變身手錶收納箱（<span id="vault-count">1</span>/6 隻）</h2>
+      <p style="font-size:18px;color:#475569;margin-bottom:6px;">每學會更多漢字或打贏 BOSS，就能收藏全新進階變身手錶並點選穿戴！</p>
+      <div class="watch-vault-grid" id="vault-grid"></div>
+      <button class="toy-btn yellow" style="font-size:22px;padding:10px 28px;" onclick="closeModal('vault-modal')">戴上回到冒險 ✨</button>
+    </div>
+  </div>
+
   <!-- Monster Wardrobe / Accessory Reward Modal -->
   <div class="modal-mask" id="wardrobe-modal">
     <div class="modal-card">
@@ -833,7 +969,7 @@
 
   <script>
     const CATALOG = {"schemaVersion": "3.0", "title": "星錶精靈・漢字大冒險", "standard": "香港教育局《香港小學學習字詞表》第一學習階段（小一至小三）", "structures": {"lr_narrow_left": {"label": "左右結構・左窄右寬", "layout": "lr", "ratios": [35, 65], "sfx": "snap_lr"}, "lr_equal": {"label": "左右結構・左右均等", "layout": "lr", "ratios": [50, 50], "sfx": "snap_lr"}, "lr_wide_left": {"label": "左右結構・左寬右窄", "layout": "lr", "ratios": [60, 40], "sfx": "snap_lr"}, "tb_top_heavy": {"label": "上下結構・上大下扁", "layout": "tb", "ratios": [62, 38], "sfx": "snap_tb"}, "tb_bottom_heavy": {"label": "上下結構・上扁下大", "layout": "tb", "ratios": [36, 64], "sfx": "snap_tb"}, "tb_equal": {"label": "上下結構・上下均等", "layout": "tb", "ratios": [50, 50], "sfx": "snap_tb"}}, "radicals": {"氵": {"tag": "水寶石", "sfx": "water", "bg": "#bae6fd"}, "日": {"tag": "太陽石", "sfx": "sun", "bg": "#fef08a"}, "言": {"tag": "說話石", "sfx": "speech", "bg": "#bbf7d0"}, "忄": {"tag": "心情石", "sfx": "heart", "bg": "#fbcfe8"}, "目": {"tag": "雷達眼", "sfx": "radar", "bg": "#c7d2fe"}, "米": {"tag": "能量米", "sfx": "crunch", "bg": "#fde68a"}, "爭": {"tag": "安靜石", "sfx": "chime", "bg": "#a7f3d0"}, "虫": {"tag": "昆蟲翼", "sfx": "flutter", "bg": "#d9f99d"}, "⻊": {"tag": "飛毛腿", "sfx": "boing", "bg": "#bae6fd"}, "扌": {"tag": "抱抱手", "sfx": "marimba", "bg": "#fde68a"}, "飠": {"tag": "美食石", "sfx": "crunch", "bg": "#fed7aa"}, "火": {"tag": "火花石", "sfx": "fire", "bg": "#fecaca"}, "衤": {"tag": "彩衣石", "sfx": "flutter", "bg": "#e9d5ff"}, "亻": {"tag": "小夥伴", "sfx": "flute", "bg": "#fed7aa"}, "女": {"tag": "小女孩", "sfx": "chime", "bg": "#fbcfe8"}, "土": {"tag": "大地石", "sfx": "drum", "bg": "#fde68a"}, "攵": {"tag": "行動杖", "sfx": "boing", "bg": "#bbf7d0"}, "阝": {"tag": "城牆盾", "sfx": "drum", "bg": "#c7d2fe"}, "糹": {"tag": "絲線石", "sfx": "flutter", "bg": "#fbcfe8"}, "口": {"tag": "對話泡", "sfx": "speech", "bg": "#fef08a"}, "石": {"tag": "岩石塊", "sfx": "drum", "bg": "#e2e8f0"}, "革": {"tag": "星盾牌", "sfx": "crunch", "bg": "#fed7aa"}, "父": {"tag": "爸爸帽", "sfx": "marimba", "bg": "#bae6fd"}, "艹": {"tag": "青草冠", "sfx": "flutter", "bg": "#bbf7d0"}, "王": {"tag": "水晶玉", "sfx": "chime", "bg": "#a5f3fc"}, "木": {"tag": "森林木", "sfx": "marimba", "bg": "#bbf7d0"}, "君": {"tag": "領隊徽", "sfx": "sun", "bg": "#fde68a"}, "犭": {"tag": "野獸爪", "sfx": "boing", "bg": "#e9d5ff"}, "相": {"tag": "畫面石", "sfx": "sun", "bg": "#fde68a"}, "音": {"tag": "音樂石", "sfx": "marimba", "bg": "#fbcfe8"}, "今": {"tag": "現在石", "sfx": "chime", "bg": "#bae6fd"}, "亡": {"tag": "記憶石", "sfx": "radar", "bg": "#e9d5ff"}, "田": {"tag": "腦袋石", "sfx": "drum", "bg": "#bbf7d0"}, "刍": {"tag": "衝刺石", "sfx": "boing", "bg": "#fecaca"}, "自": {"tag": "呼吸石", "sfx": "water", "bg": "#a7f3d0"}, "勿": {"tag": "閃電石", "sfx": "fire", "bg": "#fed7aa"}, "皿": {"tag": "魔法盆", "sfx": "drum", "bg": "#bae6fd"}, "車": {"tag": "戰車輪", "sfx": "boing", "bg": "#c7d2fe"}, "禾": {"tag": "稻穗石", "sfx": "flutter", "bg": "#fef08a"}, "力": {"tag": "力量石", "sfx": "fire", "bg": "#fecaca"}, "穴": {"tag": "天空洞", "sfx": "chime", "bg": "#bae6fd"}, "馬": {"tag": "奔騰馬", "sfx": "boing", "bg": "#fed7aa"}, "頁": {"tag": "頭頂冠", "sfx": "sun", "bg": "#fde68a"}, "月": {"tag": "月亮石", "sfx": "chime", "bg": "#e9d5ff"}}, "monsters": {"jelly": {"name": "果凍變變獸", "element": "翡翠變身系", "sprite": "jelly"}, "blue": {"name": "彈跳藍龍寶", "element": "蔚藍海洋系", "sprite": "blue"}, "fox": {"name": "閃電星尾狐", "element": "暖陽草原系", "sprite": "fox"}, "lion": {"name": "陽光小雲獅", "element": "日光冒險系", "sprite": "lion"}, "pony": {"name": "彩虹飛馬駒", "element": "彩虹森林系", "sprite": "pony"}, "dolphin": {"name": "海浪波波豚", "element": "碧海踏浪系", "sprite": "dolphin"}, "sheep": {"name": "棉雲咩咩羊", "element": "花坡雲朵系", "sprite": "sheep"}, "mew": {"name": "星夢超能貓", "element": "星空神獸系", "sprite": "mew"}, "mint_jelly": {"name": "薄荷泡泡獸", "element": "蜜糖森林系", "sprite": "mint_jelly"}, "moon_fox": {"name": "月光星尾狼", "element": "星夜守護系", "sprite": "moon_fox"}, "sakura_sheep": {"name": "櫻花粉綿羊", "element": "花香草坡系", "sprite": "sakura_sheep"}, "emerald_drg": {"name": "翡翠飛翼龍", "element": "森林校園系", "sprite": "emerald_drg"}, "ice_mew": {"name": "冰晶星光貓", "element": "極光幻夢系", "sprite": "ice_mew"}, "coral_lion": {"name": "蜜桃甜心獅", "element": "暖陽甜點系", "sprite": "coral_lion"}, "sky_pony": {"name": "晴空獨角駒", "element": "雲端天際系", "sprite": "sky_pony"}, "gold_dolph": {"name": "金星浪花豚", "element": "星海珍寶系", "sprite": "gold_dolph"}, "berry_jelly": {"name": "草莓星露獸", "element": "果園魔法系", "sprite": "berry_jelly"}, "flame_drg": {"name": "烈焰火龍寶", "element": "星火燈塔系", "sprite": "flame_drg"}, "aqua_fox": {"name": "碧水靈耳狐", "element": "清泉峽谷系", "sprite": "aqua_fox"}, "star_lion": {"name": "星辰銀河獅", "element": "宇宙神殿系", "sprite": "star_lion"}}, "islands": [{"id": "qing", "title": "翡翠瀑布青島", "short": "青島", "core": "青", "monsterId": "jelly", "bg": "bg_qing", "items": [{"rad": "氵", "pos": "first", "structure": "lr_narrow_left", "char": "清", "words": "清楚・清澈", "sentence": "因為河水很清澈，所以我把魚兒看得清清楚楚。"}, {"rad": "日", "pos": "first", "structure": "lr_narrow_left", "char": "晴", "words": "晴朗・晴天", "sentence": "因為今天天氣晴朗，所以媽媽帶我去公園玩。"}, {"rad": "言", "pos": "first", "structure": "lr_narrow_left", "char": "請", "words": "請問・邀請", "sentence": "我一邊微笑，一邊禮貌地說：「請問可以幫我嗎？」"}, {"rad": "忄", "pos": "first", "structure": "lr_narrow_left", "char": "情", "words": "心情・事情", "sentence": "雖然功課有點多，但是完成後我的心情很輕鬆。"}, {"rad": "目", "pos": "first", "structure": "lr_narrow_left", "char": "睛", "words": "眼睛", "sentence": "她睜大眼睛，一邊看書，一邊露出開心的笑容。"}, {"rad": "米", "pos": "first", "structure": "lr_narrow_left", "char": "精", "words": "精彩・精神", "sentence": "這場表演不但十分精彩，而且讓人看了很有精神。"}, {"rad": "爭", "pos": "second", "structure": "lr_equal", "char": "靜", "words": "安靜・平靜", "sentence": "大家一走進圖書館，就立刻變得非常安靜。"}, {"rad": "虫", "pos": "first", "structure": "lr_narrow_left", "char": "蜻", "words": "蜻蜓", "sentence": "美麗的蜻蜓在荷花池上空飛來飛去，像一架小飛機。"}]}, {"id": "bao", "title": "蔚藍泡泡包島", "short": "包島", "core": "包", "monsterId": "blue", "bg": "bg_bao", "items": [{"rad": "⻊", "pos": "first", "structure": "lr_narrow_left", "char": "跑", "words": "跑步・奔跑", "sentence": "小狗在草地上不但跑得很快，而且還會接球。"}, {"rad": "扌", "pos": "first", "structure": "lr_narrow_left", "char": "抱", "words": "擁抱・抱著", "sentence": "媽媽一邊溫柔地抱著我，一邊輕聲安慰我。"}, {"rad": "飠", "pos": "first", "structure": "lr_narrow_left", "char": "飽", "words": "吃飽・飽滿", "sentence": "因為晚飯非常美味，所以我吃得飽飽的。"}, {"rad": "氵", "pos": "first", "structure": "lr_narrow_left", "char": "泡", "words": "泡泡・泡茶", "sentence": "七彩的泡泡像一顆顆透明寶石，輕輕飄上天空。"}, {"rad": "火", "pos": "first", "structure": "lr_narrow_left", "char": "炮", "words": "鞭炮・花炮", "sentence": "過年的時候，大家聽見熱鬧的鞭炮聲都很興奮。"}, {"rad": "衤", "pos": "first", "structure": "lr_narrow_left", "char": "袍", "words": "長袍・旗袍", "sentence": "節日那天，奶奶穿上漂亮的紅色旗袍，顯得很有精神。"}]}, {"id": "ye", "title": "暖陽花坡也島", "short": "也島", "core": "也", "monsterId": "fox", "bg": "bg_ye", "items": [{"rad": "亻", "pos": "first", "structure": "lr_narrow_left", "char": "他", "words": "他們・其他", "sentence": "他不但勤奮好學，而且經常樂意幫助同學。"}, {"rad": "女", "pos": "first", "structure": "lr_narrow_left", "char": "她", "words": "她們", "sentence": "她一邊聽着音樂，一邊開心地畫圖畫。"}, {"rad": "土", "pos": "first", "structure": "lr_narrow_left", "char": "地", "words": "草地・開心地", "sentence": "操場上有的同學跑步，有的在草地上開心地玩。"}, {"rad": "氵", "pos": "first", "structure": "lr_narrow_left", "char": "池", "words": "水池・泳池", "sentence": "這座公園不但有翠綠的草地，還有清澈的水池。"}]}, {"id": "fang", "title": "風車陽光方島", "short": "方島", "core": "方", "monsterId": "lion", "bg": "bg_ye", "items": [{"rad": "攵", "pos": "second", "structure": "lr_equal", "char": "放", "words": "放學・放心", "sentence": "一聽到放學鐘聲，大家就開心地收拾書包回家。"}, {"rad": "言", "pos": "first", "structure": "lr_narrow_left", "char": "訪", "words": "訪問・拜訪", "sentence": "星期日，我們一家人帶着水果去拜訪外婆。"}, {"rad": "阝", "pos": "first", "structure": "lr_narrow_left", "char": "防", "words": "防止・預防", "sentence": "因為天氣轉涼了，所以要多穿外套預防感冒。"}, {"rad": "亻", "pos": "first", "structure": "lr_narrow_left", "char": "仿", "words": "模仿・彷彿", "sentence": "白雲軟綿綿的，彷彿一塊香甜的棉花糖。"}, {"rad": "糹", "pos": "first", "structure": "lr_narrow_left", "char": "紡", "words": "紡織・紡紗", "sentence": "博物館裡展示了古時候人們用來紡織布料的工具。"}]}, {"id": "ma", "title": "彩虹森徑馬島", "short": "馬島", "core": "馬", "monsterId": "pony", "bg": "bg_qing", "items": [{"rad": "女", "pos": "first", "structure": "lr_narrow_left", "char": "媽", "words": "媽媽", "sentence": "媽媽不但每天細心照顧我，而且還陪我講故事。"}, {"rad": "口", "pos": "first", "structure": "lr_narrow_left", "char": "嗎", "words": "好嗎・是嗎", "sentence": "我問好朋友：「明天我們一起去圖書館看書，好嗎？」"}, {"rad": "石", "pos": "first", "structure": "lr_narrow_left", "char": "碼", "words": "碼頭・號碼", "sentence": "我們來到海邊的碼頭，一邊吹海風，一邊等渡輪。"}, {"rad": "虫", "pos": "first", "structure": "lr_narrow_left", "char": "螞", "words": "螞蟻", "sentence": "雖然小螞蟻的身體很小，但是牠們非常團結勤勞。"}]}, {"id": "ba", "title": "蜜糖樹屋巴島", "short": "巴島", "core": "巴", "monsterId": "mint_jelly", "bg": "bg_qing", "items": [{"rad": "扌", "pos": "first", "structure": "lr_narrow_left", "char": "把", "words": "把手・一把", "sentence": "我把房間收拾得整整齊齊，媽媽稱讚我長大了。"}, {"rad": "口", "pos": "first", "structure": "lr_narrow_left", "char": "吧", "words": "好吧・走吧", "sentence": "「雨停了，我們一起出去看彩虹吧！」妹妹興奮地說。"}, {"rad": "革", "pos": "first", "structure": "lr_equal", "char": "靶", "words": "箭靶・標靶", "sentence": "只要專心瞄準箭靶，就有機會射中紅心。"}, {"rad": "父", "pos": "first", "structure": "tb_equal", "char": "爸", "words": "爸爸", "sentence": "星期天，爸爸一邊教我踏單車，一邊替我加油打氣。"}, {"rad": "艹", "pos": "first", "structure": "tb_bottom_heavy", "char": "芭", "words": "芭蕾・芭蕉", "sentence": "姐姐穿上粉紅舞鞋，在舞台上優雅地跳着芭蕾舞。"}]}, {"id": "pi", "title": "浪花珊瑚皮島", "short": "皮島", "core": "皮", "monsterId": "dolphin", "bg": "bg_bao", "items": [{"rad": "土", "pos": "first", "structure": "lr_narrow_left", "char": "坡", "words": "山坡・斜坡", "sentence": "春天來了，綠油油的山坡上開滿了五顏六色的花朵。"}, {"rad": "石", "pos": "first", "structure": "lr_narrow_left", "char": "破", "words": "打破・破舊", "sentence": "弟弟不小心打破了杯子，便立刻誠實地向媽媽道歉。"}, {"rad": "氵", "pos": "first", "structure": "lr_narrow_left", "char": "波", "words": "波浪・水波", "sentence": "微風輕輕吹過，湖面上蕩起一圈圈閃亮的波浪。"}, {"rad": "衤", "pos": "first", "structure": "lr_narrow_left", "char": "被", "words": "被子・棉花被", "sentence": "冬天晚上很寒冷，蓋上暖暖的被子真是舒服極了。"}, {"rad": "王", "pos": "first", "structure": "lr_narrow_left", "char": "玻", "words": "玻璃", "sentence": "陽光透過乾淨的玻璃窗照進教室，顯得特別明亮。"}]}, {"id": "yang", "title": "雲朵牧場羊島", "short": "羊島", "core": "羊", "monsterId": "sheep", "bg": "bg_ye", "items": [{"rad": "氵", "pos": "first", "structure": "lr_narrow_left", "char": "洋", "words": "海洋・洋溢", "sentence": "我們參觀海洋公園，看見許多可愛的海豚和水母。"}, {"rad": "木", "pos": "first", "structure": "lr_narrow_left", "char": "樣", "words": "樣子・榜樣", "sentence": "小貓伸懶腰的樣子非常可愛，逗得大家都笑了。"}, {"rad": "言", "pos": "first", "structure": "lr_narrow_left", "char": "詳", "words": "詳細・安詳", "sentence": "老師詳細地講解題目，讓我一下子就明白了。"}, {"rad": "君", "pos": "first", "structure": "lr_equal", "char": "群", "words": "一群・合群", "sentence": "天空中飛過一群潔白的小鳥，畫面美極了。"}]}, {"id": "liang", "title": "月光星谷良島", "short": "良島", "core": "良", "monsterId": "moon_fox", "bg": "bg_xin", "items": [{"rad": "女", "pos": "first", "structure": "lr_narrow_left", "char": "娘", "words": "姑娘・新娘", "sentence": "童話裡善良的小姑娘幫助了迷路的小松鼠。"}, {"rad": "氵", "pos": "first", "structure": "lr_narrow_left", "char": "浪", "words": "海浪・浪花", "sentence": "海邊雪白的浪花輕輕拍打着沙灘，發出嘩啦啦的聲音。"}, {"rad": "米", "pos": "first", "structure": "lr_narrow_left", "char": "糧", "words": "糧食・食糧", "sentence": "農夫辛勤耕種，所以我們要珍惜每一粒寶貴的糧食。"}, {"rad": "犭", "pos": "first", "structure": "lr_narrow_left", "char": "狼", "words": "野狼・灰狼", "sentence": "在故事書裡，聰明的小豬齊心協力趕走了大灰狼。"}]}, {"id": "xin", "title": "星空水晶心島", "short": "心島", "core": "心", "monsterId": "mew", "bg": "bg_xin", "items": [{"rad": "相", "pos": "first", "structure": "tb_top_heavy", "char": "想", "words": "想起・夢想", "sentence": "只要看見聖誕樹，我就會想起那快樂的一天。"}, {"rad": "音", "pos": "first", "structure": "tb_top_heavy", "char": "意", "words": "意思・注意", "sentence": "這本繪本不但圖畫可愛，而且故事很有意思。"}, {"rad": "今", "pos": "first", "structure": "tb_top_heavy", "char": "念", "words": "想念・懷念", "sentence": "雖然朋友搬家了，但是我依然很想念她。"}, {"rad": "亡", "pos": "first", "structure": "tb_equal", "char": "忘", "words": "難忘・忘記", "sentence": "這是一次非常難忘的旅行，我永遠不會忘記。"}, {"rad": "田", "pos": "first", "structure": "tb_top_heavy", "char": "思", "words": "思考・心思", "sentence": "只要我們靜下心仔細思考，就能找到解決方法。"}, {"rad": "刍", "pos": "first", "structure": "tb_top_heavy", "char": "急", "words": "着急・急忙", "sentence": "因為快要下雨了，所以我們急忙跑回家去。"}, {"rad": "自", "pos": "first", "structure": "tb_top_heavy", "char": "息", "words": "休息・消息", "sentence": "運動完後，我們坐在樹蔭下休息，感覺涼快極了。"}, {"rad": "勿", "pos": "first", "structure": "tb_top_heavy", "char": "忽", "words": "忽然", "sentence": "天空原本很晴朗，忽然飄來一朵烏雲下起小雨。"}]}, {"id": "fen", "title": "櫻花飛舞分島", "short": "分島", "core": "分", "monsterId": "sakura_sheep", "bg": "bg_ye", "items": [{"rad": "米", "pos": "first", "structure": "lr_narrow_left", "char": "粉", "words": "粉紅・麵粉", "sentence": "春天公園裡的櫻花開得粉紅一片，漂亮極了。"}, {"rad": "亻", "pos": "first", "structure": "lr_narrow_left", "char": "份", "words": "一份・禮物份", "sentence": "聖誕節早上，我收到一份充滿驚喜的禮物。"}, {"rad": "糹", "pos": "first", "structure": "lr_narrow_left", "char": "紛", "words": "紛紛・繽紛", "sentence": "活動開始了，同學們紛紛舉手搶着回答問題。"}, {"rad": "艹", "pos": "first", "structure": "tb_bottom_heavy", "char": "芬", "words": "芬芳", "sentence": "微風吹來，花園裡的百合花散發出陣陣芬芳。"}, {"rad": "皿", "pos": "second", "structure": "tb_equal", "char": "盆", "words": "花盆・水盆", "sentence": "我和媽媽一起在陽台的花盆裡種下向日葵種子。"}]}, {"id": "jiao", "title": "翠林學園交島", "short": "交島", "core": "交", "monsterId": "emerald_drg", "bg": "bg_qing", "items": [{"rad": "木", "pos": "first", "structure": "lr_narrow_left", "char": "校", "words": "學校・校園", "sentence": "我們的學校不但環境優美，而且老師都很親切。"}, {"rad": "車", "pos": "first", "structure": "lr_narrow_left", "char": "較", "words": "比較・較好", "sentence": "經過比較，我覺得這張圖畫的色彩更加鮮明。"}, {"rad": "阝", "pos": "second", "structure": "lr_equal", "char": "郊", "words": "郊外・郊遊", "sentence": "星期六天氣涼爽，全班同學一起去郊外旅行。"}, {"rad": "口", "pos": "first", "structure": "lr_narrow_left", "char": "咬", "words": "咬一口", "sentence": "我輕輕咬了一口紅蘋果，覺得又香又甜。"}]}, {"id": "xiao", "title": "極光冰雪肖島", "short": "肖島", "core": "肖", "monsterId": "ice_mew", "bg": "bg_xin", "items": [{"rad": "氵", "pos": "first", "structure": "lr_narrow_left", "char": "消", "words": "消息・消失", "sentence": "聽到假期旅行的好消息，全班都歡呼起來。"}, {"rad": "禾", "pos": "first", "structure": "lr_narrow_left", "char": "稍", "words": "稍微・稍等", "sentence": "請稍微等一會兒，我馬上就收拾好書包出來。"}, {"rad": "忄", "pos": "first", "structure": "lr_narrow_left", "char": "悄", "words": "悄悄・靜悄悄", "sentence": "為了不吵醒寶寶，我悄悄地踮着腳走進房間。"}, {"rad": "口", "pos": "first", "structure": "lr_narrow_left", "char": "哨", "words": "口哨・哨子", "sentence": "體育老師吹響哨子，大家立刻排好整齊的隊伍。"}, {"rad": "亻", "pos": "first", "structure": "lr_narrow_left", "char": "俏", "words": "俏皮・俏麗", "sentence": "小猴子做出各種俏皮的鬼臉，逗得大家哈哈大笑。"}]}, {"id": "bai", "title": "蜜桃暖陽白島", "short": "白島", "core": "白", "monsterId": "coral_lion", "bg": "bg_ye", "items": [{"rad": "忄", "pos": "first", "structure": "lr_narrow_left", "char": "怕", "words": "害怕・不怕", "sentence": "雖然打雷的聲音很大，但是有媽媽在身邊我就不害怕。"}, {"rad": "扌", "pos": "first", "structure": "lr_narrow_left", "char": "拍", "words": "拍手・拍照", "sentence": "表演結束後，觀眾們一邊歡呼，一邊熱烈拍手。"}, {"rad": "亻", "pos": "first", "structure": "lr_narrow_left", "char": "伯", "words": "伯伯・大伯", "sentence": "早上遇見鄰居陳伯伯，我主動向他問好。"}, {"rad": "木", "pos": "first", "structure": "lr_narrow_left", "char": "柏", "words": "柏樹・松柏", "sentence": "山坡上的松柏樹即使到了冬天依然翠綠挺拔。"}, {"rad": "氵", "pos": "first", "structure": "lr_narrow_left", "char": "泊", "words": "停泊・湖泊", "sentence": "夕陽西下時，幾艘小漁船靜靜地停泊在港灣裡。"}]}, {"id": "gu", "title": "童話森谷古島", "short": "古島", "core": "古", "monsterId": "berry_jelly", "bg": "bg_qing", "items": [{"rad": "攵", "pos": "second", "structure": "lr_equal", "char": "故", "words": "故事・故意", "sentence": "這本童話故事不但情節有趣，而且插圖很精美。"}, {"rad": "女", "pos": "first", "structure": "lr_narrow_left", "char": "姑", "words": "姑姑・姑娘", "sentence": "姑姑從遠方寄來一張漂亮的聖誕卡送給我。"}, {"rad": "亻", "pos": "first", "structure": "lr_narrow_left", "char": "估", "words": "估計・評估", "sentence": "我看見天上烏雲密布，估計很快就會下起大雨。"}, {"rad": "木", "pos": "first", "structure": "lr_narrow_left", "char": "枯", "words": "枯黃・乾枯", "sentence": "秋天來了，公園裡枯黃的樹葉像蝴蝶般飄落。"}, {"rad": "艹", "pos": "first", "structure": "tb_bottom_heavy", "char": "苦", "words": "辛苦・刻苦", "sentence": "雖然練習寫字有點辛苦，但是進步後我覺得很開心。"}]}, {"id": "gong", "title": "雲端彩虹工島", "short": "工島", "core": "工", "monsterId": "sky_pony", "bg": "bg_bao", "items": [{"rad": "糹", "pos": "first", "structure": "lr_narrow_left", "char": "紅", "words": "紅色・紅通通", "sentence": "聖誕老人的帽子紅通通的，像一顆大草莓。"}, {"rad": "氵", "pos": "first", "structure": "lr_narrow_left", "char": "江", "words": "江河・長江", "sentence": "寬闊的江面上，一艘艘小船正慢慢向前行駛。"}, {"rad": "力", "pos": "second", "structure": "lr_equal", "char": "功", "words": "功課・成功", "sentence": "只要每天認真完成功課，就一定能獲得成功。"}, {"rad": "穴", "pos": "first", "structure": "tb_equal", "char": "空", "words": "天空・空氣", "sentence": "雨過天晴，蔚藍的天空上出現了一道七色彩虹。"}, {"rad": "虫", "pos": "first", "structure": "lr_narrow_left", "char": "虹", "words": "彩虹", "sentence": "大家抬頭看見美麗的彩虹，都忍不住發出讚歎。"}]}, {"id": "zhu", "title": "星海珍寶主島", "short": "主島", "core": "主", "monsterId": "gold_dolph", "bg": "bg_bao", "items": [{"rad": "亻", "pos": "first", "structure": "lr_narrow_left", "char": "住", "words": "居住・記住", "sentence": "我們一家人住在風景優美的小海灣旁邊。"}, {"rad": "氵", "pos": "first", "structure": "lr_narrow_left", "char": "注", "words": "注意・專注", "sentence": "上課時，我一邊專注聽講，一邊記下重點。"}, {"rad": "木", "pos": "first", "structure": "lr_narrow_left", "char": "柱", "words": "柱子・水柱", "sentence": "廣場中央有幾根高大的石柱，看起來十分氣派。"}, {"rad": "馬", "pos": "first", "structure": "lr_equal", "char": "駐", "words": "駐足・駐守", "sentence": "花壇裡鮮豔的鬱金香吸引許多遊客駐足欣賞。"}, {"rad": "虫", "pos": "first", "structure": "lr_narrow_left", "char": "蛀", "words": "蛀牙", "sentence": "每天早晚認真刷牙，就不會長出討厭的蛀牙。"}]}, {"id": "ding", "title": "星火燈塔丁島", "short": "丁島", "core": "丁", "monsterId": "flame_drg", "bg": "bg_xin", "items": [{"rad": "扌", "pos": "first", "structure": "lr_narrow_left", "char": "打", "words": "打開・打球", "sentence": "我興奮地打開聖誕禮物盒，發現裡面是一本繪本。"}, {"rad": "火", "pos": "first", "structure": "lr_narrow_left", "char": "燈", "words": "燈光・路燈", "sentence": "夜晚來臨，街道兩旁閃亮的彩燈像星星一樣美麗。"}, {"rad": "言", "pos": "first", "structure": "lr_narrow_left", "char": "訂", "words": "訂正・預訂", "sentence": "老師溫柔地提醒我，要把做錯的題目仔細訂正。"}, {"rad": "頁", "pos": "second", "structure": "lr_narrow_left", "char": "頂", "words": "山頂・頭頂", "sentence": "我們互相鼓勵，終於一起爬上了高高的山頂。"}, {"rad": "口", "pos": "first", "structure": "lr_narrow_left", "char": "叮", "words": "叮囑・叮咚", "sentence": "出門前，媽媽細心叮囑我要小心過馬路。"}]}, {"id": "tai", "title": "清泉峽谷台島", "short": "台島", "core": "台", "monsterId": "aqua_fox", "bg": "bg_qing", "items": [{"rad": "扌", "pos": "first", "structure": "lr_narrow_left", "char": "抬", "words": "抬頭・抬起", "sentence": "我抬頭望向夜空，看見一輪彎彎的月亮在微笑。"}, {"rad": "氵", "pos": "first", "structure": "lr_narrow_left", "char": "治", "words": "治療・治理", "sentence": "在醫生的細心治療下，生病的小貓很快康復了。"}, {"rad": "女", "pos": "first", "structure": "lr_narrow_left", "char": "始", "words": "開始・始終", "sentence": "聖誕假期開始了，我決定每天認識五個新漢字。"}, {"rad": "月", "pos": "first", "structure": "lr_narrow_left", "char": "胎", "words": "輪胎", "sentence": "爸爸幫我的單車輪胎打滿了氣，騎起來輕鬆多了。"}]}, {"id": "mei", "title": "銀河星殿每島", "short": "每島", "core": "每", "monsterId": "star_lion", "bg": "bg_xin", "items": [{"rad": "氵", "pos": "first", "structure": "lr_narrow_left", "char": "海", "words": "大海・海邊", "sentence": "蔚藍的大海一望無際，海風吹在臉上涼快極了。"}, {"rad": "木", "pos": "first", "structure": "lr_narrow_left", "char": "梅", "words": "梅花・楊梅", "sentence": "寒冷的冬天裡，傲雪盛開的梅花散發着清香。"}, {"rad": "忄", "pos": "first", "structure": "lr_narrow_left", "char": "悔", "words": "後悔", "sentence": "因為忘記帶水壺，他感到十分後悔。"}, {"rad": "攵", "pos": "second", "structure": "lr_equal", "char": "敏", "words": "敏捷・靈敏", "sentence": "樹上的小松鼠身手十分敏捷，一下子就跳到樹梢。"}]}]};
-    const SPRITES = {"redwatch": "assets/redwatch.webp", "jelly": "assets/jelly.webp", "blue": "assets/blue.webp", "fox": "assets/fox.webp", "lion": "assets/lion.webp", "pony": "assets/pony.webp", "dolphin": "assets/dolphin.webp", "sheep": "assets/sheep.webp", "mew": "assets/mew.webp", "mint_jelly": "assets/mint_jelly.webp", "moon_fox": "assets/moon_fox.webp", "sakura_sheep": "assets/sakura_sheep.webp", "emerald_drg": "assets/emerald_drg.webp", "ice_mew": "assets/ice_mew.webp", "coral_lion": "assets/coral_lion.webp", "sky_pony": "assets/sky_pony.webp", "gold_dolph": "assets/gold_dolph.webp", "berry_jelly": "assets/berry_jelly.webp", "flame_drg": "assets/flame_drg.webp", "aqua_fox": "assets/aqua_fox.webp", "star_lion": "assets/star_lion.webp"};
+    const SPRITES = {"redwatch": "assets/redwatch.webp", "jelly": "assets/jelly.webp", "blue": "assets/blue.webp", "fox": "assets/fox.webp", "lion": "assets/lion.webp", "pony": "assets/pony.webp", "dolphin": "assets/dolphin.webp", "sheep": "assets/sheep.webp", "mew": "assets/mew.webp", "mint_jelly": "assets/mint_jelly.webp", "moon_fox": "assets/moon_fox.webp", "sakura_sheep": "assets/sakura_sheep.webp", "emerald_drg": "assets/emerald_drg.webp", "ice_mew": "assets/ice_mew.webp", "coral_lion": "assets/coral_lion.webp", "sky_pony": "assets/sky_pony.webp", "gold_dolph": "assets/gold_dolph.webp", "berry_jelly": "assets/berry_jelly.webp", "flame_drg": "assets/flame_drg.webp", "aqua_fox": "assets/aqua_fox.webp", "star_lion": "assets/star_lion.webp", "watch_green": "assets/watch_green.webp", "watch_red": "assets/watch_red.webp", "watch_blue": "assets/watch_blue.webp", "watch_purple": "assets/watch_purple.webp", "watch_pink": "assets/watch_pink.webp", "watch_gold": "assets/watch_gold.webp"};
     const BACKGROUNDS = {"bg_qing": "assets/bg_qing.webp", "bg_bao": "assets/bg_bao.webp", "bg_ye": "assets/bg_ye.webp", "bg_xin": "assets/bg_xin.webp"};
 
     const RANKS = [
@@ -861,6 +997,30 @@
       { id: 'star',   emoji: '🌟', name: '星光守護星',   need: 18, pos: 'pos-side' }
     ];
 
+    const WATCHES = [
+      { id: 'watch_green',  name: '翡翠初階錶',   need: 0,  accent: '#18d47b', glow: 'rgba(24,212,123,0.6)',   core: 'radial-gradient(circle at 35% 28%, #9dffcb, #18d47b 58%, #0a7a47 100%)', desc: '新手初始能量錶' },
+      { id: 'watch_red',    name: '🔥 烈焰紅寶錶', need: 3,  accent: '#ff2e4c', glow: 'rgba(255,46,76,0.75)',   core: 'radial-gradient(circle at 35% 28%, #ffcf66, #ff334b 56%, #9e0b22 100%)', desc: '學會 3 字解鎖' },
+      { id: 'watch_blue',   name: '🌊 深海藍晶錶', need: 10, accent: '#0ea5e9', glow: 'rgba(14,165,233,0.75)',  core: 'radial-gradient(circle at 35% 28%, #bae6fd, #0ea5e9 58%, #0369a1 100%)', desc: '學會 10 字解鎖' },
+      { id: 'watch_purple', name: '🔮 紫電星夢錶', need: 20, accent: '#a855f7', glow: 'rgba(168,85,247,0.78)',  core: 'radial-gradient(circle at 35% 28%, #f3e8ff, #a855f7 58%, #581c87 100%)', desc: '學會 20 字解鎖' },
+      { id: 'watch_pink',   name: '🌸 櫻花粉鑽錶', need: 35, accent: '#ec4899', glow: 'rgba(236,72,153,0.78)',  core: 'radial-gradient(circle at 35% 28%, #fce7f3, #ec4899 58%, #9d174d 100%)', desc: '學會 35 字解鎖' },
+      { id: 'watch_gold',   name: '👑 星際終極錶', need: 55, accent: '#f59e0b', glow: 'rgba(245,158,11,0.85)',  core: 'radial-gradient(circle at 35% 28%, #fef08a, #f59e0b 55%, #b45309 100%)', desc: '學會 55 字解鎖' }
+    ];
+
+    // Set HD Storybook Background on Intro Screen + Orbit ALL 20 Unified Monsters Around Screen!
+    document.getElementById('intro-scene').style.backgroundImage = `url('${BACKGROUNDS.bg_qing}')`;
+    const orbitEl = document.getElementById('orbit-ring');
+    const allMonKeys = Object.keys(CATALOG.monsters);
+    const ringPos = [
+      [7,12],[18,8],[32,7],[50,6],[68,7],[82,8],[93,12],
+      [94,30],[94,50],[94,70],[92,88],
+      [80,92],[65,93],[50,94],[35,93],[20,92],[8,88],
+      [6,70],[6,50],[6,30]
+    ];
+    orbitEl.innerHTML = allMonKeys.map((k, i) => {
+      const [px, py] = ringPos[i % ringPos.length];
+      return `<img class="orbit-mon" style="left:${px}%;top:${py}%;animation-delay:${(i*0.18).toFixed(2)}s;" src="${SPRITES[k]}" alt="${k}" />`;
+    }).join('');
+
     // --- SCENE 1: Populate Cloud Intro Jumping Sprites & Title Parade ---
     document.getElementById('intro-actors').innerHTML = `
       <img class="actor-sprite" style="animation-delay:0s;" src="${SPRITES.jelly}" />
@@ -872,8 +1032,8 @@
       <img class="actor-sprite" style="animation-delay:0.12s;" src="${SPRITES.mew}" />
     `;
     document.getElementById('parade-row').innerHTML =
-      ['jelly','blue','lion','redwatch','fox','dolphin','mew'].map(k =>
-        `<img class="${k==='redwatch'?'hero-w':''}" src="${SPRITES[k]}" alt="${k}" />`
+      ['watch_green','jelly','watch_red','mew','watch_blue','fox','watch_gold'].map(k =>
+        `<img class="${k.startsWith('watch_')?'hero-w':''}" src="${SPRITES[k]}" alt="${k}" />`
       ).join('');
 
     function partCloudsNow() {
@@ -967,6 +1127,46 @@
       renderOceanMap();
     }
 
+    function makeIslandSVG(biome) {
+      if (biome === 'bg_qing') {
+        return `<svg class="island-svg-base" viewBox="0 0 210 118">
+          <ellipse cx="105" cy="92" rx="96" ry="22" fill="#fde68a" stroke="#251b4d" stroke-width="5"/>
+          <path d="M20 88 C28 38 78 24 108 32 C145 22 184 44 190 88 Z" fill="#4ade80" stroke="#251b4d" stroke-width="5"/>
+          <path d="M46 84 C56 54 96 48 118 58 C136 52 162 64 166 84 Z" fill="#22c55e" opacity="0.65"/>
+          <circle cx="42" cy="48" r="18" fill="#16a34a" stroke="#251b4d" stroke-width="4"/>
+          <circle cx="168" cy="52" r="15" fill="#15803d" stroke="#251b4d" stroke-width="4"/>
+          <path d="M116 40 Q124 68 112 94" stroke="#38bdf8" stroke-width="11" stroke-linecap="round" fill="none"/>
+        </svg>`;
+      }
+      if (biome === 'bg_bao') {
+        return `<svg class="island-svg-base" viewBox="0 0 210 118">
+          <ellipse cx="105" cy="92" rx="98" ry="23" fill="#fef08a" stroke="#251b4d" stroke-width="5"/>
+          <path d="M26 88 C45 50 155 46 184 88 Z" fill="#facc15" stroke="#251b4d" stroke-width="5"/>
+          <path d="M44 76 Q32 40 24 28" stroke="#92400e" stroke-width="7" stroke-linecap="round" fill="none"/>
+          <ellipse cx="16" cy="28" rx="16" ry="7" transform="rotate(-20 16 28)" fill="#22c55e" stroke="#251b4d" stroke-width="3"/>
+          <ellipse cx="34" cy="24" rx="16" ry="7" transform="rotate(24 34 24)" fill="#22c55e" stroke="#251b4d" stroke-width="3"/>
+          <circle cx="168" cy="44" r="11" fill="#bae6fd" stroke="#0284c7" stroke-width="3" opacity="0.85"/>
+          <circle cx="182" cy="60" r="7" fill="#fbcfe8" stroke="#ec4899" stroke-width="3" opacity="0.85"/>
+        </svg>`;
+      }
+      if (biome === 'bg_ye') {
+        return `<svg class="island-svg-base" viewBox="0 0 210 118">
+          <ellipse cx="105" cy="92" rx="96" ry="22" fill="#fed7aa" stroke="#251b4d" stroke-width="5"/>
+          <path d="M22 88 C36 42 164 38 188 88 Z" fill="#86efac" stroke="#251b4d" stroke-width="5"/>
+          <ellipse cx="136" cy="82" rx="28" ry="10" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/>
+          <circle cx="48" cy="70" r="5" fill="#fb7185"/><circle cx="64" cy="62" r="5" fill="#facc15"/>
+          <circle cx="172" cy="74" r="5" fill="#f472b6"/>
+        </svg>`;
+      }
+      return `<svg class="island-svg-base" viewBox="0 0 210 118">
+        <ellipse cx="105" cy="92" rx="96" ry="22" fill="#c4b5fd" stroke="#251b4d" stroke-width="5"/>
+        <path d="M24 88 C38 42 168 40 186 88 Z" fill="#a78bfa" stroke="#251b4d" stroke-width="5"/>
+        <polygon points="36,78 44,34 56,78" fill="#67e8f9" stroke="#251b4d" stroke-width="4"/>
+        <polygon points="154,78 166,38 176,78" fill="#f472b6" stroke="#251b4d" stroke-width="4"/>
+        <circle cx="105" cy="54" r="6" fill="#fde047"/>
+      </svg>`;
+    }
+
     function renderOceanMap() {
       const lv = getLevelInfo(state.xp);
       document.getElementById('map-lv').textContent = `Lv.${lv.lv}`;
@@ -975,35 +1175,98 @@
       document.getElementById('map-xp-fill').style.width = `${lv.pct}%`;
       document.getElementById('map-mon-count').textContent = state.unlockedMonsters.length;
 
-      const grid = document.getElementById('sea-grid');
-      grid.innerHTML = '';
+      const canvas = document.getElementById('sea-map-canvas');
+      const nodesLayer = document.getElementById('sea-nodes-layer');
+      const routeSvg = document.getElementById('route-svg');
+      nodesLayer.innerHTML = '';
+
+      // Winding S-curve progressive adventure coordinates (percentage X, pixel Y)
+      const isNarrow = window.innerWidth < 680;
+      const rowStep = isNarrow ? 195 : 215;
+      const topPad = 115;
+      const xPattern = isNarrow
+        ? [28, 72, 72, 28]
+        : [18, 46, 76, 82, 52, 22];
+
+      const totalH = topPad + (CATALOG.islands.length - 1) * (isNarrow ? 175 : 155) + 170;
+      canvas.style.height = `${totalH}px`;
+      routeSvg.setAttribute('viewBox', `0 0 1000 ${totalH}`);
+
+      // Add 4 Sea Zone Milestone Banners along the progressive route!
+      const zones = [
+        { y: 18,  text: '🌿 第一海域：啟航森林與陽光群島（第 1～5 島）' },
+        { y: topPad + 4.5 * (isNarrow ? 175 : 155), text: '🏖️ 第二海域：浪花泡泡與牧場群島（第 6～10 島）' },
+        { y: topPad + 9.5 * (isNarrow ? 175 : 155), text: '🌸 第三海域：櫻花學園與童話群島（第 11～15 島）' },
+        { y: topPad + 14.5 * (isNarrow ? 175 : 155), text: '🌌 終極海域：星海燈塔與銀河神殿（第 16～20 島）' }
+      ];
+      zones.forEach(z => {
+        const b = document.createElement('div');
+        b.className = 'zone-banner';
+        b.style.top = `${z.y}px`;
+        b.textContent = z.text;
+        nodesLayer.appendChild(b);
+      });
+
+      // Find first un-cleared island to place the bobbing "⛵ 下一站!" marker
+      let nextIdx = CATALOG.islands.findIndex(isl => !state.unlockedMonsters.includes(isl.id));
+      if (nextIdx === -1) nextIdx = CATALOG.islands.length - 1;
+
+      const pts = [];
       CATALOG.islands.forEach((isl, idx) => {
+        const xp = xPattern[idx % xPattern.length];
+        const y = topPad + idx * (isNarrow ? 175 : 155);
+        pts.push({ x: xp * 10, y });
+
         const mon = CATALOG.monsters[isl.monsterId];
         const doneCount = isl.items.filter(it => state.caught.includes(it.char)).length;
         const cleared = state.unlockedMonsters.includes(isl.id);
         const bossWon = state.bossCleared.includes(isl.id);
-        const pct = Math.round((doneCount / isl.items.length) * 100);
-        const seaCls = isl.bg === 'bg_qing' ? 'sea-forest' : isl.bg === 'bg_bao' ? 'sea-beach' : isl.bg === 'bg_ye' ? 'sea-meadow' : 'sea-star';
 
-        const card = document.createElement('div');
-        card.className = `map-island ${seaCls} ${cleared ? 'cleared' : ''}`;
-        card.onclick = () => enterIsland(idx);
-        card.innerHTML = `
-          <div class="mi-top">
-            <span class="mi-badge">第 ${idx+1} 島</span>
-            <span class="mi-crown">${bossWon ? '👑 BOSS通關' : cleared ? '⭐ 已收服' : `${doneCount}/${isl.items.length}字`}</span>
+        const node = document.createElement('div');
+        node.className = `real-island ${cleared ? 'cleared' : ''}`;
+        node.style.left = `${xp}%`;
+        node.style.top = `${y}px`;
+        node.onclick = () => enterIsland(idx);
+
+        let flagHtml = '';
+        if (bossWon) flagHtml = `<div class="island-flag">👑 BOSS通關</div>`;
+        else if (cleared) flagHtml = `<div class="island-flag" style="background:#10b981;">⭐ 已收服</div>`;
+        else if (idx === nextIdx) flagHtml = `<div class="island-flag next-boat">⛵ 出發登陸！</div>`;
+
+        node.innerHTML = `
+          <div class="island-visual">
+            ${flagHtml}
+            <div class="island-foam"></div>
+            ${makeIslandSVG(isl.bg)}
+            <img class="island-mon" src="${SPRITES[mon.sprite]}" alt="${mon.name}" />
+            <div class="island-sign">
+              <span class="kaiti sc">${isl.core}</span>
+              <span class="sn">第${idx+1}島</span>
+            </div>
           </div>
-          <div class="mi-hero">
-            <img src="${SPRITES[mon.sprite]}" alt="${mon.name}" />
-            <div class="mi-core kaiti">${isl.core}</div>
+          <div class="island-label-pill">
+            ${isl.short}・${mon.name}
+            <span class="island-stars-mini">${doneCount}/${isl.items.length}★</span>
           </div>
-          <div class="mi-name">${isl.title}</div>
-          <div class="mi-prog"><div class="mi-prog-fill" style="width:${pct}%"></div></div>
-          <div class="mi-sub">守護精靈：${mon.name}</div>
         `;
-        grid.appendChild(card);
+        nodesLayer.appendChild(node);
       });
+
+      // Draw smooth winding S-curve treasure-map route connecting all 20 islands!
+      let d = `M ${pts[0].x} ${pts[0].y}`;
+      for (let i = 1; i < pts.length; i++) {
+        const p0 = pts[i - 1], p1 = pts[i];
+        const midY = (p0.y + p1.y) / 2;
+        d += ` C ${p0.x} ${midY}, ${p1.x} ${midY}, ${p1.x} ${p1.y}`;
+      }
+      routeSvg.innerHTML = `
+        <path class="route-line-bg" d="${d}" />
+        <path class="route-line-dash" d="${d}" />
+      `;
     }
+    window.addEventListener('resize', () => {
+      if (document.getElementById('ocean-view').classList.contains('show')) renderOceanMap();
+    });
 
     function enterIsland(idx) {
       curIslandIdx = idx; selIdx = 0; isFused = false; playMode = 'explore'; bossStreak = 0;
@@ -1124,28 +1387,61 @@
       document.getElementById('t-focus').textContent = focusMode ? '🧘 專注靜態：開啟（點擊恢復動態）' : '✨ 背景微動效：開啟（點擊切換專注靜態）';
     }
 
-    function toggleWatchSkin() {
-      if (!state.redWatch) { playRadicalSFX('chime'); speak('再收服三個字，就能解鎖烈焰紅寶變身錶喔'); return; }
-      state.equippedSkin = state.goldWatch
-        ? (state.equippedSkin === 'green' ? 'red' : state.equippedSkin === 'red' ? 'gold' : 'green')
-        : (state.equippedSkin === 'green' ? 'red' : 'green');
-      saveProgress(); playRadicalSFX('sun'); applyWatchSkin(false);
+    function getUnlockedWatches() {
+      return WATCHES.filter(w => state.caught.length >= w.need || (w.id === 'watch_red' && state.quizWins >= 1) || (w.id === 'watch_gold' && state.bossCleared.length >= 5));
+    }
+
+    function openWatchVault() {
+      const unlocked = getUnlockedWatches();
+      document.getElementById('vault-count').textContent = unlocked.length;
+      const grid = document.getElementById('vault-grid');
+      grid.innerHTML = '';
+      WATCHES.forEach(w => {
+        const has = unlocked.some(u => u.id === w.id);
+        const eq = (state.equippedSkin === w.id) || (w.id === 'watch_green' && state.equippedSkin === 'green') || (w.id === 'watch_red' && state.equippedSkin === 'red') || (w.id === 'watch_gold' && state.equippedSkin === 'gold');
+        const card = document.createElement('div');
+        card.className = `watch-slot ${eq ? 'equipped' : ''} ${has ? '' : 'locked'}`;
+        card.onclick = () => {
+          if (!has) { playStructureSFX('wrong'); speak(`再努力學習就能解鎖${w.name}喔`); return; }
+          state.equippedSkin = w.id; saveProgress(); playRadicalSFX('sun'); applyWatchSkin(false); openWatchVault();
+        };
+        card.innerHTML = `<img src="${SPRITES[w.id]}" alt="${w.name}" /><div style="font-size:16px;font-weight:900;">${w.name}</div><div style="font-size:12px;font-weight:800;color:${has?'#059669':'#64748b'};">${eq?'✅ 穿戴中':has?'點擊裝備':w.desc}</div>`;
+        grid.appendChild(card);
+      });
+      document.getElementById('vault-modal').classList.add('show');
     }
 
     function applyWatchSkin(forceRed) {
       const bezel = document.getElementById('watch-bezel'), card = document.getElementById('watch-card');
       const circle = document.getElementById('dial-circle'), rankBtn = document.getElementById('watch-rank-btn');
       const rankText = document.getElementById('watch-rank-text');
-      const showRed = forceRed || state.equippedSkin === 'red' || state.equippedSkin === 'gold';
-      bezel.classList.toggle('red-burst', showRed);
-      card.classList.toggle('red-glow', showRed);
-      circle.setAttribute('stroke', showRed ? '#ff4458' : '#18d47b');
+      const coreBtn = document.querySelector('.core-trigger');
+
+      let skinKey = state.equippedSkin || 'watch_green';
+      if (skinKey === 'green') skinKey = 'watch_green';
+      if (skinKey === 'red') skinKey = 'watch_red';
+      if (skinKey === 'gold') skinKey = 'watch_gold';
+      const w = WATCHES.find(x => x.id === skinKey) || WATCHES[0];
+
+      if (forceRed) {
+        bezel.classList.add('red-burst');
+        card.classList.add('red-glow');
+        circle.setAttribute('stroke', '#ff4458');
+        coreBtn.style.background = WATCHES[1].core;
+        coreBtn.style.color = '#ffffff';
+      } else {
+        bezel.classList.remove('red-burst');
+        bezel.style.setProperty('--watch-accent', w.accent);
+        bezel.style.setProperty('--watch-glow', w.glow);
+        card.classList.toggle('red-glow', w.id === 'watch_red' || w.id === 'watch_pink');
+        circle.setAttribute('stroke', w.accent);
+        coreBtn.style.background = w.core;
+        coreBtn.style.color = (w.id === 'watch_green' || w.id === 'watch_gold') ? '#062e1a' : '#ffffff';
+      }
       rankBtn.classList.remove('red-rank', 'gold-rank');
-      if (state.equippedSkin === 'gold') { rankBtn.classList.add('gold-rank'); rankText.textContent = '👑 Lv.3 星際終極錶'; }
-      else if (state.equippedSkin === 'red' || state.redWatch) {
-        rankBtn.classList.add('red-rank');
-        rankText.textContent = state.equippedSkin === 'red' ? '🔥 Lv.2 烈焰紅錶' : '⌚ 翡翠錶(點切紅錶)';
-      } else { rankText.textContent = '⌚ Lv.1 翡翠錶'; }
+      if (w.id === 'watch_gold') rankBtn.classList.add('gold-rank');
+      else if (w.id !== 'watch_green') rankBtn.classList.add('red-rank');
+      rankText.textContent = `手錶箱・${w.name}`;
     }
 
     // --- 3-Stage Play Mode Logic (Explore / Listen Challenge / Sentence Cloze BOSS Battle!) ---
@@ -1158,7 +1454,13 @@
       banner.classList.toggle('show', m !== 'explore');
       banner.classList.toggle('boss-theme', m === 'boss');
       document.getElementById('core-label').textContent = m === 'boss' ? '出招！' : m === 'listen' ? '收服！' : '變身！';
-      document.getElementById('boss-streak-pill').textContent = m === 'boss' ? '⚔️ 連對 3 題打贏島主：0 / 3' : '';
+      const hpEl = document.getElementById('boss-streak-pill');
+      if (m === 'boss') {
+        hpEl.style.display = 'inline-flex';
+        hpEl.textContent = '🔥 守島 BOSS 血量：❤️❤️❤️（答對 3 題填空即獲勝！）';
+      } else {
+        hpEl.style.display = 'none';
+      }
       if (m !== 'explore') nextChallenge();
       renderAll();
     }
@@ -1262,7 +1564,7 @@
         playStructureSFX('wrong');
         if (playMode === 'boss') {
           bossStreak = 0;
-          document.getElementById('boss-streak-pill').textContent = '⚔️ 連對 3 題打贏島主：0 / 3（加油再試！）';
+          document.getElementById('boss-streak-pill').textContent = '🔥 守島 BOSS 血量：❤️❤️❤️（再試一次！）';
         }
         const t = isl.items[targetIdx], tRad = CATALOG.radicals[t.rad], cRad = CATALOG.radicals[item.rad];
         document.getElementById('quiz-msg').textContent = `再試一次！你選了「${cRad.tag}」，這題需要「${tRad.tag}」喔！`;
@@ -1289,7 +1591,8 @@
           bossStreak++;
           state.quizWins++;
           state.xp += 35;
-          document.getElementById('boss-streak-pill').textContent = `⚔️ 連對 3 題打贏島主：${bossStreak} / 3`;
+          const hearts = '❤️'.repeat(Math.max(0, 3 - bossStreak)) + '🖤'.repeat(Math.min(3, bossStreak));
+          document.getElementById('boss-streak-pill').textContent = `🔥 守島 BOSS 血量：${hearts}`;
           document.getElementById('quiz-msg').textContent = `🔥 漂亮命中！「${item.char}」填進句子啦！(+35 XP)`;
           if (bossStreak >= 3) {
             bossJustWon = true;
