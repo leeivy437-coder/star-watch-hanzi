@@ -36,7 +36,25 @@
       background: #0d3b66;
       -webkit-text-size-adjust: 100%;
     }
-    .kaiti { font-family: "DFKai-SB", "BiauKai", "標楷體", "Kaiti TC", "KaiTi", "STKaiti", "Noto Serif TC", serif; }
+    @font-face {
+      font-family: "FreeHKKai";
+      src: url("assets/free-hk-kai.woff2?v=2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "HKRadsKai";
+      src: url("assets/hk-rads-kai.woff2?v=2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    .kaiti {
+      font-family: "FreeHKKai", "HKRadsKai", "DFKai-SB", "BiauKai", "標楷體", "Kaiti TC", "STKaiti", serif;
+      font-weight: 400 !important;
+      -webkit-font-smoothing: antialiased;
+    }
 
     /* Hand-Painted World Background (explicit top/right/bottom/left for Safari < 14.1) */
     .world-bg {
